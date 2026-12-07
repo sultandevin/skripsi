@@ -1,9 +1,9 @@
 \chapter{METODE DAN RANCANGAN PENELITIAN}
 
 \section{Deskripsi Umum Penelitian}
-Penelitian dilakukan melalui pengembangan prototipe dan evaluasi eksperimental terkontrol. Prototipe menerima aturan interaksi serta ekspor observasi, membentuk graf kausal per alur kerja, memeriksa aturan, dan menghasilkan keputusan beserta penjelasan. Alur pemesanan digunakan sebagai objek uji yang menyediakan pembayaran dan reservasi persediaan konkuren sebelum pengiriman.
+Penelitian dilakukan melalui pengembangan prototipe dan evaluasi eksperimental terkontrol. Prototipe menerima aturan interaksi serta ekspor observasi, membentuk graf kausal per alur kerja, memeriksa aturan, dan menghasilkan keputusan beserta penjelasan. Alur pemesanan digunakan sebagai objek uji: pembayaran wajib mendahului pengiriman, sedangkan pengiriman dan notifikasi konfirmasi berjalan konkuren setelah pembayaran.
 
-Pemeriksaan utama menggunakan semantik eksistensial pada Persamaan~\ref{eq:existential}. Pencarian dilakukan pada kombinasi himpunan peristiwa yang sudah diproses dan keadaan model alur kerja. Pemeriksaan keterjangkauan prasyarat dari prototipe pendahuluan dipertahankan sebagai analisis kedua untuk aturan dependensi yang dinyatakan eksplisit. Analisis tersebut tidak menggantikan pencarian DFA dan tidak memakai label kesesuaian eksistensial sebagai ukuran kebenarannya.
+Pemeriksaan utama menggunakan semantik eksistensial pada Persamaan~\ref{eq:existential} dan mengimplementasikan prosedur \citet{weilkennedy2025} pada Bagian~\ref{sec:wk}: pemeriksaan lokal per layanan, diikuti perumuman prosedur terpusat pada kombinasi himpunan peristiwa yang sudah diproses dan keadaan model alur kerja. Pemeriksaan keterjangkauan prasyarat dari prototipe pendahuluan dipertahankan sebagai analisis kedua untuk aturan dependensi yang dinyatakan eksplisit. Analisis tersebut tidak menggantikan pencarian DFA dan tidak memakai label kesesuaian eksistensial sebagai ukuran kebenarannya.
 
 \begin{figure}[H]
   \centering
@@ -21,7 +21,7 @@ Ruang lingkup penelitian dibatasi sebagai berikut.
   \item Masukan awal berupa ekspor OTLP JSON yang dinormalisasi. Dukungan terhadap format biner, semua varian backend tracing, dan instrumentasi otomatis seluruh aplikasi berada di luar lingkup.
   \item Identitas peristiwa, identitas alur kerja, dan semantik arah dependensi ditentukan dalam kontrak instrumentasi. \ist{Trace} standar tanpa informasi bisnis yang memadai tidak dianggap cukup untuk seluruh aturan.
   \item Tidak semua \ist{span link} diperlakukan sebagai \ist{happened-before}. Hubungan dipakai hanya jika makna kausal dan titik peristiwanya dapat dipertanggungjawabkan.
-  \item Pembanding wajib meliputi timestamp langsung, timestamp dengan batas galat jam, dan satu urutan topologis deterministik. Analisis prasyarat dibatasi pada aturan dependensi eksplisit.
+  \item Pembanding wajib meliputi \ist{multitrace} tanpa sisi lintas layanan, timestamp langsung, timestamp dengan batas galat jam, dan satu urutan topologis deterministik. Analisis prasyarat dibatasi pada aturan dependensi eksplisit.
   \item Penjelasan pelanggaran berupa irisan peristiwa relevan yang deterministik. Minimalitas global contoh penyangkal (\ist{counterexample}) dan efektivitas penjelasan melalui studi pengguna berada di luar ruang lingkup.
 \end{enumerate}
 
@@ -32,7 +32,7 @@ Tahapan penelitian ditunjukkan pada Gambar~\ref{fig:methodology} dan dijelaskan 
   \item Penelaahan literatur dan penetapan semantik. Kegiatan mencakup penelaahan sumber terkait, pemilihan aturan, serta pemisahan dependensi kausal dari penerimaan suatu urutan sekuensial.
   \item Penyusunan kontrak observasi. Titik bisnis, identitas alur kerja, arah sisi, serta jaminan kelengkapan ditetapkan sebelum penyusunan dataset.
   \item Pengembangan prototipe. \ist{Adapter} OTLP JSON, normalisasi peristiwa, pembentukan graf, pemeriksaan aturan, dan penjelasan deterministik disusun sebagai komponen terpisah.
-  \item Penyiapan objek uji dan pembanding. Layanan terkontrol menghasilkan variasi eksekusi, sedangkan pembanding mencakup urutan timestamp langsung, timestamp dengan batas galat jam, dan satu urutan topologis deterministik. Aturan prasyarat kausal disiapkan sebagai analisis terpisah.
+  \item Penyiapan objek uji dan pembanding. Layanan terkontrol menghasilkan variasi eksekusi, sedangkan pembanding mencakup \ist{multitrace} tanpa sisi lintas layanan, urutan timestamp langsung, timestamp dengan batas galat jam, dan satu urutan topologis deterministik. Aturan prasyarat kausal disiapkan sebagai analisis terpisah.
   \item Kalibrasi dan penyusunan korpus. Label diperiksa melalui skenario dan fakta aplikasi. Uji awal memastikan perubahan jam tidak mengubah graf, serta kehilangan observasi tidak disamakan dengan peristiwa bisnis hilang.
   \item Pelaksanaan eksperimen. Seluruh pemeriksa yang berlaku pada profil tersebut dijalankan pada masukan berpasangan. Data keputusan, waktu, ukuran graf, dan penjelasan dicatat.
   \item Analisis dan pelaporan. Hasil ditafsirkan per skenario, keterbatasan dicatat, dan artefak disiapkan agar eksperimen dapat diulang.
@@ -58,7 +58,7 @@ Kelengkapan bukti juga merupakan jaminan pengumpulan terkontrol, bukan properti 
 \subsubsection{Unit Peristiwa dan Identitas Alur Kerja}
 Setiap peristiwa dinormalisasi menjadi \ist{record} yang memuat identitas unik, jenis peristiwa, layanan, identitas \ist{trace}/\ist{span}, identitas alur kerja, dan referensi pendahulu. \ist{Timestamp} dipertahankan untuk pembanding dan penjelasan, tetapi tidak digunakan untuk menyimpulkan sisi lintas layanan. Satu peristiwa bisnis tidak boleh diam-diam dipetakan menjadi beberapa peristiwa yang dihitung sebagai aksi berbeda.
 
-Peristiwa bisnis direkam pada titik yang ditetapkan kontrak. Keberhasilan pembayaran dan reservasi persediaan, misalnya, dicatat setelah perubahan aplikasi berhasil disimpan. \ist{Span} durasional yang sudah ada tetap dapat menjadi konteks, tetapi awal permintaan tidak menggantikan titik keberhasilan. Pemilihan titik ini diuji melalui fakta aplikasi, bukan hanya nama \ist{span}.
+Peristiwa bisnis direkam pada titik yang ditetapkan kontrak. Keberhasilan pembayaran dan dimulainya pengiriman, misalnya, dicatat setelah perubahan aplikasi berhasil disimpan. \ist{Span} durasional yang sudah ada tetap dapat menjadi konteks, tetapi awal permintaan tidak menggantikan titik keberhasilan. Pemilihan titik ini diuji melalui fakta aplikasi, bukan hanya nama \ist{span}.
 
 Pengelompokan dilakukan menurut atribut bisnis, misalnya \kode{order.id}. Peristiwa antara, yang tidak cocok dengan alias aturan, tetap disimpan karena dapat menjadi bagian lintasan kausal. Referensi lintas pesanan tidak ditelusuri sebagai dependensi yang sah. Referensi tersebut ditandai sebagai cacat bukti, sehingga tidak terjadi pemenuhan prasyarat dari pesanan lain.
 
@@ -89,25 +89,32 @@ Pembentukan graf dan pemeriksaan siklus memerlukan waktu $O(|V_w|+|D_w|)$. Biaya
 \subsubsection{Mesin Keadaan yang Didukung}
 Spesifikasi awal berupa automaton berhingga deterministik (\ist{deterministic finite automaton}, DFA) $P=(Q,\Sigma,\delta,q_0,F)$: himpunan keadaan, alfabet peristiwa bisnis, fungsi transisi parsial, keadaan awal, dan keadaan penerima. Transisi yang tidak didefinisikan menolak langkah tersebut. Setiap observasi yang dinyatakan lengkap mewakili satu alur kerja tertutup; keadaan akhir harus termasuk $F$. Kebijakan untuk alur kerja yang berhenti secara sah, pembatalan, atau percobaan ulang ditulis sebagai transisi dan keadaan penerima tersendiri bila dibutuhkan aplikasi.
 
-Listing~\ref{lst:rules} menunjukkan contoh konseptual yang format finalnya ditetapkan saat implementasi. Model menerima pembayaran dan reservasi dalam dua urutan, kemudian satu pengiriman. Transisi pengiriman kedua tidak tersedia. Nama simbol dipetakan secara eksplisit ke titik bisnis dan identitas pesanan.
+Listing~\ref{lst:rules} menunjukkan contoh konseptual yang format finalnya ditetapkan saat implementasi, dan Gambar~\ref{fig:workflow-dfa} menunjukkan DFA yang sama. Model mewajibkan pesanan dibuat lalu dibayar. Setelah pembayaran, pengiriman dan notifikasi dapat terjadi dalam dua urutan, masing-masing tepat satu kali. Pengiriman sebelum pembayaran maupun pengiriman kedua tidak memiliki transisi. Nama simbol dipetakan secara eksplisit ke titik bisnis, identitas pesanan, dan layanan pemilik simbol; kepemilikan ini menentukan lokasi dalam pengertian \citet{weilkennedy2025}.
 \begin{lstlisting}[language=yaml,caption={Contoh mesin keadaan alur pemesanan},label={lst:rules}]
 name: checkout
 correlation: order.id
-initial: new
-accepting: [completed]
+initial: q0
+accepting: [q5]
 events:
-  created: order.created
-  paid: payment.succeeded
-  reserved: stock.reserved
-  shipped: shipping.started
+  c: {event: order.created,      service: order}
+  p: {event: payment.succeeded,  service: payment}
+  s: {event: shipping.started,   service: shipping}
+  n: {event: notification.sent,  service: notification}
 transitions:
-  - [new, created, opened]
-  - [opened, paid, paid_only]
-  - [opened, reserved, reserved_only]
-  - [paid_only, reserved, ready]
-  - [reserved_only, paid, ready]
-  - [ready, shipped, completed]
+  - [q0, c, q1]
+  - [q1, p, q2]
+  - [q2, s, q3]
+  - [q2, n, q4]
+  - [q3, n, q5]
+  - [q4, s, q5]
 \end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{workflow-dfa}
+  \caption{DFA alur pemesanan pada Listing~\ref{lst:rules}. Keadaan $q_5$ adalah keadaan penerima.}
+  \label{fig:workflow-dfa}
+\end{figure}
 
 Model contoh tidak diasumsikan berlaku langsung pada aplikasi eksternal. Model mengikuti perilaku aplikasi yang dipilih; percobaan pesan yang berulang tidak otomatis sama dengan pengiriman bisnis yang berulang. Peristiwa konteks diberi label $\epsilon$ dan tidak mengubah keadaan, tetapi tetap dijadwalkan sesuai graf. Semua peristiwa bisnis relevan harus tercakup dalam pemetaan yang dibekukan sebelum eksperimen.
 
@@ -129,8 +136,56 @@ Model contoh tidak diasumsikan berlaku langsung pada aplikasi eksternal. Model m
 
 Kasus pembayaran dan pengiriman tanpa urutan kausal mengikuti semantik pada Bagian~\ref{sec:semantik} dan diuji melalui S7. Sebaliknya, sisi pengiriman menuju pembayaran memaksa urutan yang ditolak model contoh. Bukti tidak lengkap menghasilkan status tidak dapat disimpulkan; kesalahan format dilaporkan terpisah.
 
+\subsubsection{Contoh \ist{Trace} dan Pemeriksaan}
+\label{sec:worked-example}
+Tabel~\ref{tab:example-trace} menunjukkan observasi satu pesanan yang disederhanakan. Layanan order mencatat pembuatan pesanan, lalu memanggil layanan payment dalam \ist{trace} yang sama. Setelah pembayaran berhasil, order memublikasikan pesan yang diproses layanan shipping dan notification. Kedua konsumen memulai \ist{trace} baru yang terhubung ke \ist{span} publikasi melalui \ist{link} bertanda \kode{porv.causal}, dan referensi \kode{porv.predecessors} menunjuk peristiwa pembayaran. Jam layanan shipping sengaja tertinggal 400~ms.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Contoh observasi OpenTelemetry satu pesanan (\kode{order.id}=42)}
+  \label{tab:example-trace}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}lllll>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    ID & Peristiwa & Layanan & \ist{Span} & \ist{Timestamp} & Bukti pendahulu \\
+    \midrule
+    $e_1$ & \kode{order.created} & order & T1/A & 10:00:00,120 & -- \\
+    $e_2$ & \kode{payment.succeeded} & payment & T1/B & 10:00:00,410 & \ist{span} B anak A, dibuat setelah $e_1$ \\
+    $e_3$ & \kode{shipping.started} & shipping & T2/D & 10:00:00,250 & \ist{link} ke publikasi; \kode{porv.predecessors} memuat $e_2$ \\
+    $e_4$ & \kode{notification.sent} & notification & T3/E & 10:00:00,630 & \ist{link} ke publikasi; \kode{porv.predecessors} memuat $e_2$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Graf yang terbentuk adalah $e_1\prec e_2$, $e_2\prec e_3$, dan $e_2\prec e_4$, sesuai Gambar~\ref{fig:partial-order}. \ist{Timestamp} tidak dipakai untuk membentuk sisi. Tabel~\ref{tab:example-search} menunjukkan pencarian pada graf tersebut. Pencarian menemukan saksi $e_1e_2e_3e_4$ dengan kata $cpsn$, sehingga observasi kompatibel dengan model. Cabang $e_4$ sebelum $e_3$ juga menuju $q_5$, tetapi tidak perlu dieksplorasi setelah saksi ditemukan.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Langkah pencarian pada contoh Tabel~\ref{tab:example-trace}}
+  \label{tab:example-search}
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Langkah & Konfigurasi $(S,q)$ & Kandidat dan transisi \\
+    \midrule
+    1 & $(\varnothing,q_0)$ & $e_1$: $\delta(q_0,c)=q_1$ \\
+    2 & $(\{e_1\},q_1)$ & $e_2$: $\delta(q_1,p)=q_2$ \\
+    3 & $(\{e_1,e_2\},q_2)$ & $e_3$: $\delta(q_2,s)=q_3$; $e_4$: $\delta(q_2,n)=q_4$ \\
+    4 & $(\{e_1,e_2,e_3\},q_3)$ & $e_4$: $\delta(q_3,n)=q_5$ \\
+    5 & $(\{e_1,e_2,e_3,e_4\},q_5)$ & Semua peristiwa terproses dan $q_5\in F$: kompatibel \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Contoh ini juga memperlihatkan perbedaan strategi. Pengurutan \ist{timestamp} langsung menghasilkan $e_1e_3e_2e_4$ dengan kata $cspn$; DFA menolak pada $\delta(q_1,s)$ yang tidak tersedia, padahal pengiriman sebenarnya terjadi setelah pembayaran. Pada varian salah, order memublikasikan pesanan sebelum menagih dan baru memanggil payment setelah menerima konfirmasi shipping, sehingga sisi $e_3\prec e_2$ terekam. Dari $(\{e_1\},q_1)$ satu-satunya kandidat adalah $e_3$, transisi $s$ tidak tersedia, dan pencarian tuntas menghasilkan tidak kompatibel. Pemeriksaan \ist{multitrace} tanpa sisi lintas layanan pada Bagian~\ref{sec:comparators} tetap menerima varian tersebut karena setiap layanan hanya mencatat satu peristiwa dan penggabungan $cpsn$ tersedia.
+
+\subsubsection{Pemeriksaan Lokal per Layanan}
+\label{sec:local-check}
+Langkah pemeriksaan lokal prosedur semi-terpusat \citet{weilkennedy2025} diterapkan sebelum pencarian. Untuk setiap layanan $\ell$, $\Sigma_\ell$ adalah simbol yang dimiliki layanan tersebut menurut kontrak, dan $V_\ell$ adalah peristiwa bisnis dengan $\lambda(v)\in\Sigma_\ell$. Karena peristiwa dalam satu layanan tidak selalu berada pada satu urutan eksekusi, $V_\ell$ diperlakukan sebagai urutan parsial yang diinduksi keterjangkauan pada $G_w$, bukan sebagai rantai. Pencarian yang sama dijalankan pada $V_\ell$ dengan DFA $\operatorname{Proj}(P,\Sigma_\ell)$. Jika $V_\ell$ berupa rantai, langkah ini sama dengan menjalankan satu kata, seperti pada prosedur aslinya.
+
+Jika tidak ada urutan $V_\ell$ yang diterima, keluaran adalah $\operatorname{LocalError}(\ell)$ dan observasi lengkap dinyatakan tidak kompatibel. Penolakan ini sahih: restriksi urutan saksi global ke $V_\ell$ merupakan urutan topologis $V_\ell$ dan katanya merupakan proyeksi kata yang diterima $P$. Jika semua layanan lolos, keputusan ditentukan oleh pencarian pada graf penuh. Sebagai contoh, dua peristiwa \kode{shipping.started} pada S6 ditolak oleh automaton proyeksi layanan shipping yang hanya menerima kata $s$. Pemeriksaan lokal tidak mengubah keputusan akhir; manfaatnya adalah penolakan dini dan penjelasan yang menunjuk layanan penyebab. Automaton proyeksi dihitung sekali per model. Langkah area dan irisan tidak diterapkan sesuai alasan pada Bagian~\ref{sec:wk-application}.
+
 \subsubsection{Pencarian Urutan yang Diterima}
-Konfigurasi pencarian adalah $(S,q)$, dengan $S\subseteq V_w$ himpunan peristiwa yang sudah diproses dan $q\in Q$ keadaan model. Pencarian dimulai dari $(\varnothing,q_0)$. Peristiwa $v\notin S$ dapat dipilih hanya jika semua pendahulu langsungnya termasuk $S$. Jika $\lambda(v)=\epsilon$, keadaan tidak berubah; jika simbol bisnis, transisi $\delta(q,\lambda(v))$ harus tersedia. Langkah menghasilkan $(S\cup\{v\},q')$.
+Pencarian merupakan perumuman prosedur terpusat pada Listing~\ref{lst:wk-central}. Tupel sufiks \ist{trace} lokal digantikan himpunan peristiwa yang sudah diproses, sehingga sisi lintas layanan ikut membatasi kandidat. Konfigurasi pencarian adalah $(S,q)$, dengan $S\subseteq V_w$ himpunan peristiwa yang sudah diproses dan $q\in Q$ keadaan model. Pencarian dimulai dari $(\varnothing,q_0)$. Peristiwa $v\notin S$ dapat dipilih hanya jika semua pendahulu langsungnya termasuk $S$. Jika $\lambda(v)=\epsilon$, keadaan tidak berubah; jika simbol bisnis, transisi $\delta(q,\lambda(v))$ harus tersedia. Langkah menghasilkan $(S\cup\{v\},q')$.
 
 Jika $S=V_w$ dan $q\in F$, pencarian berhenti dengan satu urutan saksi yang diterima. Jika seluruh konfigurasi yang dapat dicapai sudah dieksplorasi tanpa saksi, observasi tidak kompatibel dengan model. Memoisasi berdasarkan pasangan $(S,q)$ mencegah eksplorasi ulang konfigurasi yang sama; urutan kandidat menurut identitas menghasilkan saksi deterministik. Batas waktu dan konfigurasi dicatat sebelum eksperimen. Pencarian yang terhenti karena batas tersebut menghasilkan tidak dapat disimpulkan, bukan penolakan.
 
@@ -141,7 +196,7 @@ Misalkan $n=|V_w|$, $m$ jumlah sisi, dan $w$ lebar poset yang dibentuk oleh kete
   |\mathcal{I}(G)|\leq\prod_{i=1}^{w}(n_i+1)\leq(n+1)^w,
   \qquad N_{\mathrm{konfigurasi}}\leq|Q|\,|\mathcal{I}(G)|.
 \end{equation}
-Batas $2^n|Q|$ tetap berlaku secara umum. Pada satu konfigurasi, kandidat yang dapat dipilih membentuk antichain sehingga jumlahnya paling banyak $w$, walaupun implementasi sederhana dapat memindai seluruh simpul dan sisi. Pemindaian tersebut berbiaya $O(n+m)$ sebelum penyalinan himpunan dan pengelolaan memo. Dengan representasi serta operasi memo berbiaya polinomial, waktu total dibatasi $|Q|(n+1)^w$ dikalikan faktor polinomial ukuran graf dan model; penyimpanan juga memperhitungkan ukuran representasi setiap konfigurasi. Hasil ini polinomial untuk $w$ tetap, dengan pangkat yang bergantung pada $w$.
+Batas $2^n|Q|$ tetap berlaku secara umum. Pada satu konfigurasi, kandidat yang dapat dipilih membentuk antichain sehingga jumlahnya paling banyak $w$, walaupun implementasi sederhana dapat memindai seluruh simpul dan sisi. Pemindaian tersebut berbiaya $O(n+m)$ sebelum penyalinan himpunan dan pengelolaan memo. Dengan representasi serta operasi memo berbiaya polinomial, waktu total dibatasi $|Q|(n+1)^w$ dikalikan faktor polinomial ukuran graf dan model; penyimpanan juga memperhitungkan ukuran representasi setiap konfigurasi. Hasil ini polinomial untuk $w$ tetap, dengan pangkat yang bergantung pada $w$. Jika rantai Dilworth adalah \ist{trace} lokal per layanan dan tidak ada sisi antarrantai, batas ini sama dengan batas $\prod_i(|\mu_i|+1)\cdot|Q|$ pada prosedur terpusat \citet{weilkennedy2025}; sisi lintas layanan hanya dapat mengurangi banyak ideal.
 
 Persoalan keberadaan urutan topologis yang diterima merupakan \ist{constrained topological sorting}. \citet{amarilli2018} membuktikan NP-hardness bahkan untuk bahasa tetap $(ab)^*$. Pada versi umum dengan DFA eksplisit, kandidat urutan dapat diperiksa dalam waktu polinomial, sehingga persoalan tersebut NP-complete. Hasil umum ini tidak menyatakan setiap model alur kerja kecil sama sulitnya. Algoritma proposal menggunakan pencarian termemoisasi yang sudah dikenal secara konseptual; evaluasinya menilai biaya pada kontrak observasi dan profil lebar yang dinyatakan.
 
@@ -149,6 +204,11 @@ Lebar poset penuh menjadi faktor eksperimen yang dikendalikan, bukan hanya jumla
 
 \subsection{Pembanding dan Analisis Prasyarat}
 \label{sec:comparators}
+\subsubsection{\ist{Multitrace} tanpa Sisi Lintas Layanan}
+Pembanding ini menerapkan prosedur terpusat \citet{weilkennedy2025} pada bentuk observasi aslinya. Graf dibentuk dari peristiwa, pemetaan simbol, DFA, dan gerbang bukti yang sama, tetapi hanya mempertahankan sisi urutan eksekusi lokal dalam satu layanan. Sisi induk--anak, pesan, dan referensi pendahulu lintas layanan dihapus. Pencarian yang sama kemudian dijalankan pada graf tersebut. Jika urutan lokal setiap layanan berupa rantai, pembanding ini tepat sama dengan Persamaan~\ref{eq:wk-accept}.
+
+Graf pembanding memuat lebih sedikit sisi sehingga setiap observasi yang diterima verifier utama juga diterima pembanding. Perbedaan keputusan hanya dapat berupa penolakan verifier utama yang tidak terdeteksi pembanding, seperti varian salah pada Bagian~\ref{sec:worked-example}. Karena satu-satunya perbedaan adalah sisi lintas layanan, perbandingan ini mengisolasi kontribusi informasi kausal OpenTelemetry tanpa mencampurkan pengaruh \ist{timestamp} maupun pencarian alternatif.
+
 \subsubsection{Urutan Timestamp Langsung}
 Pembanding timestamp merupakan perbandingan terkontrol untuk mengisolasi konsekuensi asumsi satu urutan global berdasarkan waktu fisik. Pembanding ini tidak mewakili verifier terbaik yang tersedia; hasilnya membatasi kesimpulan pada strategi pengurutan yang dibandingkan.
 
@@ -177,15 +237,15 @@ Keluarannya adalah prasyarat didukung, prasyarat tidak didukung, atau tidak dapa
 Analisis ini tidak diterjemahkan otomatis dari sembarang DFA dan tidak disamakan dengan penerimaan seluruh urutan topologis. Validasi memakai aturan prasyarat serta pemeriksaan lintasan independen, bukan label eksistensial. Perbandingan dengan verifier utama dilakukan pada profil aturan yang berlaku untuk keduanya, dengan label masing-masing serta label kesalahan aplikasi dilaporkan terpisah. Prototipe pendahuluan dapat digunakan kembali setelah aturan dan gerbang bukti diselaraskan.
 
 \subsection{Rancangan Penjelasan Ketidaksesuaian}
-Penerimaan menyertakan satu urutan saksi. Penolakan menyertakan model, identitas alur kerja, peristiwa relevan, batasan urutan, serta ringkasan pencarian tuntas. Satu urutan yang gagal bukan \ist{counterexample} yang cukup untuk semantik eksistensial karena urutan lain mungkin diterima. Ringkasan eksplorasi pada graf penuh menjadi dasar kesimpulan, sementara irisan peristiwa hanya membantu penjelasan.
+Penerimaan menyertakan satu urutan saksi. Penolakan menyertakan model, identitas alur kerja, peristiwa relevan, batasan urutan, serta ringkasan pencarian tuntas. Penolakan oleh pemeriksaan lokal menyebut layanan, peristiwa layanan tersebut, dan simbol yang tidak diterima automaton proyeksinya. Satu urutan yang gagal bukan \ist{counterexample} yang cukup untuk semantik eksistensial karena urutan lain mungkin diterima. Ringkasan eksplorasi pada graf penuh menjadi dasar kesimpulan, sementara irisan peristiwa hanya membantu penjelasan.
 
 Kasus sederhana seperti pengiriman yang diketahui mendahului pembayaran dapat ditampilkan bersama lintasan dan transisi yang bertentangan. Jika alasan ringkas belum dapat diperoleh dengan benar, seluruh graf alur kerja dilaporkan. Tidak diklaim adanya \ist{counterexample} minimal atau bahwa subgraf penjelasan selalu membuktikan ketidaksesuaian secara mandiri. Ukuran penjelasan tetap diukur sebagai keluaran pendukung, dengan kebenaran dan batas maknanya diperiksa lebih dahulu.
 
 \section{Lingkungan Pengembangan}
 \subsection{Lingkungan dan Bahan Penelitian}
-Verifier dirancang dengan pemisahan \ist{adapter}, graf, model alur kerja, pencarian, dan pemformat keluaran. Aplikasi terkontrol terdiri atas empat proses layanan dengan penyimpanan lokal terpisah. Aksi pembayaran merupakan simulasi dan tidak memakai penyedia pembayaran atau transaksi keuangan nyata.
+Verifier dirancang dengan pemisahan \ist{adapter}, graf, model alur kerja, pencarian, dan pemformat keluaran. Aplikasi terkontrol terdiri atas empat proses layanan, yaitu order, payment, shipping, dan notification, dengan penyimpanan lokal terpisah. Aksi pembayaran merupakan simulasi dan tidak memakai penyedia pembayaran atau transaksi keuangan nyata.
 
-Prototipe pendahuluan pada workspace peneliti menyediakan dasar pemeriksaan \ist{offline} dan demo alur pemesanan dengan proses terpisah. Pemeriksaan pendahuluan memakai aturan prasyarat kausal dan diselaraskan untuk analisis kedua; pencarian eksistensial terhadap DFA serta tiga pembanding perlu dikembangkan dan diuji. Pipeline dirancang untuk memproses ekspor SDK nyata hingga keputusan dan penjelasan. Versi implementasi, SDK, dependensi, dan profil konvensi dikunci sebelum pengumpulan data resmi.
+Prototipe pendahuluan pada workspace peneliti menyediakan dasar pemeriksaan \ist{offline} dan demo alur pemesanan dengan proses terpisah. Pemeriksaan pendahuluan memakai aturan prasyarat kausal dan diselaraskan untuk analisis kedua; pemeriksaan lokal, pencarian eksistensial terhadap DFA, serta empat pembanding perlu dikembangkan dan diuji. Pipeline dirancang untuk memproses ekspor SDK nyata hingga keputusan dan penjelasan. Versi implementasi, SDK, dependensi, dan profil konvensi dikunci sebelum pengumpulan data resmi.
 
 Spesifikasi perangkat, sistem operasi, versi \ist{runtime}, konfigurasi instrumentasi, dan konfigurasi eksportir akan dicatat pada manifest eksperimen. Nilai perangkat keras tidak ditetapkan sebelum mesin eksperimen dipilih. Demo HTTP konkuren digunakan untuk kasus dasar. Evaluasi penerapan menggunakan satu aplikasi \ist{microservices} sumber terbuka pihak lain yang memiliki alur kerja berbasis pesan dan dapat diinstrumentasi. Target awalnya adalah satu jalur OpenTelemetry Demo berlisensi Apache-2.0 \citep{oteldemo2025}; revisi dan konfigurasi reproduksi tercantum pada Lampiran~\ref{app:external}. Targetnya adalah publikasi pesanan oleh checkout melalui Kafka dan pemrosesan pada accounting. Model mengikuti perilaku revisi tersebut: accounting mengurai dan mencatat pesanan melalui log.
 
@@ -229,9 +289,9 @@ Uji pengumpulan SDK dan penutupan terbatas pada 7 Oktober 2026 menghasilkan dua 
 Kontrol turunan atas bukti tersimpan menguji kehilangan/tambahan rekaman, fase pemrosesan, restart, pembuangan peristiwa, dan perubahan jam. Kontrol tersebut merupakan pengujian gerbang bukti. Data kelayakan dipisahkan dari korpus resmi; implementasi pencarian DFA, pembanding, serta eksperimen kesalahan bisnis independen merupakan pekerjaan berikutnya.
 
 \subsubsection{Cakupan Minimum dan Prioritas Pengurangan}
-Cakupan minimum mencakup verifier eksistensial, tiga pembanding pada Bagian~\ref{sec:comparators}, analisis prasyarat terbatas, kontrak observasi dan penanganan bukti tidak memadai, suite \ist{oracle} graf kecil, aplikasi terkontrol empat layanan, satu jalur ekspor SDK nyata, serta satu alur kerja aplikasi eksternal. S1--S10 tetap menjadi keluarga konseptual pada korpus terkontrol atau sintetis; seluruh keluarga tidak diwajibkan muncul pada aplikasi eksternal. Pada aplikasi eksternal dipilih kasus normal, pergeseran jam, dan kehilangan telemetri yang sesuai perilaku aslinya. Kasus kesalahan bisnis hanya ditambahkan jika memiliki persyaratan dan fakta aplikasi independen; kontrol atas ekspor tidak dihitung sebagai kesalahan bisnis. Jika kelayakan integrasi berhasil tetapi kelayakan kesalahan bisnis gagal, hasil eksternal tetap dibatasi pada integrasi, sedangkan deteksi kesalahan aplikasi wajib diuji pada aplikasi terkontrol. Penggantian target diperlukan bila kontrak integrasinya sendiri tidak dapat dipenuhi.
+Cakupan minimum mencakup verifier eksistensial dengan pemeriksaan lokal, empat pembanding pada Bagian~\ref{sec:comparators}, analisis prasyarat terbatas, kontrak observasi dan penanganan bukti tidak memadai, suite \ist{oracle} graf kecil, aplikasi terkontrol empat layanan, satu jalur ekspor SDK nyata, serta satu alur kerja aplikasi eksternal. S1--S10 tetap menjadi keluarga konseptual pada korpus terkontrol atau sintetis; seluruh keluarga tidak diwajibkan muncul pada aplikasi eksternal. Pada aplikasi eksternal dipilih kasus normal, pergeseran jam, dan kehilangan telemetri yang sesuai perilaku aslinya. Kasus kesalahan bisnis hanya ditambahkan jika memiliki persyaratan dan fakta aplikasi independen; kontrol atas ekspor tidak dihitung sebagai kesalahan bisnis. Jika kelayakan integrasi berhasil tetapi kelayakan kesalahan bisnis gagal, hasil eksternal tetap dibatasi pada integrasi, sedangkan deteksi kesalahan aplikasi wajib diuji pada aplikasi terkontrol. Penggantian target diperlukan bila kontrak integrasinya sendiri tidak dapat dipenuhi.
 
-Matriks menggunakan kombinasi representatif yang ditetapkan sebelum korpus resmi dibentuk. Jika jadwal terancam, pengurangan dimulai dari patch kesalahan bisnis eksternal dan profil penutupan eksternal tambahan, lalu aplikasi kedua, beban 1.000--5.000 peristiwa, dan variasi pengukuran waktu di luar profil utama. Profil pengumpulan eksternal normal yang sudah terbatas tetap digunakan. Gerbang bukti minimum, validasi oracle, tiga pembanding, analisis prasyarat tanpa pengulangan, kasus S7, dan pengendalian lebar dipertahankan. Penjelasan menggunakan graf penuh bila ringkasan belum tersedia; optimasi irisan tidak menjadi syarat selesai.
+Matriks menggunakan kombinasi representatif yang ditetapkan sebelum korpus resmi dibentuk. Jika jadwal terancam, pengurangan dimulai dari patch kesalahan bisnis eksternal dan profil penutupan eksternal tambahan, lalu aplikasi kedua, beban 1.000--5.000 peristiwa, dan variasi pengukuran waktu di luar profil utama. Profil pengumpulan eksternal normal yang sudah terbatas tetap digunakan. Gerbang bukti minimum, validasi oracle, empat pembanding, analisis prasyarat tanpa pengulangan, kasus S7, dan pengendalian lebar dipertahankan. Penjelasan menggunakan graf penuh bila ringkasan belum tersedia; optimasi irisan tidak menjadi syarat selesai.
 
 \section{Protokol Evaluasi dan Metodologi}
 \subsection{Skenario dan Label Acuan}
@@ -247,10 +307,10 @@ Label perilaku aplikasi berasal dari skenario, catatan aksi, dan fakta bisnis ya
   \toprule ID & Skenario & Perlakuan & Acuan \\
   \midrule\endhead
   S1 & Sekuensial sesuai & Graf mengikuti kata yang diterima model & Kompatibel \\
-  S2 & Konkuren sesuai & Pembayaran dan reservasi dapat bertukar urutan; model menerima keduanya & Kompatibel \\
+  S2 & Konkuren sesuai & Pengiriman dan notifikasi dapat bertukar urutan; model menerima keduanya & Kompatibel \\
   S3 & Pergeseran jam & \ist{Timestamp} diubah; peristiwa dan sisi dari S2 tetap & Kompatibel \\
   S4 & Transisi dini terbukti & Graf memaksa pengiriman sebelum pembayaran & Tidak kompatibel \\
-  S5 & Aksi wajib tidak dilakukan & Pembayaran/reservasi tidak dilakukan; observasi alur kerja tertutup lengkap & Tidak kompatibel \\
+  S5 & Aksi wajib tidak dilakukan & Pembayaran/notifikasi tidak dilakukan; observasi alur kerja tertutup lengkap & Tidak kompatibel \\
   S6 & Aksi duplikat & Dua pengiriman bisnis nyata; model hanya menerima satu & Tidak kompatibel \\
   S7 & Prasyarat tidak terurut & Pembayaran dan pengiriman tidak terurut; ada urutan pembayaran lebih dahulu & Kompatibel \\
   S8 & Kehilangan telemetri & Aksi aplikasi tetap; peristiwa/sisi ekspor dihapus dan kelengkapan dicabut & Tidak dapat disimpulkan \\
@@ -263,7 +323,7 @@ S7 menguji batas interpretasi kesesuaian eksistensial. Pada varian aplikasi, pen
 
 \subsection{Desain Eksperimen dan Protokol Pengukuran}
 \subsubsection{Variabel dan Korpus}
-Variabel utama adalah strategi pemeriksaan: pencarian eksistensial, satu urutan topologis deterministik, timestamp langsung, dan timestamp dengan batas galat. Analisis prasyarat dilaksanakan terpisah pada profil dependensi eksplisit. Faktor utama adalah jenis skenario, jumlah peristiwa, lebar poset penuh, pergeseran jam, dan kualitas bukti. Ukuran DFA serta kepadatan sisi dicatat dan dijaga tetap dalam setiap seri skala. Aturan, input normalisasi, mesin, serta kondisi proses dijaga sama pada pasangan pengukuran.
+Variabel utama adalah strategi pemeriksaan: pencarian eksistensial, \ist{multitrace} tanpa sisi lintas layanan, satu urutan topologis deterministik, timestamp langsung, dan timestamp dengan batas galat. Analisis prasyarat dilaksanakan terpisah pada profil dependensi eksplisit. Faktor utama adalah jenis skenario, jumlah peristiwa, lebar poset penuh, pergeseran jam, dan kualitas bukti. Ukuran DFA serta kepadatan sisi dicatat dan dijaga tetap dalam setiap seri skala. Aturan, input normalisasi, mesin, serta kondisi proses dijaga sama pada pasangan pengukuran.
 
 Korpus dibagi menurut tujuan: suite graf kecil untuk validasi implementasi, kasus berpasangan untuk mengisolasi informasi kausal dan pencarian, eksekusi terkontrol dengan fakta kesalahan aplikasi independen, serta integrasi eksternal terbatas. Kasus pencarian mencakup model yang menerima seluruh pertukaran peristiwa tidak terurut dan model yang menerima hanya sebagian urutan, dengan lebar serta jumlah urutan diterima dicatat untuk graf kecil. Hasil tiap tujuan dilaporkan dalam tabel terpisah.
 
@@ -283,7 +343,7 @@ Waktu verifikasi inti diukur setelah parsing dan normalisasi selesai. Secara ter
 \subsubsection{Metrik Ketepatan dan Cakupan}
 Empat kelompok metrik utama adalah ketepatan keputusan kesesuaian observasi, cakupan keputusan, waktu verifikasi, dan ukuran penjelasan. Ketepatan mencakup FPR, FNR, \ist{precision}, dan \ist{recall}; jumlah konfigurasi pencarian menjadi ukuran pendukung biaya eksplorasi. Deteksi kesalahan aplikasi merupakan evaluasi praktis terpisah dengan label dan matriks keputusan sendiri. Jumlah layanan dan titik bisnis yang membutuhkan tambahan instrumentasi dilaporkan sebagai deskripsi penerapan, bukan klaim overhead aplikasi tanpa eksperimen tersendiri.
 
-Pada korpus lengkap, ketidaksesuaian observasi merupakan kelas positif. \ist{True positive} ($TP$) menyatakan observasi tidak kompatibel dengan model yang ditolak benar; \ist{false positive} ($FP$) menyatakan observasi kompatibel dengan model yang ditolak; \ist{false negative} ($FN$) menyatakan observasi tidak kompatibel dengan model yang diterima; \ist{true negative} ($TN$) menyatakan observasi kompatibel dengan model yang diterima. Label menggunakan semantik eksistensial untuk empat strategi kesesuaian. Matriks ini mengukur keputusan terhadap definisi kompatibilitas, bukan superioritas deteksi kesalahan aplikasi. Analisis prasyarat memiliki matriks sendiri dengan kelas positif berupa prasyarat tidak didukung menurut oracle lintasan independen; labelnya tidak dipaksakan mengikuti kompatibilitas eksistensial.
+Pada korpus lengkap, ketidaksesuaian observasi merupakan kelas positif. \ist{True positive} ($TP$) menyatakan observasi tidak kompatibel dengan model yang ditolak benar; \ist{false positive} ($FP$) menyatakan observasi kompatibel dengan model yang ditolak; \ist{false negative} ($FN$) menyatakan observasi tidak kompatibel dengan model yang diterima; \ist{true negative} ($TN$) menyatakan observasi kompatibel dengan model yang diterima. Label menggunakan semantik eksistensial untuk lima strategi kesesuaian. Matriks ini mengukur keputusan terhadap definisi kompatibilitas, bukan superioritas deteksi kesalahan aplikasi. Analisis prasyarat memiliki matriks sendiri dengan kelas positif berupa prasyarat tidak didukung menurut oracle lintasan independen; labelnya tidak dipaksakan mengikuti kompatibilitas eksistensial.
 
 Ketepatan deteksi kesalahan aplikasi dilaporkan terpisah menurut fakta bisnis, termasuk kesalahan yang observasinya masih kompatibel dengan model; dua jenis ketepatan tersebut tidak digabungkan. Pada evaluasi aplikasi, kelas positif adalah kesalahan bisnis yang diketahui dari fakta aplikasi; keluaran tidak kompatibel dengan model dihitung sebagai alarm, keluaran kompatibel dengan model sebagai tidak ada alarm, dan keluaran tidak dapat disimpulkan sebagai \ist{abstain}. Untuk analisis prasyarat pada profil yang sesuai, prasyarat tidak didukung dihitung sebagai alarm dan prasyarat didukung sebagai tidak ada alarm. Matriks TP, FP, FN, TN, metrik yang sama, dan cakupan dilaporkan untuk label aplikasi bagi setiap pemeriksa yang berlaku, termasuk S7. Alarm prasyarat pada aplikasi yang sebenarnya benar tetap dihitung sebagai FP menurut label aplikasi, meskipun benar menurut label dukungan lintasan. Hasil diuraikan menurut jenis kesalahan dan sumber observasi agar angka agregat tidak menutupi batas kemampuan deteksi.
 \begin{align}
@@ -302,7 +362,7 @@ Jumlah keputusan benar terhadap seluruh input berlabel juga dilaporkan, bersama 
 \label{sec:statistics}
 Unit independen adalah satu graf dasar yang dibangkitkan dengan seed berbeda atau satu eksekusi aplikasi dari keadaan baru. Semua perubahan jam, kehilangan bukti, dan pengulangan waktu dari unit yang sama berada dalam satu kelompok. Hasil disajikan per sumber, keluarga skenario, dan label. Fixture validasi serta kontrol turunan dilaporkan secara deskriptif; inferensi hanya berlaku pada variasi unit yang disampel menurut generator atau prosedur eksekusi yang dibekukan.
 
-Perbandingan utama pada label aplikasi adalah verifier eksistensial terhadap masing-masing dari tiga pembanding dan terhadap analisis prasyarat pada profil yang sesuai. Untuk kelas aplikasi benar dan kelas aplikasi salah, indikator keputusan benar pada pasangan yang sama dibandingkan menggunakan uji McNemar eksak dua sisi: banyaknya pasangan tidak selaras diuji dengan distribusi binomial berparameter $1/2$ \citep{rstats2026,rbinom2026}. Empat perbandingan tersebut masing-masing diuji pada kelas aplikasi benar dan salah, sehingga terdapat delapan pengujian. Pengujian ini memakai koreksi Holm pada tingkat keluarga $\alpha=0{,}05$; ukuran keluarga tetap delapan bila sebagian pengujian tidak tersedia. Setiap perbandingan memakai satu profil utama yang dinyatakan dalam manifest dan satu observasi dasar per unit independen; pergeseran turunan tidak ditumpuk sebagai sampel tambahan. Pengujian per skenario atau pergeseran tambahan bersifat eksploratif.
+Perbandingan utama pada label aplikasi adalah verifier eksistensial terhadap masing-masing dari empat pembanding dan terhadap analisis prasyarat pada profil yang sesuai. Untuk kelas aplikasi benar dan kelas aplikasi salah, indikator keputusan benar pada pasangan yang sama dibandingkan menggunakan uji McNemar eksak dua sisi: banyaknya pasangan tidak selaras diuji dengan distribusi binomial berparameter $1/2$ \citep{rstats2026,rbinom2026}. Lima perbandingan tersebut masing-masing diuji pada kelas aplikasi benar dan salah, sehingga terdapat sepuluh pengujian. Pengujian ini memakai koreksi Holm pada tingkat keluarga $\alpha=0{,}05$; ukuran keluarga tetap sepuluh bila sebagian pengujian tidak tersedia. Setiap perbandingan memakai satu profil utama yang dinyatakan dalam manifest dan satu observasi dasar per unit independen; pergeseran turunan tidak ditumpuk sebagai sampel tambahan. Pengujian per skenario atau pergeseran tambahan bersifat eksploratif.
 
 Uji keputusan memakai pasangan yang keduanya memberikan keputusan biner dan melaporkan jumlah pasangan terpakai serta dikeluarkan. Coverage seluruh input dan pasangan yang salah satu pemeriksanya abstain tetap dilaporkan terpisah. Jika tidak ada pasangan tidak selaras, $p=1$; jika tidak ada pasangan yang memenuhi syarat, pengujian tidak terdefinisi. Pembandingan ini mengukur ketepatan bersyarat pada pasangan yang diputuskan, sehingga kesimpulan selalu disertai cakupan.
 
@@ -325,10 +385,10 @@ Kesesuaian dengan oracle independen terutama memvalidasi implementasi. Analisis 
 
 Kriteria penerimaan prototipe ditetapkan sebagai berikut.
 \begin{enumerate}
-  \item Keputusan verifier eksistensial sesuai \ist{oracle} pada 100\% kasus lengkap dalam suite graf kecil yang telah ditetapkan, tanpa \ist{abstain}. Suite mencakup kasus diterima, ditolak, beberapa urutan dengan hanya satu saksi diterima, dan cabang alur kerja; batas ukuran, jumlah kasus, generator, serta \ist{seed} dicatat sebelum evaluasi resmi. \ist{Oracle} memakai enumerasi independen.
+  \item Keputusan verifier eksistensial sesuai \ist{oracle} pada 100\% kasus lengkap dalam suite graf kecil yang telah ditetapkan, tanpa \ist{abstain}. Suite mencakup kasus diterima, ditolak, beberapa urutan dengan hanya satu saksi diterima, dan cabang alur kerja; batas ukuran, jumlah kasus, generator, serta \ist{seed} dicatat sebelum evaluasi resmi. \ist{Oracle} memakai enumerasi independen. Keputusan dengan dan tanpa pemeriksaan lokal harus identik pada seluruh suite.
   \item Seluruh kasus uji dengan kehilangan bukti yang diketahui, referensi rusak, atau siklus menghasilkan tidak dapat disimpulkan; kesalahan format dilaporkan sebagai kesalahan masukan. Seluruh uji penghentian pencarian karena batas sumber daya menghasilkan tidak dapat disimpulkan, bukan penolakan.
   \item Pada 100\% pasangan uji dengan hanya \ist{timestamp} atau urutan ekspor berubah, keputusan verifier eksistensial dan keluaran penjelasan kanonis tetap sama. Pembanding topologis dan analisis prasyarat juga tidak berubah karena pergeseran timestamp; pembanding waktu memang dapat berubah. Timestamp yang ditampilkan sebagai metadata boleh berubah; identitas peristiwa, saksi, serta irisan penjelasan dibandingkan setelah metadata waktu dikeluarkan.
-  \item Tiga pembanding wajib selesai dan diuji terhadap definisinya masing-masing, termasuk urutan deterministik yang gagal ketika alternatif diterima serta keputusan tidak dapat disimpulkan pada interval waktu ambigu. Analisis prasyarat diuji terhadap oracle lintasan pada profil tanpa pengulangan. Keputusan yang berbeda dari label eksistensial tidak dianggap kesalahan implementasi pemeriksa dengan semantik lain.
+  \item Empat pembanding wajib selesai dan diuji terhadap definisinya masing-masing, termasuk penerimaan \ist{multitrace} yang mencakup seluruh penerimaan verifier utama, termasuk urutan deterministik yang gagal ketika alternatif diterima serta keputusan tidak dapat disimpulkan pada interval waktu ambigu. Analisis prasyarat diuji terhadap oracle lintasan pada profil tanpa pengulangan. Keputusan yang berbeda dari label eksistensial tidak dianggap kesalahan implementasi pemeriksa dengan semantik lain.
   \item Sedikitnya satu ekspor SDK nyata berhasil diproses dari input OTLP JSON hingga keputusan dan penjelasan. Satu jalur integrasi aplikasi eksternal dijalankan dengan revisi, kontrak, model, label observasi independen, serta patch instrumentasi yang dapat diperiksa. Evaluasi kesalahan bisnis wajib tersedia pada aplikasi terkontrol; kasus eksternal hanya diklaim sebagai evaluasi kesalahan bisnis bila oracle aplikasi dan patch kesalahannya tersedia.
 \end{enumerate}
 

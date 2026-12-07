@@ -4,18 +4,17 @@
 \usetikzlibrary{arrows.meta,positioning}
 \begin{document}
 \begin{tikzpicture}[box/.style={draw,rounded corners=2pt,align=center,
-  text width=3.5cm,minimum height=1.1cm,font=\small},
+  text width=3.3cm,minimum height=1.1cm,font=\small},
   arrow/.style={-{Latex},thick}]
   \node[box] (o) at (0,0) {Pesanan dibuat\\\texttt{order.created}};
-  \node[box] (p) at (4.3,1.4) {Pembayaran berhasil\\\texttt{payment.succeeded}};
-  \node[box] (i) at (4.3,-1.4) {Persediaan tersedia\\\texttt{stock.reserved}};
-  \node[box] (s) at (8.6,0) {Pengiriman dimulai\\\texttt{shipping.started}};
+  \node[box] (p) at (4.1,0) {Pembayaran berhasil\\\texttt{payment.succeeded}};
+  \node[box] (s) at (8.2,1.4) {Pengiriman dimulai\\\texttt{shipping.started}};
+  \node[box] (n) at (8.2,-1.4) {Notifikasi terkirim\\\texttt{notification.sent}};
   \draw[arrow] (o) -- (p);
-  \draw[arrow] (o) -- (i);
   \draw[arrow] (p) -- (s);
-  \draw[arrow] (i) -- (s);
-  \node[align=center,font=\small,text width=11cm] at (4.3,-3.0)
-    {Pembayaran dan persediaan boleh selesai dalam urutan mana pun.\\
-     Graf membatasi kandidat urutan; model menentukan urutan yang diizinkan.};
+  \draw[arrow] (p) -- (n);
+  \node[align=center,font=\small,text width=11cm] at (4.1,-3.0)
+    {Pengiriman dan notifikasi bergantung pada pembayaran,\\
+     tetapi boleh selesai dalam urutan mana pun satu sama lain.};
 \end{tikzpicture}
 \end{document}
