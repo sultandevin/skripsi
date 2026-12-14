@@ -12,19 +12,6 @@ Pemeriksaan utama menggunakan semantik eksistensial pada Persamaan~\ref{eq:exist
   \label{fig:architecture}
 \end{figure}
 
-\subsection{Ruang Lingkup dan Batasan}
-Ruang lingkup penelitian dibatasi sebagai berikut.
-\begin{enumerate}
-  \item Objek uji mencakup aplikasi terkontrol, graf sintetis, dan satu alur kerja aplikasi sumber terbuka, dengan OpenTelemetry Demo rilis 2.0.2 sebagai target awal. Jalur eksternal menjadi evaluasi integrasi terbatas; manfaat pencarian dan deteksi kesalahan aplikasi diuji pada aplikasi terkontrol dan graf sintetis.
-  \item Spesifikasi utama berupa mesin keadaan berhingga untuk alur kerja terbatas per alur kerja. Penerimaan memakai semantik eksistensial atas urutan topologis sebagaimana dijelaskan pada Bab II. Analisis prasyarat kausal kedua dibatasi pada aturan dependensi eksplisit dan menggunakan label dukungan lintasan tersendiri. Penelitian tidak mengembangkan bahasa formal baru, tidak memverifikasi konsensus, dan tidak membuktikan \ist{liveness} tanpa batas.
-  \item Verifikasi dilakukan secara \ist{offline} terhadap hasil observasi eksekusi. Istilah \ist{runtime} merujuk pada sumber bukti yang diperoleh saat aplikasi berjalan; pemeriksaan \ist{streaming} dan intervensi otomatis tidak termasuk sasaran awal.
-  \item Masukan awal berupa ekspor OTLP JSON yang dinormalisasi. Dukungan terhadap format biner, semua varian backend tracing, dan instrumentasi otomatis seluruh aplikasi berada di luar lingkup.
-  \item Identitas peristiwa, identitas alur kerja, dan semantik arah dependensi ditentukan dalam kontrak instrumentasi. \ist{Trace} standar tanpa informasi bisnis yang memadai tidak dianggap cukup untuk seluruh aturan.
-  \item Tidak semua \ist{span link} diperlakukan sebagai \ist{happened-before}. Hubungan dipakai hanya jika makna kausal dan titik peristiwanya dapat dipertanggungjawabkan.
-  \item Pembanding wajib meliputi \ist{multitrace} tanpa sisi lintas layanan, timestamp langsung, timestamp dengan batas galat jam, dan satu urutan topologis deterministik. Analisis prasyarat dibatasi pada aturan dependensi eksplisit.
-  \item Penjelasan pelanggaran berupa irisan peristiwa relevan yang deterministik. Minimalitas global contoh penyangkal (\ist{counterexample}) dan efektivitas penjelasan melalui studi pengguna berada di luar ruang lingkup.
-\end{enumerate}
-
 \section{Rancangan Sistem}
 \subsection{Tahapan Penelitian}
 Tahapan penelitian ditunjukkan pada Gambar~\ref{fig:methodology} dan dijelaskan sebagai berikut.
@@ -47,12 +34,8 @@ Tahapan penelitian ditunjukkan pada Gambar~\ref{fig:methodology} dan dijelaskan 
 
 \subsection{Kontrak Observasi dan Pembentukan Graf}
 \subsubsection{Informasi Standar dan Instrumentasi Aplikasi}
-Kontrak observasi membedakan tiga sumber informasi.
-\begin{enumerate}
-  \item Informasi standar OpenTelemetry: identitas \ist{trace}/\ist{span}, hubungan induk--anak, \ist{link}, peristiwa pada \ist{span}, serta konteks komunikasi pesan. Informasi ini menyediakan struktur observasi dan korelasi, tetapi tidak otomatis menetapkan dependensi bisnis \citep{otelapi,otelmessaging}.
-  \item Instrumentasi bisnis aplikasi: identitas alur seperti \kode{order.id} dan titik bisnis seperti \kode{payment.succeeded}. Makna, waktu pencatatan, serta pemetaannya ke simbol model ditentukan pengembang, meskipun disimpan melalui atribut dan \ist{span event} standar.
-  \item Metadata kausal tambahan: nomor urut lokal atau referensi pendahulu yang secara eksplisit merekam dependensi sesuai kontrak. Metadata ini digunakan jika hubungan yang diperlukan tidak dapat diperoleh dari konteks standar yang tersedia.
-\end{enumerate}
+Kontrak observasi membedakan tiga sumber informasi. Sumber pertama adalah informasi standar OpenTelemetry, yaitu identitas \ist{trace}/\ist{span}, hubungan induk--anak, \ist{link}, peristiwa pada \ist{span}, serta konteks komunikasi pesan. Informasi ini menyediakan struktur observasi dan korelasi, tetapi tidak otomatis menetapkan dependensi bisnis \citep{otelapi,otelmessaging}. Sumber kedua adalah instrumentasi bisnis aplikasi, misalnya identitas alur \kode{order.id} dan titik bisnis \kode{payment.succeeded}; makna, waktu pencatatan, serta pemetaannya ke simbol model ditentukan pengembang, meskipun disimpan melalui atribut dan \ist{span event} standar. Sumber ketiga adalah metadata kausal tambahan, yaitu nomor urut lokal atau referensi pendahulu yang secara eksplisit merekam dependensi sesuai kontrak. Metadata ini hanya digunakan jika hubungan yang diperlukan tidak dapat diperoleh dari konteks standar yang tersedia.
+
 Kelengkapan bukti juga merupakan jaminan pengumpulan terkontrol, bukan properti otomatis dari ekspor OTLP. Dengan demikian, kontribusi kontrak mencakup pemilihan peristiwa, korelasi alur, arti sisi kausal, dan syarat kecukupan bukti.
 
 \subsubsection{Unit Peristiwa dan Identitas Alur Kerja}
@@ -63,13 +46,7 @@ Peristiwa bisnis direkam pada titik yang ditetapkan kontrak. Keberhasilan pembay
 Pengelompokan dilakukan menurut atribut bisnis, misalnya \kode{order.id}. Peristiwa antara, yang tidak cocok dengan alias aturan, tetap disimpan karena dapat menjadi bagian lintasan kausal. Referensi lintas pesanan tidak ditelusuri sebagai dependensi yang sah. Referensi tersebut ditandai sebagai cacat bukti, sehingga tidak terjadi pemenuhan prasyarat dari pesanan lain.
 
 \subsubsection{Sumber Sisi yang Diterima}
-Graf $G_w=(V_w,D_w)$ dibentuk per alur kerja. Sisi $D_w$ diterima dari sumber berikut.
-\begin{enumerate}
-  \item Urutan eksekusi lokal yang dijamin instrumentasi. Peristiwa pada satu urutan eksekusi diberi nomor urut atau referensi pendahulu. Kesamaan layanan tanpa jaminan satu urutan eksekusi tidak cukup, karena satu proses dapat menangani pekerjaan konkuren.
-  \item Hubungan awal \ist{span} induk menuju awal \ist{span} anak sesuai konteks yang diketahui. Hubungan tersebut tidak diperluas menjadi urutan akhir induk terhadap seluruh peristiwa anak.
-  \item Hubungan pengiriman menuju pemrosesan pesan dengan identitas pesan dan konteks yang cocok, sesuai kontrak propagasi \citep{otelmessaging}.
-  \item \ist{Link} atau referensi pendahulu yang secara eksplisit diberi makna kausal dalam instrumentasi aplikasi. \ist{Link} umum yang semantiknya tidak ditetapkan tidak digunakan sebagai sisi berarah \citep{otelapi}.
-\end{enumerate}
+Graf $G_w=(V_w,D_w)$ dibentuk per alur kerja, dan sisi $D_w$ hanya diterima dari empat sumber. Sumber pertama adalah urutan eksekusi lokal yang dijamin instrumentasi melalui nomor urut atau referensi pendahulu; kesamaan layanan saja tidak cukup karena satu proses dapat menangani pekerjaan konkuren. Sumber kedua adalah hubungan awal \ist{span} induk menuju awal \ist{span} anak sesuai konteks yang diketahui, tanpa diperluas menjadi urutan akhir induk terhadap seluruh peristiwa anak. Sumber ketiga adalah hubungan pengiriman menuju pemrosesan pesan dengan identitas pesan dan konteks yang cocok, sesuai kontrak propagasi \citep{otelmessaging}. Sumber keempat adalah \ist{link} atau referensi pendahulu yang secara eksplisit diberi makna kausal dalam instrumentasi aplikasi; \ist{link} umum yang semantiknya tidak ditetapkan tidak digunakan sebagai sisi berarah \citep{otelapi}.
 
 Prototipe penelitian disebut PORV. Nama alat dan repositori tetap \kode{porv}; prefiks \kode{porv} juga dipertahankan sebagai ruang nama atribut khusus penelitian; atribut ini bukan atribut standar OpenTelemetry. \kode{porv.predecessors} memuat daftar identitas peristiwa pendahulu dalam alur kerja yang sama. Setiap referensi menyatakan bahwa pendahulu harus muncul sebelum peristiwa yang mereferensikannya. \kode{porv.causal} merupakan penanda bernilai benar/salah pada \ist{link} yang menyatakan bahwa hubungan tersebut memiliki makna kausal sesuai kontrak; identitas kedua titik dan arah hubungan tetap harus ditetapkan secara eksplisit. \ist{Link} tanpa penanda atau tanpa kontrak arah tidak dipakai untuk menyimpulkan sisi kausal. Format serialisasi atribut dibekukan bersama kontrak sebelum eksperimen.
 

@@ -337,25 +337,20 @@ Telah dipersiapkan dan disusun oleh\\
 \MakeUppercase{\@fullname}\\
 \@idnum\\
 \vspace{1.0cm}
-\if@msproposal%
-Draf proposal untuk penelaahan\\
-Tanggal seminar: \expandafter{\@examdate}\\
-\else%
 Telah dipertahankan di depan Tim Penguji\\
 pada tanggal \expandafter{\@examdate}\\
-\fi%
 \vspace{0.5cm}
 Susunan Tim Penguji\\
 
 \vspace{4.0cm}
-\begin{tabular}{p{6.5cm}p{6.5cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.5cm}>{\raggedright\arraybackslash}p{6.5cm}}
 \@firstsupervisor&\@firstexaminer\\
 Pembimbing & Ketua Penguji
 \end{tabular}
 
 \bigskip
 \vspace{3.0cm}
-\begin{tabular}{p{6.5cm}p{6.5cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.5cm}>{\raggedright\arraybackslash}p{6.5cm}}
 &\@secondexaminer\\
 &Anggota Penguji
 \end{tabular}
