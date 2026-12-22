@@ -1,0 +1,20 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\begin{tikzpicture}[box/.style={draw,rounded corners=2pt,align=center,
+  text width=3.3cm,minimum height=1.1cm,font=\small},
+  arrow/.style={-{Latex},thick}]
+  \node[box] (o) at (0,0) {Pesanan dibuat\\\texttt{order.created}};
+  \node[box] (p) at (4.1,0) {Pembayaran berhasil\\\texttt{payment.succeeded}};
+  \node[box] (s) at (8.2,1.4) {Pengiriman dimulai\\\texttt{shipping.started}};
+  \node[box] (n) at (8.2,-1.4) {Notifikasi terkirim\\\texttt{notification.sent}};
+  \draw[arrow] (o) -- (p);
+  \draw[arrow] (p) -- (s);
+  \draw[arrow] (p) -- (n);
+  \node[align=center,font=\small,text width=11cm] at (4.1,-3.0)
+    {Pengiriman dan notifikasi bergantung pada pembayaran,\\
+     tetapi boleh selesai dalam urutan mana pun satu sama lain.};
+\end{tikzpicture}
+\end{document}
