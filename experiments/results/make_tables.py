@@ -160,6 +160,24 @@ def main(raw, out):
         lines.append(r"\midrule" if off != shifts[-1] else "")
     lines += [r"\bottomrule", r"\end{tabular}"]
     write(out / "tab-e4-shift.tex", [l for l in lines if l != ""])
+
+    # E5 (optional until the OpenTelemetry Demo runs exist)
+    e5 = raw / "e5" / "e5.csv"
+    if e5.exists():
+        rows = list(csv.DictReader(open(e5)))
+        groups = [("Dasar", lambda v: v == "base"), ("Geser jam", lambda v: v.startswith("shift")), ("Kehilangan telemetri", lambda v: v.startswith("loss"))]
+        strat = ["existential", "multitrace", "topological", "timestamp", "interval"]
+        lines = [r"\begin{tabular}{@{}lrlllll@{}}", r"\toprule", r"Varian & Observasi & Eksist. & \ist{Multitrace} & Topologis & \ist{Timestamp} & Interval \\", r"\midrule"]
+        for label, pick in groups:
+            rs = [r for r in rows if pick(r["variant"])]
+            n_obs = len({(r["run"], r["variant"]) for r in rs})
+            cells = []
+            for st in strat:
+                c = Counter(r["verdict"] for r in rs if r["strategy"] == st)
+                cells.append("/".join(str(c[v]) for v in ("compatible", "incompatible", "inconclusive")))
+            lines.append(f"{label} & {n_obs} & " + " & ".join(cells) + r" \\")
+        lines += [r"\bottomrule", r"\end{tabular}"]
+        write(out / "tab-e5.tex", lines)
     print(out)
 
 
