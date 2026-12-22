@@ -1,0 +1,27 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usetikzlibrary{arrows.meta,automata,positioning}
+\begin{document}
+\begin{tikzpicture}[>={Latex},shorten >=1pt,auto,node distance=1.7cm,
+  every state/.style={minimum size=1.15cm,font=\small,inner sep=1pt},
+  every edge/.style={draw,thick},
+  lbl/.style={font=\small}]
+  \node[state,initial,initial text=] (q0) {$q_0$};
+  \node[state,right=of q0] (q1) {$q_1$};
+  \node[state,right=of q1] (q2) {$q_2$};
+  \node[state,above right=0.6cm and 1.5cm of q2] (q3) {$q_3$};
+  \node[state,below right=0.6cm and 1.5cm of q2] (q4) {$q_4$};
+  \node[state,accepting,below right=0.6cm and 1.5cm of q3] (q5) {$q_5$};
+  \path[->]
+    (q0) edge node[lbl] {$c$} (q1)
+    (q1) edge node[lbl] {$p$} (q2)
+    (q2) edge node[lbl] {$s$} (q3)
+    (q2) edge node[lbl,swap] {$n$} (q4)
+    (q3) edge node[lbl] {$n$} (q5)
+    (q4) edge node[lbl,swap] {$s$} (q5);
+  \node[align=left,font=\small,anchor=north west] at ([xshift=-0.6cm,yshift=-1.8cm]q0.south)
+    {$c$: \texttt{order.created}\quad $p$: \texttt{payment.succeeded}\quad
+     \\ $s$: \texttt{shipping.started}\quad $n$: \texttt{notification.sent}};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,175 @@
+\chapter{HASIL DAN PEMBAHASAN}
+\label{chap:hasil}
+
+% DRAFT 22 Desember 2026. Seluruh angka berasal dari run resmi final-1;
+% tabel dibangkitkan oleh experiments/results/make_tables.py dari folder
+% hasil mentah. Jangan ubah angka secara manual: jalankan ulang skrip.
+
+Bab ini melaporkan implementasi PORV dan hasil eksperimen E1--E4 sesuai protokol pada Bab~III. E1 memvalidasi kebenaran implementasi terhadap \ist{oracle} independen, E2 mengukur pengaruh informasi kausal dan pencarian urutan alternatif pada graf sintetis, E3 mengukur biaya dan skala, dan E4 mengukur deteksi kesalahan aplikasi pada aplikasi terkontrol. Evaluasi integrasi OpenTelemetry Demo (E5) dilaporkan pada Bagian~\ref{sec:hasil-e5}.
+
+\section{Implementasi Prototipe}
+\label{sec:implementasi}
+PORV diimplementasikan dalam bahasa Go sebagai satu modul dengan paket terpisah untuk model alur kerja, graf observasi, pencarian, pembanding, \ist{oracle}, generator sintetis, aplikasi terkontrol, dan \ist{runner} eksperimen. Pemeriksa prasyarat dari prototipe pendahuluan dipertahankan tanpa perubahan sebagai analisis kedua (Bagian~\ref{sec:prerequisite-analysis}). Perintah \kode{porv conform} menerima model YAML berbentuk Listing~\ref{lst:rules} dan ekspor OTLP JSON atau JSON ternormalisasi, lalu menghasilkan keputusan per alur kerja beserta saksi bila kompatibel.
+
+Komponen utama dan kesesuaiannya dengan rancangan adalah sebagai berikut.
+\begin{enumerate}
+  \item Model alur kerja dikompilasi menjadi DFA parsial. Transisi ganda pada pasangan keadaan dan simbol yang sama ditolak sebagai masukan tidak sah. Jenis peristiwa yang tidak dipetakan menjadi peristiwa konteks berlabel $\epsilon$.
+  \item Graf $G_w$ dibentuk per nilai atribut korelasi. Gerbang bukti mengembalikan status tidak dapat disimpulkan bila kelengkapan tidak dinyatakan, terdapat referensi tak terselesaikan, peristiwa bisnis tanpa korelasi, atau siklus (Bagian~\ref{sec:completeness}).
+  \item Pencarian eksistensial menelusuri konfigurasi $(S,q)$ secara mendalam dengan memoisasi dan kandidat diurutkan menurut identitas peristiwa, sehingga saksi bersifat deterministik. Batas $10^6$ konfigurasi dan 10 detik menghentikan pencarian dengan status tidak dapat disimpulkan; batas waktu diperiksa setiap 4.096 konfigurasi.
+  \item Pemeriksaan lokal (Bagian~\ref{sec:local-check}) membangun $\operatorname{Proj}(P,\Sigma_\ell)$ untuk setiap layanan melalui konstruksi himpunan bagian dengan penutupan $\epsilon$ atas simbol di luar $\Sigma_\ell$, lalu menjalankan pencarian yang sama pada peristiwa layanan tersebut dengan urutan yang diinduksi keterjangkauan.
+  \item Empat pembanding pada Bagian~\ref{sec:comparators} diimplementasikan pada masukan ternormalisasi yang sama. Pembanding \ist{multitrace} mempertahankan hanya sisi langsung antarperistiwa dalam layanan yang sama. Pembanding interval memutuskan hanya bila interval berurutan saling terpisah, yang setara dengan seluruh pasangan terpisah.
+  \item Dua \ist{oracle} tidak memakai pencarian yang dievaluasi: enumerasi seluruh urutan topologis tanpa memoisasi untuk graf kecil, dan program dinamis maju atas ideal urutan yang menghitung banyak urutan topologis serta banyak urutan yang diterima.
+  \item Generator sintetis membentuk $w$ rantai layanan dengan sisi lintas rantai acak ke arah maju. Lebar poset diverifikasi melalui pencocokan bipartit maksimum pada relasi keterjangkauan; graf dengan lebar berbeda dibuang. Model berupa DFA total acak dengan dua simbol per layanan; himpunan keadaan penerima dipilih dari distribusi keadaan akhir hasil program dinamis untuk menghasilkan kelas \textit{all} (semua urutan diterima), \textit{none} (tidak ada yang diterima), atau \textit{mixed} (sebagian diterima).
+  \item Aplikasi terkontrol terdiri atas layanan order, payment, shipping, dan notification sebagai proses terpisah dengan basis data SQLite masing-masing. Setiap layanan merekam peristiwa bisnis sebagai \ist{span} OTLP dengan \kode{order.id} dan \kode{porv.predecessors}, serta menulis catatan aksi ke berkas terpisah setelah perubahan tersimpan. Catatan aksi menjadi \ist{oracle} aplikasi dan sumber rekonsiliasi kelengkapan: kelengkapan hanya dinyatakan bila setiap aksi tercatat muncul pada ekspor dan tidak ada eksportir yang melaporkan kehilangan. Setiap layanan menunggu 5--20 ms secara acak sebelum menyimpan aksi agar jarak antarperistiwa menyerupai pemrosesan nyata.
+\end{enumerate}
+
+\section{Lingkungan dan Pelaksanaan Eksperimen}
+\label{sec:pelaksanaan}
+Eksperimen resmi dijalankan pada 22 Desember 2026 pada mesin awan dengan prosesor Intel Xeon 2,10~GHz empat inti, Linux amd64, dan Go 1.27.5. Versi kode PORV dicatat pada berkas \kode{porv-commit.txt} bersama hasil. Urutan pembekuan mengikuti Bagian~\ref{sec:statistics}: manifest prakalibrasi disimpan lebih dahulu, kalibrasi dijalankan dengan \ist{seed} 1, lalu manifest akhir \kode{final-1} dibekukan dengan \ist{seed} baru 2026122206 sebelum korpus resmi dibangkitkan. Kalibrasi tidak menghasilkan ketidaksesuaian \ist{oracle}, penghentian karena batas sumber daya, maupun sel yang gagal dibangkitkan, sehingga manifest akhir hanya berbeda pada versi dan \ist{seed}.
+
+Profil sintetis utama memuat $n\in\{4,8,12,16,20\}$, $w\in\{1,2,4\}$, dan DFA delapan keadaan, dengan 30 graf dasar independen per sel. Kelas \textit{mixed} tidak berlaku untuk $w=1$, sehingga terdapat 40 sel dan 1.200 graf dasar. Pergeseran jam $0$, $\pm100$~ms, $\pm1$~s, dan $\pm5$~menit diterapkan per layanan sebagai varian turunan; varian ini tetap berada dalam kelompok graf dasarnya. Waktu setiap strategi diukur dengan lima pemanasan dan 30 pengulangan per graf, diringkas sebagai median per graf.
+
+Aplikasi terkontrol dijalankan 30 kali dari keadaan baru untuk setiap skenario hidup, yaitu S1, S2, S4--S8, dan tiga varian S11, sehingga terdapat 300 eksekusi. S3 diturunkan dari setiap eksekusi dengan menggeser \ist{timestamp} payment dan notification ke depan serta shipping ke belakang, tanpa mengubah peristiwa dan sisi. Tiga varian S9 (korelasi hilang, referensi rusak, dan siklus) diturunkan dari setiap eksekusi S2. S10 diuji pada kelas \textit{mixed} graf sintetis sebagaimana Tabel~\ref{tab:scenarios}. Seluruh 300 eksekusi selesai tanpa kegagalan eksperimen.
+
+\section{Validasi Kebenaran Implementasi (E1)}
+\label{sec:hasil-e1}
+Suite graf kecil memuat graf dengan $n=1$--8 dan $w=1$--4 untuk ketiga kelas penerimaan, dengan 20 \ist{seed} per sel; kombinasi yang tidak dapat dibangkitkan dicatat dan dilewati. Label berasal dari enumerasi seluruh urutan topologis; graf terbesar memiliki 1.260 urutan. Tabel~\ref{tab:hasil-e1} menunjukkan bahwa keputusan pencarian, baik dengan maupun tanpa pemeriksaan lokal, sama dengan \ist{oracle} pada seluruh 1.400 graf tanpa \ist{abstain}. Jumlah urutan diterima dan total urutan dari program dinamis juga sama dengan hasil enumerasi pada seluruh graf. Kriteria pertama pada Bagian~\ref{sec:statistics} terpenuhi.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Kesesuaian pencarian eksistensial dengan \ist{oracle} enumerasi pada suite graf kecil}
+  \label{tab:hasil-e1}
+  \input{tables/tab-e1}
+\end{table}
+
+Kriteria kedua dan ketiga diuji pada data aplikasi. Seluruh 30 eksekusi S8 dan 90 varian S9 menghasilkan tidak dapat disimpulkan pada semua strategi. Uji unit memastikan penghentian karena batas konfigurasi menghasilkan tidak dapat disimpulkan, bukan penolakan. Pada 1.290 observasi aplikasi, termasuk seluruh varian pergeseran jam dan bukti bermasalah, keputusan verifier eksistensial sama dengan label enumerasi, dan keputusannya tidak berubah pada pergeseran jam mana pun.
+
+\section{Pengaruh Informasi Kausal dan Pencarian (E2)}
+\label{sec:hasil-e2}
+Tabel~\ref{tab:hasil-e2} merangkum keputusan setiap strategi terhadap label eksistensial pada konfigurasi utama, yaitu tanpa pergeseran jam dan $k=1$ untuk pembanding interval. Verifier eksistensial tidak membuat kesalahan pada 1.200 graf dan memutuskan seluruhnya. Pemeriksaan lokal menolak 202 dari 450 observasi tidak kompatibel sebelum pencarian graf penuh, dan keputusan dengan maupun tanpa pemeriksaan lokal identik.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Tingkat kesalahan terhadap label eksistensial per kelas penerimaan (graf sintetis, tanpa pergeseran jam)}
+  \label{tab:hasil-e2}
+  \input{tables/tab-e2-confusion}
+\end{table}
+
+Tiga pola terlihat. Pertama, \ist{multitrace} tanpa sisi lintas layanan menerima 118 dari 450 observasi tidak kompatibel (FNR 0,262), dan tidak pernah salah pada observasi kompatibel. Pola ini sesuai Bagian~\ref{sec:comparators}: menghapus sisi hanya dapat menambah penerimaan. Selisih tersebut mengukur kontribusi informasi kausal lintas layanan. Kedua, pada kelas \textit{all} yang menerima seluruh pertukaran, satu urutan topologis tidak pernah salah, sehingga pencarian tidak memberi keuntungan pada kelas ini. Pada kelas \textit{mixed}, satu urutan topologis menolak 145 dari 300 observasi yang sebenarnya kompatibel (FPR 0,483). Selisih ini mengukur manfaat pencarian urutan alternatif secara terpisah dari informasi kausal. Ketiga, \ist{timestamp} langsung menunjukkan kesalahan serupa pada kelas \textit{mixed} (FPR 0,490), ditambah kesalahan pada kelas \textit{all} dan \textit{none} ketika galat resolusi 1~ms membalik urutan peristiwa yang berdekatan; 98 dari 1.200 urutan \ist{timestamp} bertentangan dengan sisi kausal. Pembanding interval hanya memutuskan 37,7\% masukan, dan kesalahan di antara keputusannya terpusat pada kelas \textit{mixed}.
+
+Tabel~\ref{tab:hasil-e2-paired} menyajikan perbandingan berpasangan. Pada seluruh pembanding, tidak ada pasangan dengan pembanding benar sementara verifier eksistensial salah ($c=0$), sesuai definisi label eksistensial. Karena label ini secara definisi mengikuti tujuan verifier utama, uji McNemar pada E2 bersifat eksploratif; ukuran utamanya adalah selisih galat beserta interval kepercayaan \ist{bootstrap}.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Perbandingan berpasangan terhadap verifier eksistensial pada graf sintetis. $b$: hanya eksistensial benar; $c$: hanya pembanding benar. Selisih galat = galat pembanding dikurangi galat eksistensial pada seluruh masukan, IK \ist{bootstrap} klaster berstrata 10.000 replikasi}
+  \label{tab:hasil-e2-paired}
+  \input{tables/tab-e2-paired}
+\end{table}
+
+Tabel~\ref{tab:hasil-e2-interval} menunjukkan pertukaran risiko dan cakupan pembanding interval. Pada $k=0$, pembanding ini setara dengan \ist{timestamp} langsung. Menaikkan $k$ menurunkan cakupan dengan cepat, terutama setelah pergeseran jam, karena batas galat setiap layanan ikut melebar. Varian pergeseran berasal dari graf dasar yang sama dan disajikan secara deskriptif.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Cakupan dan galat pembanding interval terhadap label eksistensial per pergeseran jam dan pengali $k$}
+  \label{tab:hasil-e2-interval}
+  \input{tables/tab-e2-interval}
+\end{table}
+
+\section{Biaya dan Skala (E3)}
+\label{sec:hasil-e3}
+Tabel~\ref{tab:hasil-e3} dan Gambar~\ref{fig:hasil-e3} menunjukkan waktu verifikasi inti verifier eksistensial, termasuk pemeriksaan lokal, serta jumlah konfigurasi yang dieksplorasi. Tidak ada pencarian yang mencapai batas: konfigurasi maksimum 5.692 pada $n=20$ dan $w=4$, jauh di bawah $10^6$, dan persentil ke-95 waktu inti tertinggi 0,82~ms, jauh di bawah 10 detik. Cakupan keputusan 100\% dan proporsi penghentian 0\%, sehingga target operasional pada Bagian~\ref{sec:statistics} ($\geq95\%$ dan $\leq5\%$) terpenuhi.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Waktu inti dan jumlah konfigurasi verifier eksistensial dengan pemeriksaan lokal (30 graf per kelas)}
+  \label{tab:hasil-e3}
+  \input{tables/tab-e3}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=0.48\textwidth,height=5.5cm,xlabel={$n$},ylabel={P95 waktu inti ($\mu$s)},ymode=log,xtick={4,8,12,16,20},legend pos=north west,legend style={font=\scriptsize},tick label style={font=\scriptsize},label style={font=\small}]
+      \addplot+[mark=o] table[x=n,y=p95_us]{tables/e3-existential-w1.dat};
+      \addplot+[mark=square] table[x=n,y=p95_us]{tables/e3-existential-w2.dat};
+      \addplot+[mark=triangle] table[x=n,y=p95_us]{tables/e3-existential-w4.dat};
+      \legend{$w=1$,$w=2$,$w=4$}
+    \end{axis}
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}
+    \begin{axis}[width=0.48\textwidth,height=5.5cm,xlabel={$n$},ylabel={Konfigurasi maksimum},ymode=log,xtick={4,8,12,16,20},legend pos=north west,legend style={font=\scriptsize},tick label style={font=\scriptsize},label style={font=\small}]
+      \addplot+[mark=o] table[x=n,y=max_configs]{tables/e3-existential-w1.dat};
+      \addplot+[mark=square] table[x=n,y=max_configs]{tables/e3-existential-w2.dat};
+      \addplot+[mark=triangle] table[x=n,y=max_configs]{tables/e3-existential-w4.dat};
+      \legend{$w=1$,$w=2$,$w=4$}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Persentil ke-95 waktu inti dan konfigurasi maksimum verifier eksistensial terhadap jumlah peristiwa, dikelompokkan menurut lebar poset}
+  \label{fig:hasil-e3}
+\end{figure}
+
+Pada $w=1$, jumlah konfigurasi tumbuh linear terhadap $n$ karena hanya ada satu urutan. Pada $w=4$, konfigurasi maksimum tumbuh jauh lebih cepat, sesuai batas $|Q|(n+1)^w$ pada Bagian~\ref{sec:complexity}, tetapi tetap kecil karena sisi lintas rantai dan penghentian dini setelah saksi ditemukan. Pemeriksaan lokal menambah biaya pada model acak ini: median waktu pada $n=20$, $w=4$ adalah 17,6~$\mu$s dengan pemeriksaan lokal dan 6,1~$\mu$s tanpa pemeriksaan lokal, karena sebagian besar observasi kompatibel tetap harus menjalani pencarian graf penuh. Manfaat pemeriksaan lokal yang terukur adalah penolakan dini dengan penjelasan yang menyebut layanan penyebab, bukan penghematan waktu. Seluruh pembanding satu urutan berjalan di bawah 12~$\mu$s pada persentil ke-95.
+
+\section{Deteksi Kesalahan Aplikasi (E4)}
+\label{sec:hasil-e4}
+Catatan aksi menghasilkan label kesalahan yang sama dengan rancangan skenario pada seluruh 300 eksekusi: S4, S5, S6, S7, S11a (pengiriman sebelum percobaan ulang berhasil), dan S11b (kegagalan tercatat setelah keberhasilan) berlabel salah, sedangkan skenario lain berlabel benar. Tabel~\ref{tab:hasil-e4-scenario} menyajikan keputusan setiap strategi per skenario pada varian dasar tanpa pergeseran jam.
+
+\begin{table}[H]
+  \centering\footnotesize
+  \caption{Keputusan per skenario aplikasi terkontrol, 30 eksekusi per skenario, format kompatibel/tidak kompatibel/tidak dapat disimpulkan. Kolom ``Salah'' adalah label kesalahan dari catatan aksi}
+  \label{tab:hasil-e4-scenario}
+  \input{tables/tab-e4-scenario}
+\end{table}
+
+Verifier eksistensial menolak seluruh eksekusi S4, S5, S6, S11a, dan S11b. S5, S6, dan S11b ditolak oleh pemeriksaan lokal pada layanan payment atau shipping, sedangkan S4 dan S11a ditolak oleh pencarian tuntas karena sisi $s\prec p$ terekam. Verifier menerima seluruh eksekusi S7 sesuai rancangan: pembayaran dan pengiriman tidak terurut secara kausal, sehingga terdapat urutan yang diterima model meskipun aplikasi benar-benar mengirim sebelum pembayaran berhasil. \ist{Multitrace} menerima S4 dan S11a karena satu-satunya bukti pelanggaran adalah sisi lintas layanan. Analisis prasyarat mendeteksi S7 karena tidak ada lintasan dari pembayaran ke pengiriman, tetapi melewatkan S11b karena aturannya tidak memuat kegagalan setelah keberhasilan.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Matriks keputusan terhadap label kesalahan aplikasi (varian dasar, 300 eksekusi). Alarm = tidak kompatibel}
+  \label{tab:hasil-e4-confusion}
+  \input{tables/tab-e4-confusion}
+\end{table}
+
+Tabel~\ref{tab:hasil-e4-confusion} dan Tabel~\ref{tab:hasil-e4-mcnemar} merangkum deteksi kesalahan aplikasi. Tidak ada strategi yang membuat alarm palsu pada eksekusi benar. Dari sepuluh uji McNemar yang direncanakan, empat berbeda bermakna setelah koreksi Holm, seluruhnya pada kelas aplikasi salah. Verifier eksistensial lebih baik daripada \ist{multitrace} (60 pasangan berbanding 0). \ist{Timestamp} langsung, interval, dan satu urutan topologis lebih baik daripada verifier eksistensial, seluruhnya karena S7. Analisis prasyarat setara (30 berbanding 30): keduanya melewatkan kesalahan yang berbeda.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Uji McNemar eksak dua sisi terhadap verifier eksistensial pada label aplikasi, koreksi Holm atas sepuluh uji. $b$: hanya eksistensial benar; $c$: hanya pembanding benar}
+  \label{tab:hasil-e4-mcnemar}
+  \input{tables/tab-e4-mcnemar}
+\end{table}
+
+Keunggulan pembanding waktu pada S7 bergantung pada jam bersama yang andal. Seluruh layanan berjalan pada satu mesin, sehingga \ist{timestamp} tanpa pergeseran mencerminkan urutan nyata. Tabel~\ref{tab:hasil-e4-shift} menunjukkan bahwa pergeseran sekecil 100~ms membuat \ist{timestamp} langsung menolak seluruh 90 eksekusi benar yang diputuskan, sedangkan keputusan verifier eksistensial tidak berubah pada pergeseran mana pun. Pembanding interval tetap tidak membuat kesalahan, tetapi cakupannya turun ke 0\% pada $k=1$ dan sekitar 10\% pada $k=0{,}5$ setelah pergeseran.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Pengaruh pergeseran jam pada aplikasi terkontrol (300 eksekusi per baris; ``Salah'' dan FP terhadap label aplikasi)}
+  \label{tab:hasil-e4-shift}
+  \input{tables/tab-e4-shift}
+\end{table}
+
+Keberhasilan satu urutan topologis pada S7 tidak menunjukkan kemampuan deteksi. Urutan tersebut memilih kandidat menurut identitas peristiwa, dan identitas \ist{span} dibangkitkan acak, sehingga pembayaran atau pengiriman terpilih lebih dahulu secara kebetulan; hasilnya 18 dari 30 eksekusi ditolak.
+
+\section{Integrasi OpenTelemetry Demo (E5)}
+\label{sec:hasil-e5}
+% PLACEHOLDER: diisi setelah run E5 pada mesin peneliti (Docker).
+\textbf{[Bagian ini menunggu run E5.]} Bagian ini akan melaporkan eksekusi jalur checkout--Kafka--accounting OpenTelemetry Demo 2.0.2 dengan tiga titik pada Tabel~\ref{tab:external-checkpoints}: jumlah eksekusi normal, hasil rekonsiliasi kelengkapan, keputusan verifier eksistensial dan pembanding pada observasi normal, varian pergeseran jam, serta varian kehilangan telemetri. Sesuai Bagian~\ref{sec:external-contract}, kedua urutan topologis jalur normal diterima model, sehingga jalur ini hanya menjadi bukti integrasi, bukan bukti manfaat pencarian. Uji kelayakan 7 Oktober 2026 telah menunjukkan pengumpulan SDK dan penutupan terbatas pada tiga eksekusi normal (Bagian~\ref{sec:feasibility-status}).
+
+\section{Pembahasan}
+\label{sec:pembahasan}
+Pertanyaan pertama, pembentukan representasi urutan parsial dari observasi OpenTelemetry, dijawab oleh aplikasi terkontrol. Dengan kontrak yang memuat \kode{order.id}, \kode{porv.predecessors}, dan rekonsiliasi catatan aksi, seluruh 270 observasi lengkap membentuk graf yang keputusannya sama dengan label enumerasi, dan seluruh observasi tidak lengkap atau bermasalah dikenali sebagai tidak dapat disimpulkan.
+
+Pertanyaan kedua, pemeriksaan kompatibilitas ketika bukti tidak selalu memadai, dijawab oleh E1 dan E3. Implementasi sesuai \ist{oracle} independen pada seluruh suite, gerbang bukti tidak pernah menghasilkan penolakan dari bukti yang tidak lengkap, dan seluruh pencarian pada profil utama selesai jauh di bawah batas sumber daya.
+
+Pertanyaan ketiga dijawab secara terpisah untuk informasi kausal dan pencarian. Informasi kausal lintas layanan menentukan deteksi ketika pelanggaran hanya tampak melalui sisi antarlayanan: tanpa sisi tersebut, \ist{multitrace} melewatkan 26\% observasi tidak kompatibel pada graf sintetis dan setengah kesalahan aplikasi. Pencarian urutan alternatif hanya bermanfaat pada model dengan penerimaan campuran; pada model yang menerima seluruh pertukaran, satu urutan topologis sudah cukup. Pengurutan berdasarkan waktu fisik sebanding dengan satu urutan topologis ketika jam akurat, bahkan lebih baik pada S7, tetapi gagal total setelah pergeseran jam yang kecil. Batas utama verifier eksistensial adalah S7: kesalahan aplikasi yang tidak meninggalkan sisi kausal tetap kompatibel dengan model. Untuk kasus tersebut, analisis prasyarat atau acuan jam bersama yang andal memberi informasi yang tidak dimiliki pencarian eksistensial.
+
+\section{Ancaman terhadap Validitas Hasil}
+\label{sec:ancaman-hasil}
+\begin{enumerate}
+  \item Model sintetis adalah DFA total acak dengan himpunan penerima yang dipilih untuk mencapai kelas tertentu. Model tersebut tidak mewakili seluruh bentuk model alur kerja nyata, sehingga besaran kesalahan pembanding pada E2 berlaku untuk generator ini.
+  \item Seluruh layanan aplikasi terkontrol berjalan pada satu mesin dengan jam bersama. Keunggulan pembanding waktu pada S7 bergantung pada kondisi tersebut; pergeseran jam diterapkan secara \ist{offline} sebagai varian turunan, bukan sebagai jam terpisah yang sebenarnya.
+  \item Jeda pemrosesan 5--20 ms merupakan pilihan desain. Tanpa jeda, peristiwa pada satu mesin berjarak kurang dari 1~ms dan pembanding interval hampir selalu menahan keputusan.
+  \item \ist{Oracle} aplikasi bergantung pada penempatan pencatatan aksi yang dipercaya, dan fakta urutan diambil dari jam mesin yang sama.
+  \item Waktu diukur pada satu mesin awan; angka absolut dapat berbeda pada mesin lain, tetapi pola terhadap $n$ dan $w$ menjadi fokus analisis.
+  \item Ukuran penjelasan (Bagian~\ref{sec:statistics}) belum dilaporkan pada draf ini.
+\end{enumerate}
