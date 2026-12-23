@@ -1,0 +1,11 @@
+comparator,app_class,eligible,excluded,existential_only_correct,comparator_only_correct,p_exact,p_holm
+multitrace,correct,90,30,0,0,1.0,1.0
+multitrace,faulty,180,0,60,0,1.734723475976807e-18,1.734723475976807e-17
+topological,correct,90,30,0,0,1.0,1.0
+topological,faulty,180,0,0,18,7.62939453125e-06,5.340576171875e-05
+timestamp,correct,90,30,0,0,1.0,1.0
+timestamp,faulty,180,0,0,30,1.862645149230957e-09,1.6763806343078613e-08
+interval,correct,86,34,0,0,1.0,1.0
+interval,faulty,172,8,0,30,1.862645149230957e-09,1.6763806343078613e-08
+prerequisite,correct,90,30,0,0,1.0,1.0
+prerequisite,faulty,180,0,30,30,1.0,1.0

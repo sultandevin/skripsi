@@ -1,0 +1,1351 @@
+run,closure_found,complete,variant,shift_ns,strategy,expected,verdict,reason
+20261223T142704Z-a98e2a30,True,True,base,0,existential,compatible,compatible,witness found
+20261223T142704Z-a98e2a30,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T142704Z-a98e2a30,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T142704Z-a98e2a30,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T142704Z-a98e2a30,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T142704Z-a98e2a30,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T142704Z-a98e2a30,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T142704Z-a98e2a30,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T142704Z-a98e2a30,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T142704Z-a98e2a30,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T142704Z-a98e2a30,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T142704Z-a98e2a30,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T142704Z-a98e2a30,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T142704Z-a98e2a30,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T142704Z-a98e2a30,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T142704Z-a98e2a30,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T142704Z-a98e2a30,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T142704Z-a98e2a30,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T142704Z-a98e2a30,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T142704Z-a98e2a30,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of e22d3922acee64778185682b0e8e7646:2b78350dc370c244:event:0 and e22d3922acee64778185682b0e8e7646:2b78350dc370c244:event:1 is ambiguous
+20261223T142704Z-a98e2a30,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T142704Z-a98e2a30,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T142704Z-a98e2a30,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T142704Z-a98e2a30,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T142704Z-a98e2a30,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of e22d3922acee64778185682b0e8e7646:2b78350dc370c244:event:0 and e22d3922acee64778185682b0e8e7646:2b78350dc370c244:event:1 is ambiguous
+20261223T142704Z-a98e2a30,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T142704Z-a98e2a30,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T142704Z-a98e2a30,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T142704Z-a98e2a30,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T142704Z-a98e2a30,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of e22d3922acee64778185682b0e8e7646:2b78350dc370c244:event:0 and e22d3922acee64778185682b0e8e7646:2b78350dc370c244:event:1 is ambiguous
+20261223T142704Z-a98e2a30,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T142704Z-a98e2a30,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T142704Z-a98e2a30,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T142704Z-a98e2a30,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T142704Z-a98e2a30,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of e22d3922acee64778185682b0e8e7646:d3fc33b469862b45:event:0 and e22d3922acee64778185682b0e8e7646:2b78350dc370c244:event:0 is ambiguous
+20261223T142704Z-a98e2a30,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T142704Z-a98e2a30,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T142704Z-a98e2a30,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T142704Z-a98e2a30,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T142704Z-a98e2a30,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T142704Z-a98e2a30,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T142704Z-a98e2a30,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T142704Z-a98e2a30,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T142704Z-a98e2a30,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T142704Z-a98e2a30,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T143153Z-1241e34a,True,True,base,0,existential,compatible,compatible,witness found
+20261223T143153Z-1241e34a,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T143153Z-1241e34a,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T143153Z-1241e34a,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T143153Z-1241e34a,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T143153Z-1241e34a,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T143153Z-1241e34a,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T143153Z-1241e34a,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T143153Z-1241e34a,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T143153Z-1241e34a,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T143153Z-1241e34a,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T143153Z-1241e34a,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T143153Z-1241e34a,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T143153Z-1241e34a,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T143153Z-1241e34a,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T143153Z-1241e34a,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T143153Z-1241e34a,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T143153Z-1241e34a,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T143153Z-1241e34a,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T143153Z-1241e34a,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of df181207664294a0cbb557f8d6cb607d:34136ade4bd6ced0:event:0 and df181207664294a0cbb557f8d6cb607d:34136ade4bd6ced0:event:1 is ambiguous
+20261223T143153Z-1241e34a,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T143153Z-1241e34a,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T143153Z-1241e34a,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T143153Z-1241e34a,True,True,shift-acc--1s,1000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T143153Z-1241e34a,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of df181207664294a0cbb557f8d6cb607d:bd998fb747aea222:event:0 and df181207664294a0cbb557f8d6cb607d:34136ade4bd6ced0:event:0 is ambiguous
+20261223T143153Z-1241e34a,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T143153Z-1241e34a,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T143153Z-1241e34a,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T143153Z-1241e34a,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T143153Z-1241e34a,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of df181207664294a0cbb557f8d6cb607d:34136ade4bd6ced0:event:0 and df181207664294a0cbb557f8d6cb607d:34136ade4bd6ced0:event:1 is ambiguous
+20261223T143153Z-1241e34a,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T143153Z-1241e34a,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T143153Z-1241e34a,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T143153Z-1241e34a,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T143153Z-1241e34a,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of df181207664294a0cbb557f8d6cb607d:bd998fb747aea222:event:0 and df181207664294a0cbb557f8d6cb607d:34136ade4bd6ced0:event:0 is ambiguous
+20261223T143153Z-1241e34a,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T143153Z-1241e34a,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T143153Z-1241e34a,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T143153Z-1241e34a,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T143153Z-1241e34a,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T143153Z-1241e34a,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T143153Z-1241e34a,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T143153Z-1241e34a,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T143153Z-1241e34a,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T143153Z-1241e34a,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T143615Z-4692597c,True,True,base,0,existential,compatible,compatible,witness found
+20261223T143615Z-4692597c,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T143615Z-4692597c,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T143615Z-4692597c,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T143615Z-4692597c,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T143615Z-4692597c,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T143615Z-4692597c,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T143615Z-4692597c,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T143615Z-4692597c,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T143615Z-4692597c,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T143615Z-4692597c,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T143615Z-4692597c,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T143615Z-4692597c,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T143615Z-4692597c,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T143615Z-4692597c,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T143615Z-4692597c,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T143615Z-4692597c,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T143615Z-4692597c,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T143615Z-4692597c,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T143615Z-4692597c,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of 9d358e28c7efdc21e373f33be5117d81:8a314f74728d55e6:event:0 and 9d358e28c7efdc21e373f33be5117d81:8a314f74728d55e6:event:1 is ambiguous
+20261223T143615Z-4692597c,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T143615Z-4692597c,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T143615Z-4692597c,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T143615Z-4692597c,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T143615Z-4692597c,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of 9d358e28c7efdc21e373f33be5117d81:8a314f74728d55e6:event:0 and 9d358e28c7efdc21e373f33be5117d81:e3c4177837fcf268:event:0 is ambiguous
+20261223T143615Z-4692597c,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T143615Z-4692597c,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T143615Z-4692597c,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T143615Z-4692597c,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T143615Z-4692597c,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of 9d358e28c7efdc21e373f33be5117d81:8a314f74728d55e6:event:0 and 9d358e28c7efdc21e373f33be5117d81:8a314f74728d55e6:event:1 is ambiguous
+20261223T143615Z-4692597c,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T143615Z-4692597c,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T143615Z-4692597c,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T143615Z-4692597c,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T143615Z-4692597c,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of 9d358e28c7efdc21e373f33be5117d81:e3c4177837fcf268:event:0 and 9d358e28c7efdc21e373f33be5117d81:8a314f74728d55e6:event:0 is ambiguous
+20261223T143615Z-4692597c,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T143615Z-4692597c,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T143615Z-4692597c,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T143615Z-4692597c,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T143615Z-4692597c,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T143615Z-4692597c,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T143615Z-4692597c,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T143615Z-4692597c,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T143615Z-4692597c,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T143615Z-4692597c,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T144034Z-82b8961e,True,True,base,0,existential,compatible,compatible,witness found
+20261223T144034Z-82b8961e,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T144034Z-82b8961e,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T144034Z-82b8961e,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T144034Z-82b8961e,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T144034Z-82b8961e,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T144034Z-82b8961e,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T144034Z-82b8961e,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T144034Z-82b8961e,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T144034Z-82b8961e,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T144034Z-82b8961e,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T144034Z-82b8961e,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T144034Z-82b8961e,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T144034Z-82b8961e,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T144034Z-82b8961e,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T144034Z-82b8961e,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T144034Z-82b8961e,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T144034Z-82b8961e,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T144034Z-82b8961e,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T144034Z-82b8961e,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of b7107a09b2ace0cf6e3a0cb50edf8d63:b5ba16bc9e134b99:event:0 and b7107a09b2ace0cf6e3a0cb50edf8d63:b5ba16bc9e134b99:event:1 is ambiguous
+20261223T144034Z-82b8961e,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T144034Z-82b8961e,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T144034Z-82b8961e,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T144034Z-82b8961e,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T144034Z-82b8961e,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of b7107a09b2ace0cf6e3a0cb50edf8d63:b5ba16bc9e134b99:event:0 and b7107a09b2ace0cf6e3a0cb50edf8d63:b5ba16bc9e134b99:event:1 is ambiguous
+20261223T144034Z-82b8961e,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T144034Z-82b8961e,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T144034Z-82b8961e,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T144034Z-82b8961e,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T144034Z-82b8961e,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of b7107a09b2ace0cf6e3a0cb50edf8d63:b5ba16bc9e134b99:event:0 and b7107a09b2ace0cf6e3a0cb50edf8d63:b5ba16bc9e134b99:event:1 is ambiguous
+20261223T144034Z-82b8961e,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T144034Z-82b8961e,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T144034Z-82b8961e,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T144034Z-82b8961e,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T144034Z-82b8961e,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of b7107a09b2ace0cf6e3a0cb50edf8d63:9f1cc3106a153aed:event:0 and b7107a09b2ace0cf6e3a0cb50edf8d63:b5ba16bc9e134b99:event:0 is ambiguous
+20261223T144034Z-82b8961e,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T144034Z-82b8961e,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T144034Z-82b8961e,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T144034Z-82b8961e,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T144034Z-82b8961e,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T144034Z-82b8961e,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T144034Z-82b8961e,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T144034Z-82b8961e,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T144034Z-82b8961e,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T144034Z-82b8961e,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T144450Z-d9121ced,True,True,base,0,existential,compatible,compatible,witness found
+20261223T144450Z-d9121ced,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T144450Z-d9121ced,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T144450Z-d9121ced,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T144450Z-d9121ced,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T144450Z-d9121ced,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T144450Z-d9121ced,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T144450Z-d9121ced,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T144450Z-d9121ced,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T144450Z-d9121ced,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T144450Z-d9121ced,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T144450Z-d9121ced,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T144450Z-d9121ced,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T144450Z-d9121ced,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T144450Z-d9121ced,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T144450Z-d9121ced,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T144450Z-d9121ced,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T144450Z-d9121ced,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T144450Z-d9121ced,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T144450Z-d9121ced,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of e4257bcf9d6e82fe51cc2e1482ed3fcb:85c821adb5812720:event:0 and e4257bcf9d6e82fe51cc2e1482ed3fcb:85c821adb5812720:event:1 is ambiguous
+20261223T144450Z-d9121ced,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T144450Z-d9121ced,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T144450Z-d9121ced,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T144450Z-d9121ced,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T144450Z-d9121ced,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of e4257bcf9d6e82fe51cc2e1482ed3fcb:85c821adb5812720:event:0 and e4257bcf9d6e82fe51cc2e1482ed3fcb:85c821adb5812720:event:1 is ambiguous
+20261223T144450Z-d9121ced,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T144450Z-d9121ced,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T144450Z-d9121ced,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T144450Z-d9121ced,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T144450Z-d9121ced,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of e4257bcf9d6e82fe51cc2e1482ed3fcb:85c821adb5812720:event:0 and e4257bcf9d6e82fe51cc2e1482ed3fcb:85c821adb5812720:event:1 is ambiguous
+20261223T144450Z-d9121ced,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T144450Z-d9121ced,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T144450Z-d9121ced,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T144450Z-d9121ced,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T144450Z-d9121ced,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of e4257bcf9d6e82fe51cc2e1482ed3fcb:8ba0c117022bc2ab:event:0 and e4257bcf9d6e82fe51cc2e1482ed3fcb:85c821adb5812720:event:0 is ambiguous
+20261223T144450Z-d9121ced,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T144450Z-d9121ced,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T144450Z-d9121ced,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T144450Z-d9121ced,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T144450Z-d9121ced,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T144450Z-d9121ced,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T144450Z-d9121ced,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T144450Z-d9121ced,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T144450Z-d9121ced,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T144450Z-d9121ced,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T144940Z-4d95e83c,True,True,base,0,existential,compatible,compatible,witness found
+20261223T144940Z-4d95e83c,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T144940Z-4d95e83c,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T144940Z-4d95e83c,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T144940Z-4d95e83c,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T144940Z-4d95e83c,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T144940Z-4d95e83c,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T144940Z-4d95e83c,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T144940Z-4d95e83c,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T144940Z-4d95e83c,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T144940Z-4d95e83c,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T144940Z-4d95e83c,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T144940Z-4d95e83c,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T144940Z-4d95e83c,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T144940Z-4d95e83c,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T144940Z-4d95e83c,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T144940Z-4d95e83c,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T144940Z-4d95e83c,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T144940Z-4d95e83c,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T144940Z-4d95e83c,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of f00394e58862f636aac0ec2a5de93afd:6d462469158b1c89:event:0 and f00394e58862f636aac0ec2a5de93afd:6d462469158b1c89:event:1 is ambiguous
+20261223T144940Z-4d95e83c,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T144940Z-4d95e83c,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T144940Z-4d95e83c,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T144940Z-4d95e83c,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T144940Z-4d95e83c,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of f00394e58862f636aac0ec2a5de93afd:6d462469158b1c89:event:0 and f00394e58862f636aac0ec2a5de93afd:6d462469158b1c89:event:1 is ambiguous
+20261223T144940Z-4d95e83c,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T144940Z-4d95e83c,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T144940Z-4d95e83c,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T144940Z-4d95e83c,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T144940Z-4d95e83c,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of f00394e58862f636aac0ec2a5de93afd:6d462469158b1c89:event:0 and f00394e58862f636aac0ec2a5de93afd:6d462469158b1c89:event:1 is ambiguous
+20261223T144940Z-4d95e83c,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T144940Z-4d95e83c,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T144940Z-4d95e83c,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T144940Z-4d95e83c,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T144940Z-4d95e83c,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of f00394e58862f636aac0ec2a5de93afd:9ae969d757cd95be:event:0 and f00394e58862f636aac0ec2a5de93afd:6d462469158b1c89:event:0 is ambiguous
+20261223T144940Z-4d95e83c,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T144940Z-4d95e83c,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T144940Z-4d95e83c,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T144940Z-4d95e83c,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T144940Z-4d95e83c,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T144940Z-4d95e83c,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T144940Z-4d95e83c,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T144940Z-4d95e83c,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T144940Z-4d95e83c,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T144940Z-4d95e83c,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T145435Z-0f14fa01,True,True,base,0,existential,compatible,compatible,witness found
+20261223T145435Z-0f14fa01,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T145435Z-0f14fa01,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T145435Z-0f14fa01,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T145435Z-0f14fa01,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T145435Z-0f14fa01,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T145435Z-0f14fa01,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T145435Z-0f14fa01,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T145435Z-0f14fa01,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T145435Z-0f14fa01,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T145435Z-0f14fa01,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T145435Z-0f14fa01,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T145435Z-0f14fa01,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T145435Z-0f14fa01,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T145435Z-0f14fa01,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T145435Z-0f14fa01,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T145435Z-0f14fa01,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T145435Z-0f14fa01,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T145435Z-0f14fa01,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T145435Z-0f14fa01,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of 7d6fcca107416abdbe993f9dc9681011:e61366aead35648d:event:0 and 7d6fcca107416abdbe993f9dc9681011:e61366aead35648d:event:1 is ambiguous
+20261223T145435Z-0f14fa01,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T145435Z-0f14fa01,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T145435Z-0f14fa01,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T145435Z-0f14fa01,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T145435Z-0f14fa01,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of 7d6fcca107416abdbe993f9dc9681011:e61366aead35648d:event:0 and 7d6fcca107416abdbe993f9dc9681011:e61366aead35648d:event:1 is ambiguous
+20261223T145435Z-0f14fa01,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T145435Z-0f14fa01,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T145435Z-0f14fa01,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T145435Z-0f14fa01,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T145435Z-0f14fa01,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of 7d6fcca107416abdbe993f9dc9681011:e61366aead35648d:event:0 and 7d6fcca107416abdbe993f9dc9681011:e61366aead35648d:event:1 is ambiguous
+20261223T145435Z-0f14fa01,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T145435Z-0f14fa01,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T145435Z-0f14fa01,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T145435Z-0f14fa01,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T145435Z-0f14fa01,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of 7d6fcca107416abdbe993f9dc9681011:c16cddf2175ffc04:event:0 and 7d6fcca107416abdbe993f9dc9681011:e61366aead35648d:event:0 is ambiguous
+20261223T145435Z-0f14fa01,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T145435Z-0f14fa01,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T145435Z-0f14fa01,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T145435Z-0f14fa01,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T145435Z-0f14fa01,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T145435Z-0f14fa01,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T145435Z-0f14fa01,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T145435Z-0f14fa01,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T145435Z-0f14fa01,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T145435Z-0f14fa01,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T145902Z-abf0e565,True,True,base,0,existential,compatible,compatible,witness found
+20261223T145902Z-abf0e565,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T145902Z-abf0e565,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T145902Z-abf0e565,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T145902Z-abf0e565,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T145902Z-abf0e565,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T145902Z-abf0e565,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T145902Z-abf0e565,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T145902Z-abf0e565,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T145902Z-abf0e565,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T145902Z-abf0e565,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T145902Z-abf0e565,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T145902Z-abf0e565,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T145902Z-abf0e565,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T145902Z-abf0e565,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T145902Z-abf0e565,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T145902Z-abf0e565,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T145902Z-abf0e565,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T145902Z-abf0e565,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T145902Z-abf0e565,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of 0ef73d2ed1490b09733a7b1b118f8f31:963a2993ff64b1dc:event:0 and 0ef73d2ed1490b09733a7b1b118f8f31:963a2993ff64b1dc:event:1 is ambiguous
+20261223T145902Z-abf0e565,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T145902Z-abf0e565,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T145902Z-abf0e565,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T145902Z-abf0e565,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T145902Z-abf0e565,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of 0ef73d2ed1490b09733a7b1b118f8f31:963a2993ff64b1dc:event:0 and 0ef73d2ed1490b09733a7b1b118f8f31:963a2993ff64b1dc:event:1 is ambiguous
+20261223T145902Z-abf0e565,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T145902Z-abf0e565,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T145902Z-abf0e565,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T145902Z-abf0e565,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T145902Z-abf0e565,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of 0ef73d2ed1490b09733a7b1b118f8f31:963a2993ff64b1dc:event:0 and 0ef73d2ed1490b09733a7b1b118f8f31:963a2993ff64b1dc:event:1 is ambiguous
+20261223T145902Z-abf0e565,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T145902Z-abf0e565,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T145902Z-abf0e565,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T145902Z-abf0e565,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T145902Z-abf0e565,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of 0ef73d2ed1490b09733a7b1b118f8f31:b7ce6eb921e66cba:event:0 and 0ef73d2ed1490b09733a7b1b118f8f31:963a2993ff64b1dc:event:0 is ambiguous
+20261223T145902Z-abf0e565,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T145902Z-abf0e565,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T145902Z-abf0e565,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T145902Z-abf0e565,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T145902Z-abf0e565,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T145902Z-abf0e565,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T145902Z-abf0e565,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T145902Z-abf0e565,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T145902Z-abf0e565,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T145902Z-abf0e565,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T150330Z-e1332394,True,True,base,0,existential,compatible,compatible,witness found
+20261223T150330Z-e1332394,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T150330Z-e1332394,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T150330Z-e1332394,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T150330Z-e1332394,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T150330Z-e1332394,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T150330Z-e1332394,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T150330Z-e1332394,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T150330Z-e1332394,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T150330Z-e1332394,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T150330Z-e1332394,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T150330Z-e1332394,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T150330Z-e1332394,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T150330Z-e1332394,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T150330Z-e1332394,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T150330Z-e1332394,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T150330Z-e1332394,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T150330Z-e1332394,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T150330Z-e1332394,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T150330Z-e1332394,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of 5f2da21648e0c87da825959ad0bd151a:a2c5ea4af0c1bcab:event:0 and 5f2da21648e0c87da825959ad0bd151a:a2c5ea4af0c1bcab:event:1 is ambiguous
+20261223T150330Z-e1332394,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T150330Z-e1332394,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T150330Z-e1332394,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T150330Z-e1332394,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T150330Z-e1332394,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of 5f2da21648e0c87da825959ad0bd151a:a2c5ea4af0c1bcab:event:0 and 5f2da21648e0c87da825959ad0bd151a:a2c5ea4af0c1bcab:event:1 is ambiguous
+20261223T150330Z-e1332394,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T150330Z-e1332394,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T150330Z-e1332394,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T150330Z-e1332394,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T150330Z-e1332394,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of 5f2da21648e0c87da825959ad0bd151a:a2c5ea4af0c1bcab:event:0 and 5f2da21648e0c87da825959ad0bd151a:a2c5ea4af0c1bcab:event:1 is ambiguous
+20261223T150330Z-e1332394,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T150330Z-e1332394,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T150330Z-e1332394,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T150330Z-e1332394,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T150330Z-e1332394,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of 5f2da21648e0c87da825959ad0bd151a:1250d125cea58b33:event:0 and 5f2da21648e0c87da825959ad0bd151a:a2c5ea4af0c1bcab:event:0 is ambiguous
+20261223T150330Z-e1332394,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T150330Z-e1332394,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T150330Z-e1332394,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T150330Z-e1332394,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T150330Z-e1332394,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T150330Z-e1332394,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T150330Z-e1332394,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T150330Z-e1332394,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T150330Z-e1332394,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T150330Z-e1332394,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T150743Z-0e1ed70b,True,True,base,0,existential,compatible,compatible,witness found
+20261223T150743Z-0e1ed70b,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T150743Z-0e1ed70b,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T150743Z-0e1ed70b,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T150743Z-0e1ed70b,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T150743Z-0e1ed70b,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T150743Z-0e1ed70b,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T150743Z-0e1ed70b,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T150743Z-0e1ed70b,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T150743Z-0e1ed70b,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T150743Z-0e1ed70b,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T150743Z-0e1ed70b,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T150743Z-0e1ed70b,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T150743Z-0e1ed70b,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T150743Z-0e1ed70b,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T150743Z-0e1ed70b,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T150743Z-0e1ed70b,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T150743Z-0e1ed70b,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T150743Z-0e1ed70b,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T150743Z-0e1ed70b,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of 6827e3c6fc5199e7531dc5fc93eadc5f:c6d90b1ce2af14c7:event:0 and 6827e3c6fc5199e7531dc5fc93eadc5f:c6d90b1ce2af14c7:event:1 is ambiguous
+20261223T150743Z-0e1ed70b,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T150743Z-0e1ed70b,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T150743Z-0e1ed70b,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T150743Z-0e1ed70b,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T150743Z-0e1ed70b,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of 6827e3c6fc5199e7531dc5fc93eadc5f:c6d90b1ce2af14c7:event:0 and 6827e3c6fc5199e7531dc5fc93eadc5f:c6d90b1ce2af14c7:event:1 is ambiguous
+20261223T150743Z-0e1ed70b,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T150743Z-0e1ed70b,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T150743Z-0e1ed70b,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T150743Z-0e1ed70b,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T150743Z-0e1ed70b,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of 6827e3c6fc5199e7531dc5fc93eadc5f:c6d90b1ce2af14c7:event:0 and 6827e3c6fc5199e7531dc5fc93eadc5f:c6d90b1ce2af14c7:event:1 is ambiguous
+20261223T150743Z-0e1ed70b,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T150743Z-0e1ed70b,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T150743Z-0e1ed70b,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T150743Z-0e1ed70b,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T150743Z-0e1ed70b,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of 6827e3c6fc5199e7531dc5fc93eadc5f:576aa358a63dda22:event:0 and 6827e3c6fc5199e7531dc5fc93eadc5f:c6d90b1ce2af14c7:event:0 is ambiguous
+20261223T150743Z-0e1ed70b,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T150743Z-0e1ed70b,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T150743Z-0e1ed70b,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T150743Z-0e1ed70b,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T150743Z-0e1ed70b,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T150743Z-0e1ed70b,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T150743Z-0e1ed70b,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T150743Z-0e1ed70b,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T150743Z-0e1ed70b,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T150743Z-0e1ed70b,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T151228Z-90fffc90,True,True,base,0,existential,compatible,compatible,witness found
+20261223T151228Z-90fffc90,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T151228Z-90fffc90,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T151228Z-90fffc90,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T151228Z-90fffc90,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T151228Z-90fffc90,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T151228Z-90fffc90,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T151228Z-90fffc90,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T151228Z-90fffc90,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T151228Z-90fffc90,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T151228Z-90fffc90,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T151228Z-90fffc90,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T151228Z-90fffc90,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T151228Z-90fffc90,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T151228Z-90fffc90,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T151228Z-90fffc90,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T151228Z-90fffc90,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T151228Z-90fffc90,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T151228Z-90fffc90,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T151228Z-90fffc90,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of e400d0e40250c8dea61979c15bc7c5b3:38ddc3f87283aa15:event:0 and e400d0e40250c8dea61979c15bc7c5b3:38ddc3f87283aa15:event:1 is ambiguous
+20261223T151228Z-90fffc90,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T151228Z-90fffc90,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T151228Z-90fffc90,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T151228Z-90fffc90,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T151228Z-90fffc90,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of e400d0e40250c8dea61979c15bc7c5b3:38ddc3f87283aa15:event:0 and e400d0e40250c8dea61979c15bc7c5b3:fa685ced8358ca67:event:0 is ambiguous
+20261223T151228Z-90fffc90,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T151228Z-90fffc90,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T151228Z-90fffc90,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T151228Z-90fffc90,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T151228Z-90fffc90,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of e400d0e40250c8dea61979c15bc7c5b3:38ddc3f87283aa15:event:0 and e400d0e40250c8dea61979c15bc7c5b3:38ddc3f87283aa15:event:1 is ambiguous
+20261223T151228Z-90fffc90,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T151228Z-90fffc90,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T151228Z-90fffc90,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T151228Z-90fffc90,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T151228Z-90fffc90,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of e400d0e40250c8dea61979c15bc7c5b3:fa685ced8358ca67:event:0 and e400d0e40250c8dea61979c15bc7c5b3:38ddc3f87283aa15:event:0 is ambiguous
+20261223T151228Z-90fffc90,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T151228Z-90fffc90,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T151228Z-90fffc90,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T151228Z-90fffc90,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T151228Z-90fffc90,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T151228Z-90fffc90,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T151228Z-90fffc90,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T151228Z-90fffc90,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T151228Z-90fffc90,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T151228Z-90fffc90,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T151703Z-dfccc052,True,True,base,0,existential,compatible,compatible,witness found
+20261223T151703Z-dfccc052,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T151703Z-dfccc052,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T151703Z-dfccc052,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T151703Z-dfccc052,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T151703Z-dfccc052,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T151703Z-dfccc052,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T151703Z-dfccc052,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T151703Z-dfccc052,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T151703Z-dfccc052,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T151703Z-dfccc052,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T151703Z-dfccc052,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T151703Z-dfccc052,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T151703Z-dfccc052,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T151703Z-dfccc052,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T151703Z-dfccc052,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T151703Z-dfccc052,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T151703Z-dfccc052,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T151703Z-dfccc052,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T151703Z-dfccc052,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of 0acc5b6aa5518a5259ae841c91dfbd08:f3ada729dbcc50eb:event:0 and 0acc5b6aa5518a5259ae841c91dfbd08:f3ada729dbcc50eb:event:1 is ambiguous
+20261223T151703Z-dfccc052,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T151703Z-dfccc052,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T151703Z-dfccc052,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T151703Z-dfccc052,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T151703Z-dfccc052,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of 0acc5b6aa5518a5259ae841c91dfbd08:f3ada729dbcc50eb:event:0 and 0acc5b6aa5518a5259ae841c91dfbd08:f3ada729dbcc50eb:event:1 is ambiguous
+20261223T151703Z-dfccc052,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T151703Z-dfccc052,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T151703Z-dfccc052,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T151703Z-dfccc052,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T151703Z-dfccc052,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of 0acc5b6aa5518a5259ae841c91dfbd08:f3ada729dbcc50eb:event:0 and 0acc5b6aa5518a5259ae841c91dfbd08:f3ada729dbcc50eb:event:1 is ambiguous
+20261223T151703Z-dfccc052,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T151703Z-dfccc052,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T151703Z-dfccc052,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T151703Z-dfccc052,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T151703Z-dfccc052,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of 0acc5b6aa5518a5259ae841c91dfbd08:ae6320e8115dc3cd:event:0 and 0acc5b6aa5518a5259ae841c91dfbd08:f3ada729dbcc50eb:event:0 is ambiguous
+20261223T151703Z-dfccc052,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T151703Z-dfccc052,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T151703Z-dfccc052,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T151703Z-dfccc052,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T151703Z-dfccc052,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T151703Z-dfccc052,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T151703Z-dfccc052,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T151703Z-dfccc052,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T151703Z-dfccc052,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T151703Z-dfccc052,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T152130Z-1ea858b5,True,True,base,0,existential,compatible,compatible,witness found
+20261223T152130Z-1ea858b5,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T152130Z-1ea858b5,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T152130Z-1ea858b5,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T152130Z-1ea858b5,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T152130Z-1ea858b5,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T152130Z-1ea858b5,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T152130Z-1ea858b5,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T152130Z-1ea858b5,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T152130Z-1ea858b5,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T152130Z-1ea858b5,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T152130Z-1ea858b5,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T152130Z-1ea858b5,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T152130Z-1ea858b5,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T152130Z-1ea858b5,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T152130Z-1ea858b5,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T152130Z-1ea858b5,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T152130Z-1ea858b5,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T152130Z-1ea858b5,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T152130Z-1ea858b5,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of 75f802c2b3d3a048ff0c877634b58a29:48d24aad06a2a04f:event:0 and 75f802c2b3d3a048ff0c877634b58a29:48d24aad06a2a04f:event:1 is ambiguous
+20261223T152130Z-1ea858b5,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T152130Z-1ea858b5,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T152130Z-1ea858b5,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T152130Z-1ea858b5,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T152130Z-1ea858b5,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of 75f802c2b3d3a048ff0c877634b58a29:48d24aad06a2a04f:event:0 and 75f802c2b3d3a048ff0c877634b58a29:48d24aad06a2a04f:event:1 is ambiguous
+20261223T152130Z-1ea858b5,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T152130Z-1ea858b5,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T152130Z-1ea858b5,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T152130Z-1ea858b5,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T152130Z-1ea858b5,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of 75f802c2b3d3a048ff0c877634b58a29:48d24aad06a2a04f:event:0 and 75f802c2b3d3a048ff0c877634b58a29:48d24aad06a2a04f:event:1 is ambiguous
+20261223T152130Z-1ea858b5,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T152130Z-1ea858b5,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T152130Z-1ea858b5,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T152130Z-1ea858b5,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T152130Z-1ea858b5,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of 75f802c2b3d3a048ff0c877634b58a29:a80ba2c735d1f458:event:0 and 75f802c2b3d3a048ff0c877634b58a29:48d24aad06a2a04f:event:0 is ambiguous
+20261223T152130Z-1ea858b5,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T152130Z-1ea858b5,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T152130Z-1ea858b5,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T152130Z-1ea858b5,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T152130Z-1ea858b5,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T152130Z-1ea858b5,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T152130Z-1ea858b5,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T152130Z-1ea858b5,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T152130Z-1ea858b5,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T152130Z-1ea858b5,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T152543Z-e38923c3,True,True,base,0,existential,compatible,compatible,witness found
+20261223T152543Z-e38923c3,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T152543Z-e38923c3,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T152543Z-e38923c3,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T152543Z-e38923c3,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T152543Z-e38923c3,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T152543Z-e38923c3,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T152543Z-e38923c3,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T152543Z-e38923c3,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T152543Z-e38923c3,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T152543Z-e38923c3,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T152543Z-e38923c3,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T152543Z-e38923c3,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T152543Z-e38923c3,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T152543Z-e38923c3,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T152543Z-e38923c3,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T152543Z-e38923c3,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T152543Z-e38923c3,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T152543Z-e38923c3,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T152543Z-e38923c3,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of bc777e25c8b25005978dd92cc4a2b3de:304f48d6e68818f9:event:0 and bc777e25c8b25005978dd92cc4a2b3de:304f48d6e68818f9:event:1 is ambiguous
+20261223T152543Z-e38923c3,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T152543Z-e38923c3,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T152543Z-e38923c3,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T152543Z-e38923c3,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T152543Z-e38923c3,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of bc777e25c8b25005978dd92cc4a2b3de:304f48d6e68818f9:event:0 and bc777e25c8b25005978dd92cc4a2b3de:b496a5f203acbbc7:event:0 is ambiguous
+20261223T152543Z-e38923c3,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T152543Z-e38923c3,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T152543Z-e38923c3,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T152543Z-e38923c3,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T152543Z-e38923c3,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of bc777e25c8b25005978dd92cc4a2b3de:304f48d6e68818f9:event:0 and bc777e25c8b25005978dd92cc4a2b3de:304f48d6e68818f9:event:1 is ambiguous
+20261223T152543Z-e38923c3,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T152543Z-e38923c3,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T152543Z-e38923c3,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T152543Z-e38923c3,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T152543Z-e38923c3,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of bc777e25c8b25005978dd92cc4a2b3de:b496a5f203acbbc7:event:0 and bc777e25c8b25005978dd92cc4a2b3de:304f48d6e68818f9:event:0 is ambiguous
+20261223T152543Z-e38923c3,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T152543Z-e38923c3,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T152543Z-e38923c3,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T152543Z-e38923c3,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T152543Z-e38923c3,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T152543Z-e38923c3,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T152543Z-e38923c3,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T152543Z-e38923c3,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T152543Z-e38923c3,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T152543Z-e38923c3,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T152954Z-47313dd3,True,True,base,0,existential,compatible,compatible,witness found
+20261223T152954Z-47313dd3,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T152954Z-47313dd3,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T152954Z-47313dd3,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T152954Z-47313dd3,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T152954Z-47313dd3,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T152954Z-47313dd3,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T152954Z-47313dd3,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T152954Z-47313dd3,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T152954Z-47313dd3,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T152954Z-47313dd3,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T152954Z-47313dd3,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T152954Z-47313dd3,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T152954Z-47313dd3,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T152954Z-47313dd3,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T152954Z-47313dd3,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T152954Z-47313dd3,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T152954Z-47313dd3,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T152954Z-47313dd3,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T152954Z-47313dd3,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of b2a1d3e5e499fa446693a708276ea7b5:06ee22feb272a64d:event:0 and b2a1d3e5e499fa446693a708276ea7b5:06ee22feb272a64d:event:1 is ambiguous
+20261223T152954Z-47313dd3,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T152954Z-47313dd3,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T152954Z-47313dd3,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T152954Z-47313dd3,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T152954Z-47313dd3,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of b2a1d3e5e499fa446693a708276ea7b5:06ee22feb272a64d:event:0 and b2a1d3e5e499fa446693a708276ea7b5:b824ff5ddd5170e4:event:0 is ambiguous
+20261223T152954Z-47313dd3,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T152954Z-47313dd3,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T152954Z-47313dd3,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T152954Z-47313dd3,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T152954Z-47313dd3,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of b2a1d3e5e499fa446693a708276ea7b5:06ee22feb272a64d:event:0 and b2a1d3e5e499fa446693a708276ea7b5:06ee22feb272a64d:event:1 is ambiguous
+20261223T152954Z-47313dd3,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T152954Z-47313dd3,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T152954Z-47313dd3,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T152954Z-47313dd3,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T152954Z-47313dd3,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of b2a1d3e5e499fa446693a708276ea7b5:b824ff5ddd5170e4:event:0 and b2a1d3e5e499fa446693a708276ea7b5:06ee22feb272a64d:event:0 is ambiguous
+20261223T152954Z-47313dd3,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T152954Z-47313dd3,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T152954Z-47313dd3,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T152954Z-47313dd3,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T152954Z-47313dd3,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T152954Z-47313dd3,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T152954Z-47313dd3,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T152954Z-47313dd3,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T152954Z-47313dd3,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T152954Z-47313dd3,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T153409Z-74d18f79,True,True,base,0,existential,compatible,compatible,witness found
+20261223T153409Z-74d18f79,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T153409Z-74d18f79,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T153409Z-74d18f79,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T153409Z-74d18f79,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T153409Z-74d18f79,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T153409Z-74d18f79,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T153409Z-74d18f79,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T153409Z-74d18f79,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T153409Z-74d18f79,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T153409Z-74d18f79,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T153409Z-74d18f79,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T153409Z-74d18f79,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T153409Z-74d18f79,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T153409Z-74d18f79,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T153409Z-74d18f79,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T153409Z-74d18f79,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T153409Z-74d18f79,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T153409Z-74d18f79,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T153409Z-74d18f79,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of 66a4161ef616446ce40ba7f8ea43e4db:a09974367e869318:event:0 and 66a4161ef616446ce40ba7f8ea43e4db:a09974367e869318:event:1 is ambiguous
+20261223T153409Z-74d18f79,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T153409Z-74d18f79,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T153409Z-74d18f79,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T153409Z-74d18f79,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T153409Z-74d18f79,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of 66a4161ef616446ce40ba7f8ea43e4db:a09974367e869318:event:0 and 66a4161ef616446ce40ba7f8ea43e4db:a09974367e869318:event:1 is ambiguous
+20261223T153409Z-74d18f79,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T153409Z-74d18f79,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T153409Z-74d18f79,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T153409Z-74d18f79,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T153409Z-74d18f79,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of 66a4161ef616446ce40ba7f8ea43e4db:a09974367e869318:event:0 and 66a4161ef616446ce40ba7f8ea43e4db:a09974367e869318:event:1 is ambiguous
+20261223T153409Z-74d18f79,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T153409Z-74d18f79,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T153409Z-74d18f79,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T153409Z-74d18f79,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T153409Z-74d18f79,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of 66a4161ef616446ce40ba7f8ea43e4db:2d961849441e18cc:event:0 and 66a4161ef616446ce40ba7f8ea43e4db:a09974367e869318:event:0 is ambiguous
+20261223T153409Z-74d18f79,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T153409Z-74d18f79,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T153409Z-74d18f79,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T153409Z-74d18f79,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T153409Z-74d18f79,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T153409Z-74d18f79,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T153409Z-74d18f79,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T153409Z-74d18f79,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T153409Z-74d18f79,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T153409Z-74d18f79,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T153828Z-d61bd660,True,True,base,0,existential,compatible,compatible,witness found
+20261223T153828Z-d61bd660,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T153828Z-d61bd660,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T153828Z-d61bd660,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T153828Z-d61bd660,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T153828Z-d61bd660,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T153828Z-d61bd660,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T153828Z-d61bd660,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T153828Z-d61bd660,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T153828Z-d61bd660,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T153828Z-d61bd660,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T153828Z-d61bd660,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T153828Z-d61bd660,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T153828Z-d61bd660,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T153828Z-d61bd660,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T153828Z-d61bd660,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T153828Z-d61bd660,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T153828Z-d61bd660,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T153828Z-d61bd660,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T153828Z-d61bd660,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of ba83bd00dccf4c0d107618e0b50f7a62:64897a38535099d3:event:0 and ba83bd00dccf4c0d107618e0b50f7a62:64897a38535099d3:event:1 is ambiguous
+20261223T153828Z-d61bd660,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T153828Z-d61bd660,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T153828Z-d61bd660,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T153828Z-d61bd660,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T153828Z-d61bd660,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of ba83bd00dccf4c0d107618e0b50f7a62:64897a38535099d3:event:0 and ba83bd00dccf4c0d107618e0b50f7a62:64897a38535099d3:event:1 is ambiguous
+20261223T153828Z-d61bd660,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T153828Z-d61bd660,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T153828Z-d61bd660,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T153828Z-d61bd660,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T153828Z-d61bd660,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of ba83bd00dccf4c0d107618e0b50f7a62:64897a38535099d3:event:0 and ba83bd00dccf4c0d107618e0b50f7a62:64897a38535099d3:event:1 is ambiguous
+20261223T153828Z-d61bd660,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T153828Z-d61bd660,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T153828Z-d61bd660,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T153828Z-d61bd660,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T153828Z-d61bd660,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of ba83bd00dccf4c0d107618e0b50f7a62:7ab6f8ed75abc955:event:0 and ba83bd00dccf4c0d107618e0b50f7a62:64897a38535099d3:event:0 is ambiguous
+20261223T153828Z-d61bd660,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T153828Z-d61bd660,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T153828Z-d61bd660,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T153828Z-d61bd660,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T153828Z-d61bd660,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T153828Z-d61bd660,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T153828Z-d61bd660,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T153828Z-d61bd660,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T153828Z-d61bd660,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T153828Z-d61bd660,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T154244Z-a5762c6f,True,True,base,0,existential,compatible,compatible,witness found
+20261223T154244Z-a5762c6f,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T154244Z-a5762c6f,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T154244Z-a5762c6f,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T154244Z-a5762c6f,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T154244Z-a5762c6f,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T154244Z-a5762c6f,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T154244Z-a5762c6f,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T154244Z-a5762c6f,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T154244Z-a5762c6f,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T154244Z-a5762c6f,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T154244Z-a5762c6f,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T154244Z-a5762c6f,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T154244Z-a5762c6f,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T154244Z-a5762c6f,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T154244Z-a5762c6f,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T154244Z-a5762c6f,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T154244Z-a5762c6f,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T154244Z-a5762c6f,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T154244Z-a5762c6f,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of 38bf7e192a4da2a585c8c3bb10b787b2:6af95dfee741507f:event:0 and 38bf7e192a4da2a585c8c3bb10b787b2:6af95dfee741507f:event:1 is ambiguous
+20261223T154244Z-a5762c6f,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T154244Z-a5762c6f,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T154244Z-a5762c6f,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T154244Z-a5762c6f,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T154244Z-a5762c6f,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of 38bf7e192a4da2a585c8c3bb10b787b2:6af95dfee741507f:event:0 and 38bf7e192a4da2a585c8c3bb10b787b2:6af95dfee741507f:event:1 is ambiguous
+20261223T154244Z-a5762c6f,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T154244Z-a5762c6f,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T154244Z-a5762c6f,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T154244Z-a5762c6f,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T154244Z-a5762c6f,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of 38bf7e192a4da2a585c8c3bb10b787b2:6af95dfee741507f:event:0 and 38bf7e192a4da2a585c8c3bb10b787b2:6af95dfee741507f:event:1 is ambiguous
+20261223T154244Z-a5762c6f,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T154244Z-a5762c6f,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T154244Z-a5762c6f,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T154244Z-a5762c6f,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T154244Z-a5762c6f,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of 38bf7e192a4da2a585c8c3bb10b787b2:963cef6f09549109:event:0 and 38bf7e192a4da2a585c8c3bb10b787b2:6af95dfee741507f:event:0 is ambiguous
+20261223T154244Z-a5762c6f,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T154244Z-a5762c6f,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T154244Z-a5762c6f,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T154244Z-a5762c6f,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T154244Z-a5762c6f,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T154244Z-a5762c6f,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T154244Z-a5762c6f,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T154244Z-a5762c6f,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T154244Z-a5762c6f,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T154244Z-a5762c6f,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T154655Z-6f221a42,True,True,base,0,existential,compatible,compatible,witness found
+20261223T154655Z-6f221a42,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T154655Z-6f221a42,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T154655Z-6f221a42,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T154655Z-6f221a42,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T154655Z-6f221a42,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T154655Z-6f221a42,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T154655Z-6f221a42,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T154655Z-6f221a42,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T154655Z-6f221a42,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T154655Z-6f221a42,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T154655Z-6f221a42,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T154655Z-6f221a42,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T154655Z-6f221a42,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T154655Z-6f221a42,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T154655Z-6f221a42,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T154655Z-6f221a42,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T154655Z-6f221a42,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T154655Z-6f221a42,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T154655Z-6f221a42,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of e57fbc8a410119e108eb2b77b7678bd0:f8cc6ba037a32775:event:0 and e57fbc8a410119e108eb2b77b7678bd0:f8cc6ba037a32775:event:1 is ambiguous
+20261223T154655Z-6f221a42,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T154655Z-6f221a42,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T154655Z-6f221a42,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T154655Z-6f221a42,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T154655Z-6f221a42,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of e57fbc8a410119e108eb2b77b7678bd0:f8cc6ba037a32775:event:0 and e57fbc8a410119e108eb2b77b7678bd0:f8cc6ba037a32775:event:1 is ambiguous
+20261223T154655Z-6f221a42,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T154655Z-6f221a42,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T154655Z-6f221a42,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T154655Z-6f221a42,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T154655Z-6f221a42,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of e57fbc8a410119e108eb2b77b7678bd0:f8cc6ba037a32775:event:0 and e57fbc8a410119e108eb2b77b7678bd0:f8cc6ba037a32775:event:1 is ambiguous
+20261223T154655Z-6f221a42,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T154655Z-6f221a42,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T154655Z-6f221a42,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T154655Z-6f221a42,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T154655Z-6f221a42,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of e57fbc8a410119e108eb2b77b7678bd0:3a13ab88ccdc1f6f:event:0 and e57fbc8a410119e108eb2b77b7678bd0:f8cc6ba037a32775:event:0 is ambiguous
+20261223T154655Z-6f221a42,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T154655Z-6f221a42,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T154655Z-6f221a42,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T154655Z-6f221a42,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T154655Z-6f221a42,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T154655Z-6f221a42,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T154655Z-6f221a42,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T154655Z-6f221a42,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T154655Z-6f221a42,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T154655Z-6f221a42,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T155108Z-650771b2,True,True,base,0,existential,compatible,compatible,witness found
+20261223T155108Z-650771b2,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T155108Z-650771b2,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T155108Z-650771b2,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T155108Z-650771b2,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T155108Z-650771b2,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T155108Z-650771b2,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T155108Z-650771b2,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T155108Z-650771b2,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T155108Z-650771b2,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T155108Z-650771b2,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T155108Z-650771b2,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T155108Z-650771b2,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T155108Z-650771b2,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T155108Z-650771b2,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T155108Z-650771b2,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T155108Z-650771b2,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T155108Z-650771b2,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T155108Z-650771b2,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T155108Z-650771b2,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of 09dacc29dfa5bf9c82606a2221724f9e:71a53a42c2219224:event:0 and 09dacc29dfa5bf9c82606a2221724f9e:71a53a42c2219224:event:1 is ambiguous
+20261223T155108Z-650771b2,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T155108Z-650771b2,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T155108Z-650771b2,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T155108Z-650771b2,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T155108Z-650771b2,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of 09dacc29dfa5bf9c82606a2221724f9e:71a53a42c2219224:event:0 and 09dacc29dfa5bf9c82606a2221724f9e:71a53a42c2219224:event:1 is ambiguous
+20261223T155108Z-650771b2,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T155108Z-650771b2,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T155108Z-650771b2,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T155108Z-650771b2,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T155108Z-650771b2,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of 09dacc29dfa5bf9c82606a2221724f9e:71a53a42c2219224:event:0 and 09dacc29dfa5bf9c82606a2221724f9e:71a53a42c2219224:event:1 is ambiguous
+20261223T155108Z-650771b2,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T155108Z-650771b2,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T155108Z-650771b2,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T155108Z-650771b2,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T155108Z-650771b2,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of 09dacc29dfa5bf9c82606a2221724f9e:fc171c325eb58ec2:event:0 and 09dacc29dfa5bf9c82606a2221724f9e:71a53a42c2219224:event:0 is ambiguous
+20261223T155108Z-650771b2,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T155108Z-650771b2,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T155108Z-650771b2,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T155108Z-650771b2,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T155108Z-650771b2,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T155108Z-650771b2,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T155108Z-650771b2,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T155108Z-650771b2,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T155108Z-650771b2,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T155108Z-650771b2,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T155527Z-f567eb19,True,True,base,0,existential,compatible,compatible,witness found
+20261223T155527Z-f567eb19,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T155527Z-f567eb19,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T155527Z-f567eb19,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T155527Z-f567eb19,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T155527Z-f567eb19,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T155527Z-f567eb19,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T155527Z-f567eb19,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T155527Z-f567eb19,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T155527Z-f567eb19,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T155527Z-f567eb19,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T155527Z-f567eb19,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T155527Z-f567eb19,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T155527Z-f567eb19,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T155527Z-f567eb19,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T155527Z-f567eb19,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T155527Z-f567eb19,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T155527Z-f567eb19,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T155527Z-f567eb19,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T155527Z-f567eb19,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of 88d59e6134f10ebfa97ceba67169273f:71685347d4bd4455:event:0 and 88d59e6134f10ebfa97ceba67169273f:71685347d4bd4455:event:1 is ambiguous
+20261223T155527Z-f567eb19,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T155527Z-f567eb19,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T155527Z-f567eb19,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T155527Z-f567eb19,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T155527Z-f567eb19,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of 88d59e6134f10ebfa97ceba67169273f:71685347d4bd4455:event:0 and 88d59e6134f10ebfa97ceba67169273f:71685347d4bd4455:event:1 is ambiguous
+20261223T155527Z-f567eb19,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T155527Z-f567eb19,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T155527Z-f567eb19,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T155527Z-f567eb19,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T155527Z-f567eb19,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of 88d59e6134f10ebfa97ceba67169273f:71685347d4bd4455:event:0 and 88d59e6134f10ebfa97ceba67169273f:71685347d4bd4455:event:1 is ambiguous
+20261223T155527Z-f567eb19,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T155527Z-f567eb19,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T155527Z-f567eb19,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T155527Z-f567eb19,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T155527Z-f567eb19,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of 88d59e6134f10ebfa97ceba67169273f:30771491b393ed89:event:0 and 88d59e6134f10ebfa97ceba67169273f:71685347d4bd4455:event:0 is ambiguous
+20261223T155527Z-f567eb19,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T155527Z-f567eb19,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T155527Z-f567eb19,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T155527Z-f567eb19,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T155527Z-f567eb19,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T155527Z-f567eb19,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T155527Z-f567eb19,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T155527Z-f567eb19,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T155527Z-f567eb19,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T155527Z-f567eb19,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T155958Z-aa5a99fb,True,True,base,0,existential,compatible,compatible,witness found
+20261223T155958Z-aa5a99fb,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T155958Z-aa5a99fb,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T155958Z-aa5a99fb,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T155958Z-aa5a99fb,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T155958Z-aa5a99fb,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T155958Z-aa5a99fb,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T155958Z-aa5a99fb,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T155958Z-aa5a99fb,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T155958Z-aa5a99fb,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T155958Z-aa5a99fb,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T155958Z-aa5a99fb,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T155958Z-aa5a99fb,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T155958Z-aa5a99fb,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T155958Z-aa5a99fb,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T155958Z-aa5a99fb,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T155958Z-aa5a99fb,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T155958Z-aa5a99fb,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T155958Z-aa5a99fb,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T155958Z-aa5a99fb,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of 9123cc8d9e4b393b2b613c93f9a42a75:5b14ed68e0155b97:event:0 and 9123cc8d9e4b393b2b613c93f9a42a75:5b14ed68e0155b97:event:1 is ambiguous
+20261223T155958Z-aa5a99fb,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T155958Z-aa5a99fb,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T155958Z-aa5a99fb,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T155958Z-aa5a99fb,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T155958Z-aa5a99fb,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of 9123cc8d9e4b393b2b613c93f9a42a75:5b14ed68e0155b97:event:0 and 9123cc8d9e4b393b2b613c93f9a42a75:5b14ed68e0155b97:event:1 is ambiguous
+20261223T155958Z-aa5a99fb,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T155958Z-aa5a99fb,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T155958Z-aa5a99fb,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T155958Z-aa5a99fb,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T155958Z-aa5a99fb,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of 9123cc8d9e4b393b2b613c93f9a42a75:5b14ed68e0155b97:event:0 and 9123cc8d9e4b393b2b613c93f9a42a75:5b14ed68e0155b97:event:1 is ambiguous
+20261223T155958Z-aa5a99fb,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T155958Z-aa5a99fb,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T155958Z-aa5a99fb,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T155958Z-aa5a99fb,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T155958Z-aa5a99fb,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of 9123cc8d9e4b393b2b613c93f9a42a75:a79412ed1721707b:event:0 and 9123cc8d9e4b393b2b613c93f9a42a75:5b14ed68e0155b97:event:0 is ambiguous
+20261223T155958Z-aa5a99fb,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T155958Z-aa5a99fb,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T155958Z-aa5a99fb,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T155958Z-aa5a99fb,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T155958Z-aa5a99fb,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T155958Z-aa5a99fb,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T155958Z-aa5a99fb,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T155958Z-aa5a99fb,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T155958Z-aa5a99fb,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T155958Z-aa5a99fb,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T160408Z-49850b35,True,True,base,0,existential,compatible,compatible,witness found
+20261223T160408Z-49850b35,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T160408Z-49850b35,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T160408Z-49850b35,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T160408Z-49850b35,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T160408Z-49850b35,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T160408Z-49850b35,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T160408Z-49850b35,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T160408Z-49850b35,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T160408Z-49850b35,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T160408Z-49850b35,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T160408Z-49850b35,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T160408Z-49850b35,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T160408Z-49850b35,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T160408Z-49850b35,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T160408Z-49850b35,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T160408Z-49850b35,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T160408Z-49850b35,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T160408Z-49850b35,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T160408Z-49850b35,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of 415483ad2484c08eabcb3797bfbbaa94:8fb6e029e2aa9eb6:event:0 and 415483ad2484c08eabcb3797bfbbaa94:8fb6e029e2aa9eb6:event:1 is ambiguous
+20261223T160408Z-49850b35,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T160408Z-49850b35,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T160408Z-49850b35,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T160408Z-49850b35,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T160408Z-49850b35,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of 415483ad2484c08eabcb3797bfbbaa94:8fb6e029e2aa9eb6:event:0 and 415483ad2484c08eabcb3797bfbbaa94:8fb6e029e2aa9eb6:event:1 is ambiguous
+20261223T160408Z-49850b35,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T160408Z-49850b35,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T160408Z-49850b35,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T160408Z-49850b35,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T160408Z-49850b35,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of 415483ad2484c08eabcb3797bfbbaa94:8fb6e029e2aa9eb6:event:0 and 415483ad2484c08eabcb3797bfbbaa94:8fb6e029e2aa9eb6:event:1 is ambiguous
+20261223T160408Z-49850b35,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T160408Z-49850b35,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T160408Z-49850b35,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T160408Z-49850b35,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T160408Z-49850b35,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of 415483ad2484c08eabcb3797bfbbaa94:1514be259fcf8e38:event:0 and 415483ad2484c08eabcb3797bfbbaa94:8fb6e029e2aa9eb6:event:0 is ambiguous
+20261223T160408Z-49850b35,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T160408Z-49850b35,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T160408Z-49850b35,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T160408Z-49850b35,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T160408Z-49850b35,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T160408Z-49850b35,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T160408Z-49850b35,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T160408Z-49850b35,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T160408Z-49850b35,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T160408Z-49850b35,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T160837Z-0355917d,True,True,base,0,existential,compatible,compatible,witness found
+20261223T160837Z-0355917d,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T160837Z-0355917d,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T160837Z-0355917d,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T160837Z-0355917d,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T160837Z-0355917d,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T160837Z-0355917d,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T160837Z-0355917d,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T160837Z-0355917d,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T160837Z-0355917d,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T160837Z-0355917d,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T160837Z-0355917d,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T160837Z-0355917d,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T160837Z-0355917d,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T160837Z-0355917d,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T160837Z-0355917d,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T160837Z-0355917d,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T160837Z-0355917d,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T160837Z-0355917d,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T160837Z-0355917d,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of e8efda54465e93a68d45f6523fa775a9:d4c933a2c7cb5ac4:event:0 and e8efda54465e93a68d45f6523fa775a9:d4c933a2c7cb5ac4:event:1 is ambiguous
+20261223T160837Z-0355917d,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T160837Z-0355917d,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T160837Z-0355917d,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T160837Z-0355917d,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T160837Z-0355917d,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of e8efda54465e93a68d45f6523fa775a9:d4c933a2c7cb5ac4:event:0 and e8efda54465e93a68d45f6523fa775a9:d4c933a2c7cb5ac4:event:1 is ambiguous
+20261223T160837Z-0355917d,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T160837Z-0355917d,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T160837Z-0355917d,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T160837Z-0355917d,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T160837Z-0355917d,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of e8efda54465e93a68d45f6523fa775a9:d4c933a2c7cb5ac4:event:0 and e8efda54465e93a68d45f6523fa775a9:d4c933a2c7cb5ac4:event:1 is ambiguous
+20261223T160837Z-0355917d,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T160837Z-0355917d,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T160837Z-0355917d,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T160837Z-0355917d,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T160837Z-0355917d,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of e8efda54465e93a68d45f6523fa775a9:711d042b5ba50fba:event:0 and e8efda54465e93a68d45f6523fa775a9:d4c933a2c7cb5ac4:event:0 is ambiguous
+20261223T160837Z-0355917d,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T160837Z-0355917d,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T160837Z-0355917d,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T160837Z-0355917d,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T160837Z-0355917d,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T160837Z-0355917d,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T160837Z-0355917d,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T160837Z-0355917d,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T160837Z-0355917d,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T160837Z-0355917d,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T161303Z-3f757ee3,True,True,base,0,existential,compatible,compatible,witness found
+20261223T161303Z-3f757ee3,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T161303Z-3f757ee3,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T161303Z-3f757ee3,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T161303Z-3f757ee3,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T161303Z-3f757ee3,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T161303Z-3f757ee3,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T161303Z-3f757ee3,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T161303Z-3f757ee3,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T161303Z-3f757ee3,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T161303Z-3f757ee3,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T161303Z-3f757ee3,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T161303Z-3f757ee3,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T161303Z-3f757ee3,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T161303Z-3f757ee3,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T161303Z-3f757ee3,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T161303Z-3f757ee3,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T161303Z-3f757ee3,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T161303Z-3f757ee3,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T161303Z-3f757ee3,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of 335a9348036959eab1dd7f18b706c48b:4a52b609f8a72fe0:event:0 and 335a9348036959eab1dd7f18b706c48b:4a52b609f8a72fe0:event:1 is ambiguous
+20261223T161303Z-3f757ee3,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T161303Z-3f757ee3,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T161303Z-3f757ee3,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T161303Z-3f757ee3,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T161303Z-3f757ee3,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of 335a9348036959eab1dd7f18b706c48b:4a52b609f8a72fe0:event:0 and 335a9348036959eab1dd7f18b706c48b:4a52b609f8a72fe0:event:1 is ambiguous
+20261223T161303Z-3f757ee3,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T161303Z-3f757ee3,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T161303Z-3f757ee3,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T161303Z-3f757ee3,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T161303Z-3f757ee3,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of 335a9348036959eab1dd7f18b706c48b:4a52b609f8a72fe0:event:0 and 335a9348036959eab1dd7f18b706c48b:4a52b609f8a72fe0:event:1 is ambiguous
+20261223T161303Z-3f757ee3,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T161303Z-3f757ee3,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T161303Z-3f757ee3,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T161303Z-3f757ee3,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T161303Z-3f757ee3,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of 335a9348036959eab1dd7f18b706c48b:d1b2a2ed6887a2b6:event:0 and 335a9348036959eab1dd7f18b706c48b:4a52b609f8a72fe0:event:0 is ambiguous
+20261223T161303Z-3f757ee3,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T161303Z-3f757ee3,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T161303Z-3f757ee3,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T161303Z-3f757ee3,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T161303Z-3f757ee3,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T161303Z-3f757ee3,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T161303Z-3f757ee3,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T161303Z-3f757ee3,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T161303Z-3f757ee3,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T161303Z-3f757ee3,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T161717Z-b03b1094,True,True,base,0,existential,compatible,compatible,witness found
+20261223T161717Z-b03b1094,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T161717Z-b03b1094,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T161717Z-b03b1094,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T161717Z-b03b1094,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T161717Z-b03b1094,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T161717Z-b03b1094,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T161717Z-b03b1094,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T161717Z-b03b1094,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T161717Z-b03b1094,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T161717Z-b03b1094,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T161717Z-b03b1094,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T161717Z-b03b1094,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T161717Z-b03b1094,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T161717Z-b03b1094,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T161717Z-b03b1094,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T161717Z-b03b1094,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T161717Z-b03b1094,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T161717Z-b03b1094,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T161717Z-b03b1094,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of 6c00bd1f9e14c079aba9d18729b2df0a:6ea3ea1bf403c4c4:event:0 and 6c00bd1f9e14c079aba9d18729b2df0a:6ea3ea1bf403c4c4:event:1 is ambiguous
+20261223T161717Z-b03b1094,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T161717Z-b03b1094,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T161717Z-b03b1094,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T161717Z-b03b1094,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T161717Z-b03b1094,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of 6c00bd1f9e14c079aba9d18729b2df0a:6ea3ea1bf403c4c4:event:0 and 6c00bd1f9e14c079aba9d18729b2df0a:956fd1c9a4536ac1:event:0 is ambiguous
+20261223T161717Z-b03b1094,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T161717Z-b03b1094,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T161717Z-b03b1094,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T161717Z-b03b1094,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T161717Z-b03b1094,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of 6c00bd1f9e14c079aba9d18729b2df0a:6ea3ea1bf403c4c4:event:0 and 6c00bd1f9e14c079aba9d18729b2df0a:6ea3ea1bf403c4c4:event:1 is ambiguous
+20261223T161717Z-b03b1094,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T161717Z-b03b1094,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T161717Z-b03b1094,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T161717Z-b03b1094,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T161717Z-b03b1094,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of 6c00bd1f9e14c079aba9d18729b2df0a:956fd1c9a4536ac1:event:0 and 6c00bd1f9e14c079aba9d18729b2df0a:6ea3ea1bf403c4c4:event:0 is ambiguous
+20261223T161717Z-b03b1094,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T161717Z-b03b1094,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T161717Z-b03b1094,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T161717Z-b03b1094,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T161717Z-b03b1094,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T161717Z-b03b1094,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T161717Z-b03b1094,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T161717Z-b03b1094,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T161717Z-b03b1094,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T161717Z-b03b1094,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T162137Z-eacaaac9,True,True,base,0,existential,compatible,compatible,witness found
+20261223T162137Z-eacaaac9,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T162137Z-eacaaac9,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T162137Z-eacaaac9,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T162137Z-eacaaac9,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T162137Z-eacaaac9,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T162137Z-eacaaac9,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T162137Z-eacaaac9,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T162137Z-eacaaac9,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T162137Z-eacaaac9,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T162137Z-eacaaac9,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T162137Z-eacaaac9,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T162137Z-eacaaac9,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T162137Z-eacaaac9,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T162137Z-eacaaac9,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T162137Z-eacaaac9,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T162137Z-eacaaac9,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T162137Z-eacaaac9,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T162137Z-eacaaac9,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T162137Z-eacaaac9,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of 958f0e46cbd57bd25af292c9fd9c4526:1432ce7b78e8c562:event:0 and 958f0e46cbd57bd25af292c9fd9c4526:1432ce7b78e8c562:event:1 is ambiguous
+20261223T162137Z-eacaaac9,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T162137Z-eacaaac9,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T162137Z-eacaaac9,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T162137Z-eacaaac9,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T162137Z-eacaaac9,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of 958f0e46cbd57bd25af292c9fd9c4526:1432ce7b78e8c562:event:0 and 958f0e46cbd57bd25af292c9fd9c4526:1432ce7b78e8c562:event:1 is ambiguous
+20261223T162137Z-eacaaac9,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T162137Z-eacaaac9,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T162137Z-eacaaac9,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T162137Z-eacaaac9,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T162137Z-eacaaac9,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of 958f0e46cbd57bd25af292c9fd9c4526:1432ce7b78e8c562:event:0 and 958f0e46cbd57bd25af292c9fd9c4526:1432ce7b78e8c562:event:1 is ambiguous
+20261223T162137Z-eacaaac9,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T162137Z-eacaaac9,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T162137Z-eacaaac9,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T162137Z-eacaaac9,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T162137Z-eacaaac9,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of 958f0e46cbd57bd25af292c9fd9c4526:8fd3126ae304fad6:event:0 and 958f0e46cbd57bd25af292c9fd9c4526:1432ce7b78e8c562:event:0 is ambiguous
+20261223T162137Z-eacaaac9,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T162137Z-eacaaac9,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T162137Z-eacaaac9,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T162137Z-eacaaac9,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T162137Z-eacaaac9,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T162137Z-eacaaac9,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T162137Z-eacaaac9,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T162137Z-eacaaac9,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T162137Z-eacaaac9,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T162137Z-eacaaac9,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T162553Z-d3d803ba,True,True,base,0,existential,compatible,compatible,witness found
+20261223T162553Z-d3d803ba,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T162553Z-d3d803ba,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T162553Z-d3d803ba,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T162553Z-d3d803ba,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T162553Z-d3d803ba,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T162553Z-d3d803ba,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T162553Z-d3d803ba,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T162553Z-d3d803ba,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T162553Z-d3d803ba,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T162553Z-d3d803ba,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T162553Z-d3d803ba,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T162553Z-d3d803ba,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T162553Z-d3d803ba,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T162553Z-d3d803ba,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T162553Z-d3d803ba,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T162553Z-d3d803ba,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T162553Z-d3d803ba,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T162553Z-d3d803ba,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T162553Z-d3d803ba,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of 76c93c238823c89580128a74437fc11c:75bde2fc96f58b0a:event:0 and 76c93c238823c89580128a74437fc11c:75bde2fc96f58b0a:event:1 is ambiguous
+20261223T162553Z-d3d803ba,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T162553Z-d3d803ba,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T162553Z-d3d803ba,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T162553Z-d3d803ba,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T162553Z-d3d803ba,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of 76c93c238823c89580128a74437fc11c:75bde2fc96f58b0a:event:0 and 76c93c238823c89580128a74437fc11c:fbddeaf1e8acca6b:event:0 is ambiguous
+20261223T162553Z-d3d803ba,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T162553Z-d3d803ba,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T162553Z-d3d803ba,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T162553Z-d3d803ba,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T162553Z-d3d803ba,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of 76c93c238823c89580128a74437fc11c:75bde2fc96f58b0a:event:0 and 76c93c238823c89580128a74437fc11c:75bde2fc96f58b0a:event:1 is ambiguous
+20261223T162553Z-d3d803ba,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T162553Z-d3d803ba,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T162553Z-d3d803ba,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T162553Z-d3d803ba,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T162553Z-d3d803ba,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of 76c93c238823c89580128a74437fc11c:fbddeaf1e8acca6b:event:0 and 76c93c238823c89580128a74437fc11c:75bde2fc96f58b0a:event:0 is ambiguous
+20261223T162553Z-d3d803ba,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T162553Z-d3d803ba,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T162553Z-d3d803ba,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T162553Z-d3d803ba,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T162553Z-d3d803ba,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T162553Z-d3d803ba,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T162553Z-d3d803ba,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T162553Z-d3d803ba,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T162553Z-d3d803ba,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T162553Z-d3d803ba,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T163003Z-146c2ac7,True,True,base,0,existential,compatible,compatible,witness found
+20261223T163003Z-146c2ac7,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T163003Z-146c2ac7,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T163003Z-146c2ac7,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T163003Z-146c2ac7,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T163003Z-146c2ac7,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T163003Z-146c2ac7,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T163003Z-146c2ac7,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T163003Z-146c2ac7,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T163003Z-146c2ac7,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T163003Z-146c2ac7,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T163003Z-146c2ac7,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T163003Z-146c2ac7,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T163003Z-146c2ac7,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T163003Z-146c2ac7,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T163003Z-146c2ac7,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T163003Z-146c2ac7,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T163003Z-146c2ac7,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T163003Z-146c2ac7,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T163003Z-146c2ac7,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of 42d3b1e1d84609d40b30dd3b8c2841cf:bb93a69c9f72f600:event:0 and 42d3b1e1d84609d40b30dd3b8c2841cf:bb93a69c9f72f600:event:1 is ambiguous
+20261223T163003Z-146c2ac7,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T163003Z-146c2ac7,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T163003Z-146c2ac7,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T163003Z-146c2ac7,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T163003Z-146c2ac7,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of 42d3b1e1d84609d40b30dd3b8c2841cf:bb93a69c9f72f600:event:0 and 42d3b1e1d84609d40b30dd3b8c2841cf:69d956ac1a1c20fb:event:0 is ambiguous
+20261223T163003Z-146c2ac7,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T163003Z-146c2ac7,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T163003Z-146c2ac7,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T163003Z-146c2ac7,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T163003Z-146c2ac7,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of 42d3b1e1d84609d40b30dd3b8c2841cf:bb93a69c9f72f600:event:0 and 42d3b1e1d84609d40b30dd3b8c2841cf:bb93a69c9f72f600:event:1 is ambiguous
+20261223T163003Z-146c2ac7,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T163003Z-146c2ac7,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T163003Z-146c2ac7,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T163003Z-146c2ac7,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T163003Z-146c2ac7,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of 42d3b1e1d84609d40b30dd3b8c2841cf:69d956ac1a1c20fb:event:0 and 42d3b1e1d84609d40b30dd3b8c2841cf:bb93a69c9f72f600:event:0 is ambiguous
+20261223T163003Z-146c2ac7,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T163003Z-146c2ac7,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T163003Z-146c2ac7,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T163003Z-146c2ac7,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T163003Z-146c2ac7,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T163003Z-146c2ac7,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T163003Z-146c2ac7,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T163003Z-146c2ac7,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T163003Z-146c2ac7,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T163003Z-146c2ac7,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T163420Z-274da8c1,True,True,base,0,existential,compatible,compatible,witness found
+20261223T163420Z-274da8c1,True,True,base,0,multitrace,compatible,compatible,witness found
+20261223T163420Z-274da8c1,True,True,base,0,topological,compatible,compatible,deterministic topological order
+20261223T163420Z-274da8c1,True,True,base,0,timestamp,compatible,compatible,raw timestamp order
+20261223T163420Z-274da8c1,True,True,base,0,interval,compatible,compatible,interval timestamp order
+20261223T163420Z-274da8c1,True,True,shift-acc-+100ms,100000000,existential,compatible,compatible,witness found
+20261223T163420Z-274da8c1,True,True,shift-acc-+100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T163420Z-274da8c1,True,True,shift-acc-+100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T163420Z-274da8c1,True,True,shift-acc-+100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T163420Z-274da8c1,True,True,shift-acc-+100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T163420Z-274da8c1,True,True,shift-acc--100ms,100000000,existential,compatible,compatible,witness found
+20261223T163420Z-274da8c1,True,True,shift-acc--100ms,100000000,multitrace,compatible,compatible,witness found
+20261223T163420Z-274da8c1,True,True,shift-acc--100ms,100000000,topological,compatible,compatible,deterministic topological order
+20261223T163420Z-274da8c1,True,True,shift-acc--100ms,100000000,timestamp,compatible,compatible,raw timestamp order
+20261223T163420Z-274da8c1,True,True,shift-acc--100ms,100000000,interval,compatible,compatible,interval timestamp order
+20261223T163420Z-274da8c1,True,True,shift-acc-+1s,1000000000,existential,compatible,compatible,witness found
+20261223T163420Z-274da8c1,True,True,shift-acc-+1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T163420Z-274da8c1,True,True,shift-acc-+1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T163420Z-274da8c1,True,True,shift-acc-+1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T163420Z-274da8c1,True,True,shift-acc-+1s,1000000000,interval,compatible,inconclusive,interval: order of 845b075fcddbda1de3f69102d8aa0c8c:fa8a6b65dd0917b8:event:0 and 845b075fcddbda1de3f69102d8aa0c8c:fa8a6b65dd0917b8:event:1 is ambiguous
+20261223T163420Z-274da8c1,True,True,shift-acc--1s,1000000000,existential,compatible,compatible,witness found
+20261223T163420Z-274da8c1,True,True,shift-acc--1s,1000000000,multitrace,compatible,compatible,witness found
+20261223T163420Z-274da8c1,True,True,shift-acc--1s,1000000000,topological,compatible,compatible,deterministic topological order
+20261223T163420Z-274da8c1,True,True,shift-acc--1s,1000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T163420Z-274da8c1,True,True,shift-acc--1s,1000000000,interval,compatible,inconclusive,interval: order of 845b075fcddbda1de3f69102d8aa0c8c:fa8a6b65dd0917b8:event:0 and 845b075fcddbda1de3f69102d8aa0c8c:fa8a6b65dd0917b8:event:1 is ambiguous
+20261223T163420Z-274da8c1,True,True,shift-acc-+5min,300000000000,existential,compatible,compatible,witness found
+20261223T163420Z-274da8c1,True,True,shift-acc-+5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T163420Z-274da8c1,True,True,shift-acc-+5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T163420Z-274da8c1,True,True,shift-acc-+5min,300000000000,timestamp,compatible,compatible,raw timestamp order
+20261223T163420Z-274da8c1,True,True,shift-acc-+5min,300000000000,interval,compatible,inconclusive,interval: order of 845b075fcddbda1de3f69102d8aa0c8c:fa8a6b65dd0917b8:event:0 and 845b075fcddbda1de3f69102d8aa0c8c:fa8a6b65dd0917b8:event:1 is ambiguous
+20261223T163420Z-274da8c1,True,True,shift-acc--5min,300000000000,existential,compatible,compatible,witness found
+20261223T163420Z-274da8c1,True,True,shift-acc--5min,300000000000,multitrace,compatible,compatible,witness found
+20261223T163420Z-274da8c1,True,True,shift-acc--5min,300000000000,topological,compatible,compatible,deterministic topological order
+20261223T163420Z-274da8c1,True,True,shift-acc--5min,300000000000,timestamp,compatible,incompatible,raw timestamp order; the single order is rejected; contradicts a recorded causal edge
+20261223T163420Z-274da8c1,True,True,shift-acc--5min,300000000000,interval,compatible,inconclusive,interval: order of 845b075fcddbda1de3f69102d8aa0c8c:4c47e26effc5f1c2:event:0 and 845b075fcddbda1de3f69102d8aa0c8c:fa8a6b65dd0917b8:event:0 is ambiguous
+20261223T163420Z-274da8c1,True,True,loss-processed,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T163420Z-274da8c1,True,True,loss-processed,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T163420Z-274da8c1,True,True,loss-processed,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T163420Z-274da8c1,True,True,loss-processed,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T163420Z-274da8c1,True,True,loss-processed,0,interval,inconclusive,inconclusive,evidence: completeness not established
+20261223T163420Z-274da8c1,True,True,loss-client,0,existential,inconclusive,inconclusive,evidence: completeness not established
+20261223T163420Z-274da8c1,True,True,loss-client,0,multitrace,inconclusive,inconclusive,evidence: completeness not established
+20261223T163420Z-274da8c1,True,True,loss-client,0,topological,inconclusive,inconclusive,evidence: completeness not established
+20261223T163420Z-274da8c1,True,True,loss-client,0,timestamp,inconclusive,inconclusive,evidence: completeness not established
+20261223T163420Z-274da8c1,True,True,loss-client,0,interval,inconclusive,inconclusive,evidence: completeness not established
