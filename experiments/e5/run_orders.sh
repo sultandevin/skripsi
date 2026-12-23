@@ -19,8 +19,9 @@ for i in $(seq 1 "$N"); do
   python3 "$P/configure_instrumented.py"
   docker compose -f "$C" up -d --no-build
   for _ in $(seq 1 90); do
-    running="$(docker compose -f "$C" ps --status running --services)"
-    if grep -qx checkout <<<"$running" && grep -qx accounting <<<"$running"; then break; fi
+    checkout_up="$(docker inspect -f '{{.State.Running}}' porv-otel-pilot-checkout-1 2>/dev/null || true)"
+    accounting_up="$(docker inspect -f '{{.State.Running}}' porv-otel-pilot-accounting-1 2>/dev/null || true)"
+    if [ "$checkout_up" = "true" ] && [ "$accounting_up" = "true" ]; then break; fi
     sleep 2
   done
   sleep "${WARMUP_SECONDS:-20}"

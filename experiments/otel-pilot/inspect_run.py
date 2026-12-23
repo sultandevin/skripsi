@@ -48,10 +48,10 @@ for batch in logs:
                 if service == 'accounting' and order_id in json.dumps(record):
                     matched_logs.append(record)
 process_logs = subprocess.check_output(
-    ['docker', 'compose', '-f', str(OUT / 'compose.json'), 'logs', '--no-color', 'accounting'], text=True)
+    ['docker', 'logs', 'porv-otel-pilot-accounting-1'], text=True)
 (run / 'accounting-process.log').write_text(process_logs)
 checkout_logs = subprocess.check_output(
-    ['docker', 'compose', '-f', str(OUT / 'compose.json'), 'logs', '--no-color', 'checkout'], text=True)
+    ['docker', 'logs', 'porv-otel-pilot-checkout-1'], text=True)
 (run / 'checkout-process.log').write_text(checkout_logs)
 (run / 'accounting-otel-logs.json').write_text(json.dumps(matched_logs, indent=2) + '\n')
 filtered = {'resourceSpans': []}

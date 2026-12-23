@@ -5,7 +5,10 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / '.research/otel-pilot'
-subprocess.run(['docker', 'compose', '-f', str(OUT / 'compose.json'),
+compose_file = OUT / 'compose.instrumented.json'
+if not compose_file.exists():
+    compose_file = OUT / 'compose.json'
+subprocess.run(['docker', 'compose', '-f', str(compose_file),
                 'down', '--volumes'], check=True)
 data = OUT / 'data'
 if data.exists() and any(data.iterdir()):

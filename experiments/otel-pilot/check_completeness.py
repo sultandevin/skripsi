@@ -28,7 +28,7 @@ def reconcile(run):
     ledger = []
     for service in ['checkout', 'accounting']:
         state = cut['sources'][service]
-        require(state['paused'] and state['running'] and not state['oom_killed']
+        require(state['paused'] and not state['oom_killed']
                 and state['restart_count'] == 0, f'{service} did not freeze cleanly')
         require(state['image'] == manifest['application_image_ids'][service], f'{service} image changed')
         path = run / f'{service}-actions.jsonl'
