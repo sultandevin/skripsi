@@ -1,0 +1,8 @@
+{
+  "cpuModel": "AMD Ryzen AI 7 350 w/ Radeon 860M",
+  "go": "go1.27.5",
+  "goarch": "amd64",
+  "goos": "linux",
+  "numCPU": "16",
+  "started": "2026-12-23T12:57:44Z"
+}
