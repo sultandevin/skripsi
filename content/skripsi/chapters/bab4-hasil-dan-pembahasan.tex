@@ -1,11 +1,11 @@
 \chapter{HASIL DAN PEMBAHASAN}
 \label{chap:hasil}
 
-% DRAFT 22 Desember 2026. Seluruh angka berasal dari run resmi final-1;
+% DRAFT 25 Desember 2026. Seluruh angka berasal dari run resmi laptop-1;
 % tabel dibangkitkan oleh experiments/results/make_tables.py dari folder
 % hasil mentah. Jangan ubah angka secara manual: jalankan ulang skrip.
 
-Bab ini melaporkan implementasi PORV dan hasil eksperimen E1--E4 sesuai protokol pada Bab~III. E1 memvalidasi kebenaran implementasi terhadap \ist{oracle} independen, E2 mengukur pengaruh informasi kausal dan pencarian urutan alternatif pada graf sintetis, E3 mengukur biaya dan skala, dan E4 mengukur deteksi kesalahan aplikasi pada aplikasi terkontrol. Evaluasi integrasi OpenTelemetry Demo (E5) dilaporkan pada Bagian~\ref{sec:hasil-e5}.
+Bab ini melaporkan implementasi PORV dan hasil eksperimen E1--E5 sesuai protokol pada Bab~III. E1 memvalidasi kebenaran implementasi terhadap \ist{oracle} independen, E2 mengukur pengaruh informasi kausal dan pencarian urutan alternatif pada graf sintetis, E3 mengukur biaya dan skala, E4 mengukur deteksi kesalahan aplikasi pada aplikasi terkontrol, dan E5 menguji integrasi pada OpenTelemetry Demo.
 
 \section{Implementasi Prototipe}
 \label{sec:implementasi}
@@ -25,7 +25,9 @@ Komponen utama dan kesesuaiannya dengan rancangan adalah sebagai berikut.
 
 \section{Lingkungan dan Pelaksanaan Eksperimen}
 \label{sec:pelaksanaan}
-Eksperimen resmi dijalankan pada 22 Desember 2026 pada mesin awan dengan prosesor Intel Xeon 2,10~GHz empat inti, Linux amd64, dan Go 1.27.5. Versi kode PORV dicatat pada berkas \kode{porv-commit.txt} bersama hasil. Urutan pembekuan mengikuti Bagian~\ref{sec:statistics}: manifest prakalibrasi disimpan lebih dahulu, kalibrasi dijalankan dengan \ist{seed} 1, lalu manifest akhir \kode{final-1} dibekukan dengan \ist{seed} baru 2026122206 sebelum korpus resmi dibangkitkan. Kalibrasi tidak menghasilkan ketidaksesuaian \ist{oracle}, penghentian karena batas sumber daya, maupun sel yang gagal dibangkitkan, sehingga manifest akhir hanya berbeda pada versi dan \ist{seed}.
+Eksperimen resmi dijalankan pada 23 Desember 2026 pada laptop peneliti dengan prosesor AMD Ryzen AI 7 350 (8 inti, 16 \ist{thread}), memori 15~GiB yang tersedia bagi WSL2, Windows (\ist{build} 26300) dengan WSL2 Ubuntu 26.04.1 dan kernel Linux 6.18, mode daya \ist{Balanced}, Go 1.27.5, serta Python 3.14.4. E1--E4 berjalan pukul 19.57--20.00 WIB dan E5 pukul 21.27--23.34 WIB. Versi kode PORV (\ist{commit} \kode{d6c6d9f}) dicatat pada berkas \kode{porv-commit.txt} bersama hasil di folder \kode{results/laptop-1}. Urutan pembekuan mengikuti Bagian~\ref{sec:statistics}: manifest prakalibrasi disimpan lebih dahulu, kalibrasi dijalankan dengan \ist{seed} 1, lalu manifest akhir \kode{final-1} dibekukan dengan \ist{seed} baru 2026122206 sebelum korpus resmi dibangkitkan. Kalibrasi tidak menghasilkan ketidaksesuaian \ist{oracle}, penghentian karena batas sumber daya, maupun sel yang gagal dibangkitkan, sehingga manifest akhir hanya berbeda pada versi dan \ist{seed}.
+
+Run yang sama sebelumnya dijalankan pada 22 Desember 2026 di mesin awan dengan prosesor Intel Xeon 2,10~GHz empat inti dan Go 1.27.5 sebagai mesin kedua. Berkas keputusan E1 dan E2 (\kode{suite.csv} dan \kode{decisions.csv}) dari kedua mesin identik byte demi byte, sehingga seluruh keputusan pada graf sintetis tidak bergantung pada mesin; yang berbeda hanya waktu eksekusi (Bagian~\ref{sec:hasil-e3}). Hasil E4 berasal dari eksekusi baru pada laptop, sehingga \ist{timestamp} dan identitas \ist{span} berbeda dari run awan.
 
 Profil sintetis utama memuat $n\in\{4,8,12,16,20\}$, $w\in\{1,2,4\}$, dan DFA delapan keadaan, dengan 30 graf dasar independen per sel. Kelas \textit{mixed} tidak berlaku untuk $w=1$, sehingga terdapat 40 sel dan 1.200 graf dasar. Pergeseran jam $0$, $\pm100$~ms, $\pm1$~s, dan $\pm5$~menit diterapkan per layanan sebagai varian turunan; varian ini tetap berada dalam kelompok graf dasarnya. Waktu setiap strategi diukur dengan lima pemanasan dan 30 pengulangan per graf, diringkas sebagai median per graf.
 
@@ -77,7 +79,7 @@ Tabel~\ref{tab:hasil-e2-interval} menunjukkan pertukaran risiko dan cakupan pemb
 
 \section{Biaya dan Skala (E3)}
 \label{sec:hasil-e3}
-Tabel~\ref{tab:hasil-e3} dan Gambar~\ref{fig:hasil-e3} menunjukkan waktu verifikasi inti verifier eksistensial, termasuk pemeriksaan lokal, serta jumlah konfigurasi yang dieksplorasi. Tidak ada pencarian yang mencapai batas: konfigurasi maksimum 5.692 pada $n=20$ dan $w=4$, jauh di bawah $10^6$, dan persentil ke-95 waktu inti tertinggi 0,82~ms, jauh di bawah 10 detik. Cakupan keputusan 100\% dan proporsi penghentian 0\%, sehingga target operasional pada Bagian~\ref{sec:statistics} ($\geq95\%$ dan $\leq5\%$) terpenuhi.
+Tabel~\ref{tab:hasil-e3} dan Gambar~\ref{fig:hasil-e3} menunjukkan waktu verifikasi inti verifier eksistensial, termasuk pemeriksaan lokal, serta jumlah konfigurasi yang dieksplorasi. Tidak ada pencarian yang mencapai batas: konfigurasi maksimum 5.692 pada $n=20$ dan $w=4$, jauh di bawah $10^6$, dan persentil ke-95 waktu inti tertinggi 1,21~ms, jauh di bawah 10 detik. Pada mesin awan, persentil ke-95 tertinggi adalah 0,82~ms; jumlah konfigurasi sama persis pada kedua mesin karena pencariannya deterministik. Cakupan keputusan 100\% dan proporsi penghentian 0\%, sehingga target operasional pada Bagian~\ref{sec:statistics} ($\geq95\%$ dan $\leq5\%$) terpenuhi.
 
 \begin{table}[H]
   \centering\small
@@ -108,7 +110,7 @@ Tabel~\ref{tab:hasil-e3} dan Gambar~\ref{fig:hasil-e3} menunjukkan waktu verifik
   \label{fig:hasil-e3}
 \end{figure}
 
-Pada $w=1$, jumlah konfigurasi tumbuh linear terhadap $n$ karena hanya ada satu urutan. Pada $w=4$, konfigurasi maksimum tumbuh jauh lebih cepat, sesuai batas $|Q|(n+1)^w$ pada Bagian~\ref{sec:complexity}, tetapi tetap kecil karena sisi lintas rantai dan penghentian dini setelah saksi ditemukan. Pemeriksaan lokal menambah biaya pada model acak ini: median waktu pada $n=20$, $w=4$ adalah 17,6~$\mu$s dengan pemeriksaan lokal dan 6,1~$\mu$s tanpa pemeriksaan lokal, karena sebagian besar observasi kompatibel tetap harus menjalani pencarian graf penuh. Manfaat pemeriksaan lokal yang terukur adalah penolakan dini dengan penjelasan yang menyebut layanan penyebab, bukan penghematan waktu. Seluruh pembanding satu urutan berjalan di bawah 12~$\mu$s pada persentil ke-95.
+Pada $w=1$, jumlah konfigurasi tumbuh linear terhadap $n$ karena hanya ada satu urutan. Pada $w=4$, konfigurasi maksimum tumbuh jauh lebih cepat, sesuai batas $|Q|(n+1)^w$ pada Bagian~\ref{sec:complexity}, tetapi tetap kecil karena sisi lintas rantai dan penghentian dini setelah saksi ditemukan. Pemeriksaan lokal menambah biaya pada model acak ini: median waktu pada $n=20$, $w=4$ adalah 24,4~$\mu$s dengan pemeriksaan lokal dan 9,3~$\mu$s tanpa pemeriksaan lokal, karena sebagian besar observasi kompatibel tetap harus menjalani pencarian graf penuh. Manfaat pemeriksaan lokal yang terukur adalah penolakan dini dengan penjelasan yang menyebut layanan penyebab, bukan penghematan waktu. Seluruh pembanding satu urutan (topologis, \ist{timestamp}, dan interval) berjalan di bawah 16~$\mu$s pada persentil ke-95.
 
 \section{Deteksi Kesalahan Aplikasi (E4)}
 \label{sec:hasil-e4}
@@ -152,12 +154,26 @@ Keberhasilan satu urutan topologis pada S7 tidak menunjukkan kemampuan deteksi. 
 
 \section{Integrasi OpenTelemetry Demo (E5)}
 \label{sec:hasil-e5}
-% PLACEHOLDER: diisi setelah run E5 pada mesin peneliti (Docker).
-\textbf{[Bagian ini menunggu run E5.]} Bagian ini akan melaporkan eksekusi jalur checkout--Kafka--accounting OpenTelemetry Demo 2.0.2 dengan tiga titik pada Tabel~\ref{tab:external-checkpoints}: jumlah eksekusi normal, hasil rekonsiliasi kelengkapan, keputusan verifier eksistensial dan pembanding pada observasi normal, varian pergeseran jam, serta varian kehilangan telemetri. Sesuai Bagian~\ref{sec:external-contract}, kedua urutan topologis jalur normal diterima model, sehingga jalur ini hanya menjadi bukti integrasi, bukan bukti manfaat pencarian. Uji kelayakan 7 Oktober 2026 telah menunjukkan pengumpulan SDK dan penutupan terbatas pada tiga eksekusi normal (Bagian~\ref{sec:feasibility-status}).
+E5 menjalankan jalur checkout--Kafka--accounting OpenTelemetry Demo 2.0.2 dengan tiga titik pada Tabel~\ref{tab:external-checkpoints} dan model normal yang menerima $acp$ maupun $apc$ (Bagian~\ref{sec:external-contract}). Wadah dijalankan dengan Podman 5.7.0 dan podman-compose 1.5.0 sebagai pengganti Docker. Setiap pesanan dijalankan dari keadaan baru: lingkungan direset, layanan dinyalakan, satu pesanan dikirim, peristiwa bisnis diperiksa, pengumpulan ditutup, lalu lingkungan dimatikan. Sebanyak 30 pesanan normal selesai tanpa kegagalan, dan seluruhnya memperoleh penutupan pengumpulan dengan kelengkapan terpenuhi.
+
+Sebelum 30 eksekusi resmi, tiga percobaan pesanan uji gagal pada tahap penyiapan dan disimpan terpisah dari korpus. Perbaikannya hanya menyentuh skrip lingkungan: konfigurasi \ist{logging} yang tidak didukung Podman dihapus, nama wadah ditetapkan secara eksplisit, pemeriksaan kesiapan dan status jeda disesuaikan dengan keluaran Podman, serta batas memori 20~MiB pada layanan checkout bawaan konfigurasi demo dihapus karena biner checkout hasil kompilasi Go 1.27.5 kehabisan memori di bawah batas tersebut. Model, manifest, \ist{seed}, dan logika verifikasi tidak diubah.
+
+Dari setiap eksekusi diturunkan dua kelompok varian secara \ist{offline}. Varian pergeseran jam menggeser \ist{timestamp} layanan accounting sebesar $\pm100$~ms, $\pm1$~s, dan $\pm5$~menit tanpa mengubah peristiwa dan sisi. Varian kehilangan telemetri menghapus peristiwa $p$ atau $c$ dari ekspor. Pembanding interval memakai batas galat sebesar besar pergeseran ditambah resolusi jam dengan $k=1$. Tabel~\ref{tab:hasil-e5} merangkum keputusan setiap strategi.
+
+\begin{table}[H]
+  \centering\footnotesize
+  \caption{Keputusan pada OpenTelemetry Demo, 30 eksekusi normal, format kompatibel/tidak kompatibel/tidak dapat disimpulkan. Geser jam mencakup enam pergeseran per eksekusi; kehilangan telemetri mencakup hilangnya $p$ atau $c$}
+  \label{tab:hasil-e5}
+  \input{tables/tab-e5}
+\end{table}
+
+Pada 30 observasi normal, seluruh strategi menerima, dan keputusan verifier eksistensial sama dengan label pada seluruh 270 observasi, termasuk seluruh varian. Sesuai rancangan, kedua urutan topologis jalur normal diterima model, sehingga hasil ini membuktikan integrasi dan rekonstruksi dependensi, bukan manfaat pencarian. Pada varian pergeseran jam, verifier eksistensial, \ist{multitrace}, dan satu urutan topologis tidak berubah karena hanya memakai sisi $a\prec c$ dan $a\prec p$. \ist{Timestamp} langsung menolak seluruh 30 eksekusi ketika accounting digeser mundur 5~menit dan satu eksekusi ketika digeser mundur 1~s, karena $p$ tampak terjadi sebelum $a$ dan bertentangan dengan sisi yang terekam. Pembanding interval tidak pernah salah, tetapi menahan keputusan pada seluruh 120 varian dengan pergeseran 1~s dan 5~menit karena intervalnya saling tumpang tindih. Pada varian kehilangan telemetri, rekonsiliasi kelengkapan gagal dan seluruh strategi menghasilkan tidak dapat disimpulkan, sehingga peristiwa yang hilang tidak pernah berubah menjadi penolakan.
+
+Hasil ini sejalan dengan E4 pada aplikasi pihak lain: verifier eksistensial tetap stabil terhadap pergeseran jam, \ist{timestamp} langsung bergantung pada jam yang selaras, dan gerbang bukti menahan keputusan ketika telemetri tidak lengkap. Kesalahan bisnis pada aplikasi eksternal tidak diuji karena memerlukan eksekusi salah yang dibuktikan independen (Bagian~\ref{sec:external-contract}).
 
 \section{Pembahasan}
 \label{sec:pembahasan}
-Pertanyaan pertama, pembentukan representasi urutan parsial dari observasi OpenTelemetry, dijawab oleh aplikasi terkontrol. Dengan kontrak yang memuat \kode{order.id}, \kode{porv.predecessors}, dan rekonsiliasi catatan aksi, seluruh 270 observasi lengkap membentuk graf yang keputusannya sama dengan label enumerasi, dan seluruh observasi tidak lengkap atau bermasalah dikenali sebagai tidak dapat disimpulkan.
+Pertanyaan pertama, pembentukan representasi urutan parsial dari observasi OpenTelemetry, dijawab oleh aplikasi terkontrol. Dengan kontrak yang memuat \kode{order.id}, \kode{porv.predecessors}, dan rekonsiliasi catatan aksi, seluruh 270 observasi lengkap membentuk graf yang keputusannya sama dengan label enumerasi, dan seluruh observasi tidak lengkap atau bermasalah dikenali sebagai tidak dapat disimpulkan. E5 menunjukkan bahwa kontrak yang sama dapat diterapkan pada aplikasi pihak lain: 30 eksekusi OpenTelemetry Demo membentuk graf yang lengkap dan diterima, dan hilangnya satu peristiwa menghasilkan tidak dapat disimpulkan.
 
 Pertanyaan kedua, pemeriksaan kompatibilitas ketika bukti tidak selalu memadai, dijawab oleh E1 dan E3. Implementasi sesuai \ist{oracle} independen pada seluruh suite, gerbang bukti tidak pernah menghasilkan penolakan dari bukti yang tidak lengkap, dan seluruh pencarian pada profil utama selesai jauh di bawah batas sumber daya.
 
@@ -170,6 +186,7 @@ Pertanyaan ketiga dijawab secara terpisah untuk informasi kausal dan pencarian. 
   \item Seluruh layanan aplikasi terkontrol berjalan pada satu mesin dengan jam bersama. Keunggulan pembanding waktu pada S7 bergantung pada kondisi tersebut; pergeseran jam diterapkan secara \ist{offline} sebagai varian turunan, bukan sebagai jam terpisah yang sebenarnya.
   \item Jeda pemrosesan 5--20 ms merupakan pilihan desain. Tanpa jeda, peristiwa pada satu mesin berjarak kurang dari 1~ms dan pembanding interval hampir selalu menahan keputusan.
   \item \ist{Oracle} aplikasi bergantung pada penempatan pencatatan aksi yang dipercaya, dan fakta urutan diambil dari jam mesin yang sama.
-  \item Waktu diukur pada satu mesin awan; angka absolut dapat berbeda pada mesin lain, tetapi pola terhadap $n$ dan $w$ menjadi fokus analisis.
+  \item Waktu diukur pada laptop dengan WSL2 dan mode daya \ist{Balanced}. Run pada mesin awan menghasilkan keputusan yang identik, tetapi angka waktu berbeda, misalnya persentil ke-95 tertinggi 0,82~ms dibandingkan 1,21~ms. Pola terhadap $n$ dan $w$ menjadi fokus analisis, bukan angka absolut.
+  \item E5 hanya mencakup jalur normal dengan satu partisi dan pergeseran jam yang diterapkan secara \ist{offline}. Wadah dijalankan dengan Podman, dan batas memori checkout bawaan demo dihapus.
   \item Ukuran penjelasan (Bagian~\ref{sec:statistics}) belum dilaporkan pada draf ini.
 \end{enumerate}
