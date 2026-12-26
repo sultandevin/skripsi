@@ -1,0 +1,17 @@
+# E5 normal model for the OpenTelemetry Demo checkout -> Kafka -> accounting
+# path (docs/OTEL-OBSERVATION-CONTRACT.md): after the publication attempt,
+# client success and accounting processing may occur in either order.
+name: otel-demo-order
+correlation: app.order.id
+initial: q0
+accepting: [q4]
+events:
+  a: {event: order.publish.initiated,        service: checkout}
+  c: {event: order.publish.client_succeeded, service: checkout}
+  p: {event: order.accounting.processed,     service: accounting}
+transitions:
+  - [q0, a, q1]
+  - [q1, c, q2]
+  - [q1, p, q3]
+  - [q2, p, q4]
+  - [q3, c, q4]

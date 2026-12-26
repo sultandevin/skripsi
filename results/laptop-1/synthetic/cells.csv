@@ -1,0 +1,46 @@
+cell,n,w,class,status,reason,generated
+n04-w1-all,4,1,all,ok,,30
+n04-w1-none,4,1,none,ok,,30
+n04-w1-mixed,4,1,mixed,inapplicable,width exceeds n or width one has a single extension,0
+n04-w2-all,4,2,all,ok,,30
+n04-w2-none,4,2,none,ok,,30
+n04-w2-mixed,4,2,mixed,ok,,30
+n04-w4-all,4,4,all,ok,,30
+n04-w4-none,4,4,none,ok,,30
+n04-w4-mixed,4,4,mixed,ok,,30
+n08-w1-all,8,1,all,ok,,30
+n08-w1-none,8,1,none,ok,,30
+n08-w1-mixed,8,1,mixed,inapplicable,width exceeds n or width one has a single extension,0
+n08-w2-all,8,2,all,ok,,30
+n08-w2-none,8,2,none,ok,,30
+n08-w2-mixed,8,2,mixed,ok,,30
+n08-w4-all,8,4,all,ok,,30
+n08-w4-none,8,4,none,ok,,30
+n08-w4-mixed,8,4,mixed,ok,,30
+n12-w1-all,12,1,all,ok,,30
+n12-w1-none,12,1,none,ok,,30
+n12-w1-mixed,12,1,mixed,inapplicable,width exceeds n or width one has a single extension,0
+n12-w2-all,12,2,all,ok,,30
+n12-w2-none,12,2,none,ok,,30
+n12-w2-mixed,12,2,mixed,ok,,30
+n12-w4-all,12,4,all,ok,,30
+n12-w4-none,12,4,none,ok,,30
+n12-w4-mixed,12,4,mixed,ok,,30
+n16-w1-all,16,1,all,ok,,30
+n16-w1-none,16,1,none,ok,,30
+n16-w1-mixed,16,1,mixed,inapplicable,width exceeds n or width one has a single extension,0
+n16-w2-all,16,2,all,ok,,30
+n16-w2-none,16,2,none,ok,,30
+n16-w2-mixed,16,2,mixed,ok,,30
+n16-w4-all,16,4,all,ok,,30
+n16-w4-none,16,4,none,ok,,30
+n16-w4-mixed,16,4,mixed,ok,,30
+n20-w1-all,20,1,all,ok,,30
+n20-w1-none,20,1,none,ok,,30
+n20-w1-mixed,20,1,mixed,inapplicable,width exceeds n or width one has a single extension,0
+n20-w2-all,20,2,all,ok,,30
+n20-w2-none,20,2,none,ok,,30
+n20-w2-mixed,20,2,mixed,ok,,30
+n20-w4-all,20,4,all,ok,,30
+n20-w4-none,20,4,none,ok,,30
+n20-w4-mixed,20,4,mixed,ok,,30

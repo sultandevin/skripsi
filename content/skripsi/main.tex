@@ -1,0 +1,102 @@
+\documentclass[skripsi,indonesia]{ugmskripsi}
+
+% Author and topic supplied in draft penelitian okt 26.pdf.
+\titleind{Verifikasi \ist{Runtime} Berbasis \textit{Partial Order} pada Interaksi Layanan Asinkron Menggunakan OpenTelemetry}
+\titleeng{Partial-Order-Based Runtime Verification of Asynchronous Service Interactions Using OpenTelemetry}
+\fullname{Sultan Devino Suyudi}
+\idnum{23/521686/PA/22442}
+\degree{Sarjana}
+\gelar{S.Kom.}
+\yearsubmit{2026}
+\program{Ilmu Komputer}
+\dept{Ilmu Komputer dan Elektronika}
+% Replace pending academic metadata after confirmation.
+\firstsupervisor{Dr.techn. Guntur Budi Herwanto, S.Kom., M.Cs.}
+\firstexaminer{Faizal Makhrus, S.Kom., M.Sc., Ph.D.}
+\secondexaminer{Prof. Dr.-Ing. Mhd. Reza M. I. Pulungan, S.Si., M.Sc.}
+\examdate{19 November 2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\graphicspath{{figures/}{diagrams/}}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,tabularx,multirow,float}
+\usepackage{listings,xcolor}
+\usepackage{hyperref,url,xurl,enumitem}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\hypersetup{hidelinks,pdftitle={Partial-Order-Based Runtime Verification of Asynchronous Service Interactions Using OpenTelemetry},pdfauthor={Sultan Devino Suyudi}}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,
+  columns=fullflexible,keepspaces=true,showstringspaces=false,tabsize=2}
+\lstdefinelanguage{yaml}{keywords={true,false,null},sensitive=false,
+  comment=[l]{\#},morestring=[b]',morestring=[b]"}
+\makeatletter
+\AtBeginDocument{%
+  \renewcommand{\thelstlisting}{\ifnum\c@chapter>\z@ \thechapternum.\fi\arabic{lstlisting}}}
+\makeatother
+\newcommand{\ist}[1]{\textit{#1}}
+\newcommand{\kode}[1]{\texttt{#1}}
+\newcommand{\shuffle}{\mathbin{\sqcup\mkern-3mu\sqcup}}
+
+\begin{document}
+\sloppy
+\cover
+\titlepageind
+\approvalpage
+\tableofcontents
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Daftar Tabel}
+\listoftables
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Daftar Gambar}
+\listoffigures
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Daftar Listing}
+\renewcommand{\lstlistlistingname}{DAFTAR LISTING}
+\lstlistoflistings
+
+\abstractind
+Interaksi layanan asinkron menghasilkan peristiwa yang dapat berjalan konkuren. Pengurutan berdasarkan \ist{timestamp} fisik dapat salah merepresentasikan hubungan antarperistiwa ketika jam antarlayanan berbeda. Penelitian ini mengembangkan dan mengevaluasi PORV (\ist{Partial-Order Runtime Verification}), prototipe verifikasi \ist{runtime} yang memeriksa kesesuaian observasi terhadap spesifikasi alur kerja. Data OpenTelemetry dipetakan menjadi graf urutan parsial melalui kontrak observasi yang menetapkan peristiwa bisnis, identitas alur kerja, dan bukti dependensi kausal. Pemeriksaan dilakukan secara \ist{offline} terhadap ekspor telemetri, menggunakan mesin keadaan berhingga sebagai spesifikasi, dengan menerapkan dan memperumum prosedur verifikasi interaksi berbasis automata Weil-Kennedy dkk.\ dari kumpulan \ist{trace} lokal ke graf kausal. Observasi dinyatakan kompatibel dengan model jika sedikitnya satu urutan topologis diterima; hasil tersebut bukan jaminan bahwa aplikasi benar-benar menegakkan seluruh prasyarat bisnis. Bukti yang tidak memadai atau batas pencarian menghasilkan status tidak dapat disimpulkan. Evaluasi menggunakan aplikasi terkontrol, satu jalur integrasi terbatas OpenTelemetry Demo, dan graf sintetis berlabel independen. Pembanding wajib meliputi \ist{multitrace} tanpa sisi lintas layanan, satu urutan topologis, \ist{timestamp} langsung, dan \ist{timestamp} dengan batas galat jam. Manfaat pencarian diuji pada aplikasi terkontrol dan graf sintetis; jalur eksternal menilai integrasi. Ketepatan, cakupan, dan waktu verifikasi diukur; deteksi kesalahan aplikasi dan analisis prasyarat kausal terbatas memakai label terpisah. Pada validasi graf kecil, verifier eksistensial sesuai dengan \ist{oracle} enumerasi pada seluruh 1.400 graf. Pada graf sintetis, penghapusan sisi lintas layanan (\ist{multitrace}) melewatkan 26,2\% observasi tidak kompatibel, sedangkan satu urutan topologis menolak 48,3\% observasi kompatibel pada model campuran; seluruh pencarian hingga 20 peristiwa dan lebar 4 selesai tanpa mencapai batas sumber daya (persentil ke-95 tertinggi 1,21~ms). Pada 300 eksekusi aplikasi terkontrol, pergeseran jam 100~ms membuat \ist{timestamp} langsung menolak seluruh 90 eksekusi benar yang diputuskan, sementara verifier eksistensial tidak berubah; batas deteksi tampak pada skenario S7 yang tidak meninggalkan sisi kausal. Pada 30 pesanan OpenTelemetry Demo, verifier eksistensial tetap stabil terhadap pergeseran jam dan mengembalikan tidak dapat disimpulkan saat telemetri hilang.
+
+\vspace{0.5cm}
+\noindent\textbf{Kata Kunci:} verifikasi \ist{runtime}, urutan parsial, layanan asinkron, OpenTelemetry, hubungan kausal
+\endabstractind
+
+\abstracteng
+Asynchronous service interactions produce events that may execute concurrently. Ordering these events by physical timestamps can misrepresent their relationships when service clocks differ. This research develops and evaluates PORV (Partial-Order Runtime Verification), a runtime verification prototype for checking observations against workflow specifications. OpenTelemetry data are mapped to a partial-order graph through an observation contract defining business events, workflow identities, and evidence of causal dependencies. Verification is performed offline on exported telemetry, using a finite-state machine as the specification, by applying and generalizing the automata-based interaction verification procedures of Weil-Kennedy et al.\ from collections of local traces to causal graphs. An observation is compatible with the model if at least one topological ordering is accepted; this does not guarantee that the application actually enforced every business prerequisite. Insufficient evidence or search limits produce an inconclusive outcome. Evaluation uses a controlled application, one bounded OpenTelemetry Demo integration path, and independently labeled synthetic graphs. Required comparators use multitraces without cross-service edges, one topological ordering, raw timestamps, and timestamps with clock-error bounds. Search benefits are evaluated on controlled and synthetic cases; the external path assesses integration. Accuracy, coverage, and verification time are measured; application-fault detection and bounded causal-prerequisite analysis use separate labels. On the small-graph validation suite, the existential verifier matched the enumeration oracle on all 1,400 graphs. On synthetic graphs, dropping cross-service edges (multitrace) missed 26.2\% of incompatible observations, while a single topological ordering rejected 48.3\% of compatible observations on mixed models; all searches up to 20 events and width 4 finished without hitting resource limits (highest 95th percentile 1.21~ms). Across 300 controlled-application executions, a 100~ms clock shift caused raw timestamps to reject all 90 complete correct runs while the existential verifier remained unchanged; the detection limit appeared in scenario S7, where no causal edge was recorded. Across 30 OpenTelemetry Demo orders, the existential verifier remained stable under clock shifts and returned inconclusive under telemetry loss.
+
+\vspace{0.5cm}
+\noindent\textbf{Keywords:} runtime verification, partial order, asynchronous services, OpenTelemetry, causal ordering
+\endabstracteng
+
+\include{chapters/bab1-pendahuluan}
+\include{chapters/bab2-penelitian-terkait}
+\include{chapters/bab3-metodologi}
+\include{chapters/bab4-hasil-dan-pembahasan}
+\include{chapters/bab5-kesimpulan-dan-saran}
+
+\chapter*{GLOSARIUM}
+\addcontentsline{toc}{chapter}{Glosarium}
+\begin{description}
+  \item[Alur kerja] Rangkaian peristiwa bisnis yang mengikuti aturan interaksi tertentu.
+  \item[Happened-before] Hubungan yang menunjukkan bahwa satu peristiwa secara kausal mendahului peristiwa lain.
+  \item[OpenTelemetry] Kumpulan spesifikasi dan perangkat untuk menghasilkan serta mengumpulkan data observabilitas.
+  \item[Span] Representasi operasi dalam suatu trace.
+  \item[Trace] Kumpulan span yang merepresentasikan pelaksanaan suatu permintaan atau proses.
+  \item[Urutan parsial] Pengurutan yang menetapkan hubungan antara sebagian pasangan peristiwa, sehingga peristiwa lain dapat tetap tidak terurut.
+  \item[Verifikasi runtime] Pemeriksaan perilaku sistem menggunakan bukti yang diperoleh saat sistem berjalan.
+\end{description}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{\bibname}
+\bibliography{references}
+
+\appendix
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\include{chapters/lampiran-integrasi}
+\end{document}

@@ -1,0 +1,35 @@
+\chapter{KESIMPULAN DAN SARAN}
+\label{chap:kesimpulan}
+
+% Setiap klaim merujuk hasil laptop-1 pada Bab IV.
+
+\section{Kesimpulan}
+\label{sec:kesimpulan}
+Penelitian ini mengembangkan PORV, prototipe verifikasi \ist{runtime} yang memeriksa kesesuaian observasi OpenTelemetry terhadap model alur kerja berbentuk DFA dengan semantik eksistensial atas urutan topologis graf kausal. Berdasarkan hasil E1--E5 pada Bab~\ref{chap:hasil}, kesimpulan penelitian adalah sebagai berikut.
+
+\begin{enumerate}
+  \item Observasi OpenTelemetry dapat dibentuk menjadi graf urutan parsial yang dapat diperiksa bila kontrak observasi memuat identitas alur kerja, bukti dependensi kausal, dan rekonsiliasi kelengkapan. Pada aplikasi terkontrol, seluruh 270 observasi lengkap membentuk graf yang keputusannya sama dengan label enumerasi. Pada OpenTelemetry Demo, kontrak yang sama diterapkan pada aplikasi pihak lain dan seluruh 30 eksekusi normal membentuk graf lengkap yang diterima model.
+
+  \item Kompatibilitas observasi dapat diperiksa secara benar dan efisien tanpa mengubah bukti yang tidak memadai menjadi penolakan. Pencarian eksistensial, dengan maupun tanpa pemeriksaan lokal, sama dengan \ist{oracle} enumerasi pada seluruh 1.400 graf kecil. Seluruh observasi dengan telemetri hilang, korelasi hilang, referensi rusak, atau siklus menghasilkan tidak dapat disimpulkan. Pada profil utama hingga 20 peristiwa dan lebar 4, tidak ada pencarian yang mencapai batas sumber daya; konfigurasi terbanyak 5.692 dan persentil ke-95 waktu inti tertinggi 1,21~ms. Keputusan pada graf sintetis identik pada dua mesin yang berbeda.
+
+  \item Informasi kausal lintas layanan menentukan deteksi ketika pelanggaran hanya tampak melalui sisi antarlayanan. Tanpa sisi tersebut, pemeriksaan \ist{multitrace} melewatkan 26,2\% observasi tidak kompatibel pada graf sintetis dan separuh kesalahan aplikasi pada aplikasi terkontrol.
+
+  \item Pencarian urutan alternatif bermanfaat hanya pada model yang menerima sebagian pertukaran peristiwa konkuren. Pada kelas tersebut, satu urutan topologis menolak 48,3\% observasi yang sebenarnya kompatibel, sedangkan pada model yang menerima seluruh pertukaran satu urutan topologis sudah cukup. Biaya pencarian tetap kecil, tetapi pemeriksaan lokal tidak menghemat waktu pada model acak; manfaatnya adalah penolakan dini yang menyebut layanan penyebab.
+
+  \item Pengurutan berdasarkan waktu fisik bersaing dengan verifier eksistensial hanya ketika jam antarlayanan selaras. Pada aplikasi terkontrol, pergeseran jam 100~ms membuat \ist{timestamp} langsung menolak seluruh eksekusi benar yang diputuskan, sedangkan keputusan verifier eksistensial tidak berubah pada pergeseran mana pun. Pembanding interval tidak salah, tetapi menahan hampir seluruh keputusan setelah pergeseran. Pola serupa tampak pada OpenTelemetry Demo: \ist{timestamp} langsung menolak sebagian eksekusi ketika jam digeser mundur, sedangkan pembanding interval menahan keputusan pada pergeseran 1~s dan 5~menit.
+
+  \item Kompatibilitas dengan model tidak sama dengan kebenaran aplikasi. Verifier eksistensial menerima seluruh eksekusi S7, yaitu pengiriman sebelum pembayaran berhasil tanpa sisi kausal yang terekam, karena ada urutan yang diterima model. Analisis prasyarat mendeteksi S7 tetapi melewatkan S11b, sehingga kedua analisis saling melengkapi dan tidak saling menggantikan.
+\end{enumerate}
+
+\section{Saran}
+\label{sec:saran}
+Berdasarkan keterbatasan pada Bagian~\ref{sec:ancaman-hasil}, penelitian lanjutan dapat dikembangkan sebagai berikut.
+
+\begin{enumerate}
+  \item Menguji pendekatan pada model alur kerja nyata dari beberapa aplikasi, bukan hanya DFA acak, agar besaran manfaat pencarian dapat diukur pada bentuk model yang dipakai pengembang.
+  \item Memperluas evaluasi eksternal ke kesalahan bisnis yang dibuktikan secara independen, jalur dengan percobaan ulang, beberapa partisi, dan \ist{fan-out}, serta ke aplikasi sumber terbuka kedua.
+  \item Menjalankan layanan pada mesin atau jam yang benar-benar terpisah, bukan pergeseran \ist{offline}, untuk mengukur perilaku pembanding waktu pada kondisi jam nyata.
+  \item Mengembangkan pemeriksaan \ist{streaming} yang memutuskan selama alur kerja berjalan dan menangani jendela observasi yang belum lengkap.
+  \item Menggabungkan pencarian eksistensial dengan analisis prasyarat atau acuan jam yang andal untuk menangani kesalahan seperti S7 yang tidak meninggalkan sisi kausal.
+  \item Mengukur ukuran dan kegunaan penjelasan pelanggaran, termasuk melalui studi pengguna dengan pengembang.
+\end{enumerate}
