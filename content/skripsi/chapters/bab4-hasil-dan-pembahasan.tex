@@ -1,9 +1,9 @@
 \chapter{HASIL DAN PEMBAHASAN}
 \label{chap:hasil}
 
-% DRAFT 25 Desember 2026. Seluruh angka berasal dari run resmi laptop-1;
-% tabel dibangkitkan oleh experiments/results/make_tables.py dari folder
-% hasil mentah. Jangan ubah angka secara manual: jalankan ulang skrip.
+% Seluruh angka berasal dari run resmi laptop-1; tabel dibangkitkan oleh
+% experiments/results/make_tables.py dari folder hasil mentah.
+% Jangan ubah angka secara manual: jalankan ulang skrip.
 
 Bab ini melaporkan implementasi PORV dan hasil eksperimen E1--E5 sesuai protokol pada Bab~III. E1 memvalidasi kebenaran implementasi terhadap \ist{oracle} independen, E2 mengukur pengaruh informasi kausal dan pencarian urutan alternatif pada graf sintetis, E3 mengukur biaya dan skala, E4 mengukur deteksi kesalahan aplikasi pada aplikasi terkontrol, dan E5 menguji integrasi pada OpenTelemetry Demo.
 
@@ -188,5 +188,5 @@ Pertanyaan ketiga dijawab secara terpisah untuk informasi kausal dan pencarian. 
   \item \ist{Oracle} aplikasi bergantung pada penempatan pencatatan aksi yang dipercaya, dan fakta urutan diambil dari jam mesin yang sama.
   \item Waktu diukur pada laptop dengan WSL2 dan mode daya \ist{Balanced}. Run pada mesin awan menghasilkan keputusan yang identik, tetapi angka waktu berbeda, misalnya persentil ke-95 tertinggi 0,82~ms dibandingkan 1,21~ms. Pola terhadap $n$ dan $w$ menjadi fokus analisis, bukan angka absolut.
   \item E5 hanya mencakup jalur normal dengan satu partisi dan pergeseran jam yang diterapkan secara \ist{offline}. Wadah dijalankan dengan Podman, dan batas memori checkout bawaan demo dihapus.
-  \item Ukuran penjelasan (Bagian~\ref{sec:statistics}) belum dilaporkan pada draf ini.
+  \item Ukuran penjelasan pelanggaran tidak diukur secara kuantitatif; pemeriksaan keluaran penjelasan dibatasi pada kebenaran aturan, saksi, dan layanan penyebab.
 \end{enumerate}
