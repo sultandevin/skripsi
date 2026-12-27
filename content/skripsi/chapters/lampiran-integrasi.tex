@@ -1,14 +1,14 @@
 \chapter{REPRODUKSI INTEGRASI EKSTERNAL}
 \label{app:external}
 \section{Identitas dan Konfigurasi}
-Target pilot adalah OpenTelemetry Demo rilis 2.0.2, berlisensi Apache-2.0, pada commit berikut \citep{oteldemo2025}:
+Target integrasi eksternal adalah OpenTelemetry Demo rilis 2.0.2, berlisensi Apache-2.0, pada commit berikut \citep{oteldemo2025}:
 \begin{lstlisting}
 63649d6d6a59de88fb421b88c3c3a6185b6d21ad
 \end{lstlisting}
 Konfigurasi produsen pada revisi tersebut memakai \kode{sarama.NoResponse}. Karena itu, notifikasi keberhasilan klien dan nilai offset produsen tidak dipakai sebagai bukti bahwa broker telah menyimpan pesan. Posisi Kafka pada observasi pemrosesan berasal dari konsumen, dan jumlah pesan yang tersimpan diperiksa secara terpisah melalui rentang offset broker. Kembalinya pemanggilan log juga tidak menjamin bahwa keluaran log telah tersimpan secara persisten.
 
 \section{Prosedur Penutupan Profil Normal}
-Profil normal awal memakai keadaan broker baru, satu partisi, satu pesanan berhasil, dan satu pesan, tanpa permintaan lain, pengulangan publikasi, atau \ist{restart} sumber. Kelengkapan hanya mencakup tiga jenis peristiwa terpilih untuk pesanan tersebut sampai batas pembekuan proses, bukan seluruh \ist{span} otomatis atau seluruh aplikasi. Prosedur pengumpulan untuk profil ini adalah:
+Profil normal memakai keadaan broker baru, satu partisi, satu pesanan berhasil, dan satu pesan, tanpa permintaan lain, pengulangan publikasi, atau \ist{restart} sumber. Kelengkapan hanya mencakup tiga jenis peristiwa terpilih untuk pesanan tersebut sampai batas pembekuan proses, bukan seluruh \ist{span} otomatis atau seluruh aplikasi. Prosedur pengumpulan untuk profil ini adalah:
 \begin{enumerate}
   \item Checkout dan accounting menulis catatan aksi terpisah dari SDK telemetri. Setiap penambahan catatan disinkronkan ke disk; kegagalan penulisan menggagalkan sumber eksperimen. Accounting mencatat fase pemrosesan sebelum aksi dan fase selesai setelah aksi, pencatatan peristiwa, serta penutupan \ist{span} kembali.
   \item Setelah respons checkout berhasil, kedua sumber dibekukan. Catatan aksi, fase accounting, identitas citra, dan keadaan proses disalin. Pembekuan accounting pada fase pemrosesan menghasilkan tidak dapat disimpulkan karena aksi mungkin sudah terjadi sebelum catatannya ditulis.
@@ -42,3 +42,8 @@ Identitas tiga percobaan penutupan yang dirangkum pada Tabel~\ref{tab:pilot-clos
 20261007T123321Z-648ec7ba
 \end{lstlisting}
 Ringkasan terstruktur tersimpan pada \path{experiments/otel-pilot/completeness-observations.json}. Instruksi reproduksi, patch instrumentasi, dan kontrak terdapat pada \path{experiments/otel-pilot/README.md} serta \path{docs/OTEL-OBSERVATION-CONTRACT.md}. Bukti mentah, catatan aksi beku, metadata penutupan, dan checksum dipertahankan secara lokal di bawah \path{.research/otel-pilot/runs/}, dengan direktori sesuai identitas run. Metadata pengumpulan ini mendukung rekonsiliasi titik yang dipilih; label kesalahan aplikasi harus diperoleh dari pemeriksaan fakta bisnis tersendiri.
+
+\section{Eksekusi Resmi E5 (OpenTelemetry Demo)}
+Eksperimen resmi E5 dijalankan pada 23 Desember 2026 pukul 21.27--23.34 WIB pada lingkungan laptop WSL2 (Bagian~\ref{sec:pelaksanaan}) menggunakan Podman 5.7.0 dan \kode{podman-compose} 1.5.0. Sebanyak 30 pesanan normal berurutan selesai dengan penutupan kelengkapan terpenuhi, mulai dari run \kode{20261223T142704Z-a98e2a30} hingga \kode{20261223T163420Z-274da8c1}. Tiga percobaan awal yang gagal saat penyiapan Podman dipisahkan dari daftar run resmi.
+
+Model normal (\path{experiments/e5/model.yaml}), skrip pengumpulan (\path{experiments/e5/run_orders.sh}), dan evaluator varian (\path{experiments/e5/evaluate_e5.py}) menjalankan lima strategi kesesuaian melalui \kode{porv conform} (\ist{commit} \kode{d6c6d9f}) terhadap setiap eksekusi beserta enam varian pergeseran jam dan dua varian kehilangan telemetri (total 270 observasi dan 1.350 keputusan). Seluruh hasil tersimpan pada \path{results/laptop-1/e5/e5.csv} dan dirangkum dalam laporan pelaksanaan \path{results/laptop-1/RUN-REPORT.md}.

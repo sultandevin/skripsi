@@ -314,7 +314,7 @@
 %Acceptance Page
 %------------------------------------------------------------
 \def\approvalpage{%
-  \newpage\thispagestyle{empty}%
+  \newpage\thispagestyle{chapterheading}%
   \sloppy
   \begin{center}
   \begin{singlespace}
@@ -343,14 +343,16 @@ pada tanggal \expandafter{\@examdate}\\
 Susunan Tim Penguji\\
 
 \vspace{4.0cm}
-\begin{tabular}{>{\raggedright\arraybackslash}p{6.5cm}>{\raggedright\arraybackslash}p{6.5cm}}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.7cm}>{\raggedright\arraybackslash}p{6.7cm}}
 \@firstsupervisor&\@firstexaminer\\
 Pembimbing & Ketua Penguji
 \end{tabular}
 
 \bigskip
 \vspace{3.0cm}
-\begin{tabular}{>{\raggedright\arraybackslash}p{6.5cm}>{\raggedright\arraybackslash}p{6.5cm}}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.7cm}>{\raggedright\arraybackslash}p{6.7cm}}
 &\@secondexaminer\\
 &Anggota Penguji
 \end{tabular}
@@ -420,8 +422,9 @@ dalam naskah ini dan disebutkan dalam daftar pustaka.
 %------------------------------------------------------------
 \def\lambang{%
   \clearpage\thispagestyle{chapterheading}%
-  \printnomenclature%
-\addcontentsline{toc}{chapter}{\nomenclaturename}
+  \phantomsection
+  \addcontentsline{toc}{chapter}{\nomenclaturename}%
+  \printnomenclature
 }
 
 %------------------------------------------------------------
