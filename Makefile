@@ -56,6 +56,7 @@ clean:
 	@if test -f presentation/proposal/main.tex; then latexmk -norc -r "$(ROOT)/presentation/proposal/latexmkrc" -cd -c -outdir="$(ROOT)/build/presentation" presentation/proposal/main.tex; fi
 	@if test -f .reference/skripsi/content/proposal/main.tex; then latexmk -norc -r "$(ROOT)/.latexmkrc" -cd -c -outdir="$(ROOT)/build/reference" .reference/skripsi/content/proposal/main.tex; fi
 	@if test -f content/proposal/main.tex; then latexmk -norc -r "$(ROOT)/.latexmkrc" -cd -c -outdir="$(ROOT)/build/proposal" content/proposal/main.tex; fi
+	@if test -f content/skripsi/main.tex; then latexmk -norc -r "$(ROOT)/.latexmkrc" -cd -c -outdir="$(ROOT)/build/skripsi" content/skripsi/main.tex; fi
 	@for diagram in partial-order workflow-dfa architecture-overview experiment-flow; do \
 		latexmk -norc -r "$(ROOT)/.latexmkrc" -cd -c -outdir="$(ROOT)/build/proposal-diagrams" "content/proposal/diagrams/$$diagram.tex" || exit 1; \
 	done
