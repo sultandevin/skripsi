@@ -1,7 +1,6 @@
 \NeedsTeXFormat{LaTeX2e}
 %Created by Pekik Nurwantoro, Universitas Gadjah Mada, Yogyakarta, Indonesia
 % Adapted from vityasyyy/skripsi, commit 1d4be15f23b5ba4e60425de5a0795f6452c1b6c0.
-% Proposal approval wording below is provisional, not a claim of a completed defense.
 \ProvidesClass{ugmskripsi}[2010/16/01 v2.0 The University of Gadjah Mada Skripsi Class]
 
 \RequirePackage[english,indonesian]{babel}
@@ -264,9 +263,10 @@
 %Define titlepage in Indonesian
 %------------------------------------------------------------
 \def\titlepageind{%
+  \clearpage
   \thispagestyle{empty}%
   \pagenumbering{roman}
-  \setcounter{page}{1}
+  \setcounter{page}{2}
   \sloppy
     \begin{center}
       \begin{singlespace}
@@ -424,7 +424,7 @@ dalam naskah ini dan disebutkan dalam daftar pustaka.
   \clearpage\thispagestyle{chapterheading}%
   \phantomsection
   \addcontentsline{toc}{chapter}{\nomenclaturename}%
-  \printnomenclature
+  \printnomenclature[3.8cm]
 }
 
 %------------------------------------------------------------
