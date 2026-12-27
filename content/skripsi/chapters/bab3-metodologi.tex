@@ -1,4 +1,4 @@
-\chapter{METODE DAN RANCANGAN PENELITIAN}
+\chapter{METODE PENELITIAN}
 
 \section{Deskripsi Umum Penelitian}
 Penelitian dilakukan melalui pengembangan prototipe dan evaluasi eksperimental terkontrol. Prototipe menerima aturan interaksi serta ekspor observasi, membentuk graf kausal per alur kerja, memeriksa aturan, dan menghasilkan keputusan beserta penjelasan. Alur pemesanan digunakan sebagai objek uji: pembayaran wajib mendahului pengiriman, sedangkan pengiriman dan notifikasi konfirmasi berjalan konkuren setelah pembayaran.
@@ -96,6 +96,7 @@ transitions:
 Model contoh tidak diasumsikan berlaku langsung pada aplikasi eksternal. Model mengikuti perilaku aplikasi yang dipilih; percobaan pesan yang berulang tidak otomatis sama dengan pengiriman bisnis yang berulang. Peristiwa konteks diberi label $\epsilon$ dan tidak mengubah keadaan, tetapi tetap dijadwalkan sesuai graf. Semua peristiwa bisnis relevan harus tercakup dalam pemetaan yang dibekukan sebelum eksperimen.
 
 \subsubsection{Keputusan Berdasarkan Bukti}
+Tabel~\ref{tab:verdict} merangkum dasar keputusan kesesuaian alur kerja beserta batas interpretasinya.
 \begin{table}[H]
   \centering\small
   \caption{Dasar keputusan kesesuaian alur kerja}
@@ -346,7 +347,7 @@ Perbandingan utama pada label aplikasi adalah verifier eksistensial terhadap mas
 
 Uji keputusan memakai pasangan yang keduanya memberikan keputusan biner dan melaporkan jumlah pasangan terpakai serta dikeluarkan. Coverage seluruh input dan pasangan yang salah satu pemeriksanya abstain tetap dilaporkan terpisah. Jika tidak ada pasangan tidak selaras, $p=1$; jika tidak ada pasangan yang memenuhi syarat, pengujian tidak terdefinisi. Pembandingan ini mengukur ketepatan bersyarat pada pasangan yang diputuskan, sehingga kesimpulan selalu disertai cakupan.
 
-Selisih tingkat kesalahan, cakupan, serta median selisih waktu berpasangan diberi interval kepercayaan 95\% melalui bootstrap persentil dengan 10.000 replikasi dan seed tetap \citep{rboot2026}. Resampling dilakukan pada unit independen di dalam strata sumber/skenario; pasangan metode dan seluruh kontrol turunan tetap bersama. Pada analisis gabungan, bobot strata dibekukan dalam manifest. Waktu setiap unit diringkas menjadi median pengulangan sebelum resampling. Interval bootstrap yang degenerat atau tidak terdefinisi dinyatakan apa adanya. FPR/FNR per stratum dasar dilaporkan bersama pembilang, penyebut, dan interval binomial eksak Clopper--Pearson, termasuk ketika tidak ada kesalahan \citep{rbinom2026}; interval ini digunakan hanya untuk observasi Bernoulli independen, bukan kontrol berkelompok. Penyebut nol tetap tidak terdefinisi. Efek dan interval menjadi hasil utama; nilai $p$ mendukung interpretasi tanpa menjadi syarat kemenangan metode.
+Selisih tingkat kesalahan berpasangan diberi interval kepercayaan 95\% melalui bootstrap persentil dengan 10.000 replikasi dan seed tetap \citep{rboot2026}. Resampling dilakukan pada unit independen di dalam strata sumber/skenario; pasangan metode dan seluruh kontrol turunan tetap bersama. Pada analisis gabungan, bobot strata dibekukan dalam manifest. Waktu setiap unit diringkas menjadi median pengulangan. Interval bootstrap yang degenerat atau tidak terdefinisi dinyatakan apa adanya. FPR/FNR per stratum dasar dihitung bersama pembilang, penyebut, dan interval binomial eksak Clopper--Pearson pada laporan analisis, termasuk ketika tidak ada kesalahan \citep{rbinom2026}; interval ini digunakan hanya untuk observasi Bernoulli independen, bukan kontrol berkelompok. Penyebut nol tetap tidak terdefinisi. Efek dan interval menjadi hasil utama; nilai $p$ mendukung interpretasi tanpa menjadi syarat kemenangan metode.
 
 \subsubsection{Risiko dan Cakupan Keputusan}
 Risiko adalah proporsi keputusan salah di antara input yang diputuskan pada label yang sedang dianalisis. Risiko kesesuaian observasi dan risiko kesalahan aplikasi disajikan terpisah, bersama FPR/FNR dan cakupan. Untuk pembanding interval, analisis sensitivitas memakai pengali batas galat $k\in\{0,\tfrac12,1,2\}$ yang ditetapkan sebelum pengukuran. $k=1$ adalah konfigurasi utama; status apakah batas tersebut benar-benar dipenuhi dicatat pada setiap titik. Nilai $k$ dan besar pergeseran jam dicatat pada tabel risiko--cakupan bersama jumlah keputusan, cakupan, dan galat untuk dibandingkan dengan verifier eksistensial dan pembanding lain pada input yang sama. Titik tanpa keputusan mempunyai risiko tidak terdefinisi, bukan nol. Penurunan risiko yang disertai kehilangan cakupan dibahas sebagai pertukaran hasil, bukan peningkatan ketepatan tanpa biaya.
@@ -355,6 +356,7 @@ Risiko adalah proporsi keputusan salah di antara input yang diputuskan pada labe
 Waktu verifikasi inti disajikan dalam mikrodetik atau milidetik, dengan median dan persentil ke-95. Proporsi timeout dan penghentian karena batas konfigurasi ditampilkan di samping ringkasan waktu; kuantil waktu selesai bersyarat pada kasus yang selesai, sedangkan waktu kasus yang terhenti tersensor pada batasnya. Keluaran penjelasan diperiksa dari sisi kelengkapan aturan, saksi, dan layanan penyebab, tanpa pengukuran kuantitatif kepadatan irisan.
 
 \subsection{Analisis Hasil dan Kriteria Keberhasilan}
+\label{sec:criteria}
 Kesesuaian dengan oracle independen terutama memvalidasi implementasi. Analisis membedakan manfaat dan biaya pencarian, pengaruh informasi kausal, serta deteksi kesalahan aplikasi. Hasil dilaporkan per skenario dan sumber, dengan cakupan dan kategori bukti lengkap atau tidak lengkap. S3 memeriksa invariansi terhadap perubahan timestamp; hasil S7 menunjukkan batas deteksi kesalahan aplikasi.
 
 Kriteria penerimaan prototipe ditetapkan sebagai berikut.
