@@ -1,6 +1,7 @@
 .reference/
 .research/
 build/
+content/skripsi/main.pdf
 __pycache__/
 *.py[cod]
 *.aux
