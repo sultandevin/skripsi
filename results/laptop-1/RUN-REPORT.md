@@ -20,6 +20,7 @@
 
 ## 3. COMMITS & HASHES
 - porv (conformance-verifier): d6c6d9f066f153ccd9068e06c9f9d5f12b84a447
+  - Commit messages rewritten on 2026-12-29; same code (identical tree) is now 8f50a8b9ee2bd8f3b3fbf4f3cdd5f390173d084b
 - skripsi (bab4-hasil): ec2d049d9e040757ecaa9ddfff652c771ed43f96 (plus 5 local Podman-compat edits, subsequently committed as 5f2ee5b79edb17cc13e5e4e2eb5e578c66a1fd47)
 - suite.csv: 29c44fa38df8d575fb2daaadad2194372b93433b258c4d0fd38b6acfd4dcef90 (MATCH)
 - decisions.csv: b78307be978bc8360399920e14237087dfaef161622be5874229ed03b8e62307 (MATCH)

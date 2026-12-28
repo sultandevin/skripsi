@@ -1,6 +1,7 @@
 # Official results, final-1 (Dec 22, 2026)
 
 porv commit: see porv-commit.txt (branch conformance-verifier, PR #1). Settings: manifest-final.json (seed 2026122206; calibration used seed 1).
+Commit messages rewritten on 2026-12-29: 72e36d7 is now 1212bcf9d59e4ba91bd8ccfa3656cf0b9181659c (identical tree).
 Machine: 4-core Intel Xeon @ 2.10 GHz, linux/amd64, Go 1.27.5 (synthetic/environment.json).
 
 - synthetic/: E1 (suite.csv), E2 (decisions.csv), E3 (timing.csv), report.md, confusion.csv, paired.csv, scaling.csv
