@@ -17,7 +17,7 @@ Profil normal memakai keadaan broker baru, satu partisi, satu pesanan berhasil, 
 \end{enumerate}
 Penanda $K_w$ diberikan hanya jika rekonsiliasi berhasil, sumber tidak mengalami kegagalan atau \ist{restart}, accounting berada di luar aksi, dan kolektor berhenti normal. Catatan hilang, pesan atau aksi tambahan di luar profil, maupun ekspor yang tidak cocok menghasilkan tidak dapat disimpulkan. Aktivitas setelah sumber dilanjutkan berada di luar batas pengumpulan yang disimpan. Profil ini tidak langsung digunakan untuk menilai S5 atau S6; penutupan skenario tersebut harus memenuhi ketentuan pada Bagian~\ref{sec:completeness} tanpa mewajibkan tiga aksi normal.
 
-Catatan aksi merupakan instrumentasi eksperimen yang dipercaya untuk menyaksikan titik pencatatan, dengan jalur penyimpanan berbeda dari telemetri. Catatan tersebut bukan implementasi independen dari aturan bisnis dan tidak menggantikan \ist{oracle} kesalahan aplikasi. Penulisan sinkron juga dapat mengubah waktu eksekusi; biaya tersebut dipisahkan dari pengukuran waktu verifier dan tidak dianggap telah mengukur overhead aplikasi.
+Catatan aksi merupakan instrumentasi eksperimen yang dipercaya untuk menyaksikan titik pencatatan, dengan jalur penyimpanan berbeda dari telemetri. Catatan tersebut bukan implementasi independen dari aturan bisnis dan tidak menggantikan \ist{oracle} kesalahan aplikasi. Penulisan sinkron juga dapat mengubah waktu eksekusi; biaya tersebut dipisahkan dari pengukuran waktu verifier dan tidak dianggap telah mengukur \ist{overhead} aplikasi.
 
 \section{Manifest Bukti Kelayakan}
 \begin{table}[H]

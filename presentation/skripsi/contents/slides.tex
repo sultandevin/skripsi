@@ -1,0 +1,766 @@
+% 16 slide utama (S1-S16) dan 8 slide cadangan (B1-B8).
+% Seluruh angka berasal dari content/skripsi/tables/ dan results/laptop-1/.
+
+% ===== S1 =====
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+\usebackgroundtemplate{\backgroundcontent}
+
+% ===== S2 =====
+\begin{frame}{Urutan jam bukan urutan sebab-akibat}
+\small
+Satu pesanan ditangani empat layanan. Jam layanan pengiriman tertinggal 400 ms.
+\vspace{0.25cm}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.42\textwidth}
+\centering
+\textbf{Yang terjadi: urutan parsial}\par\medskip
+\begin{tikzpicture}[node distance=0.5cm and 0.25cm]
+  \node[event] (c) {pesanan dibuat};
+  \node[event,below=of c] (p) {pembayaran berhasil};
+  \node[event,below left=0.55cm and -0.75cm of p] (s) {pengiriman};
+  \node[event,below right=0.55cm and -0.75cm of p] (n) {notifikasi};
+  \draw[flow] (c)--(p); \draw[flow] (p)--(s); \draw[flow] (p)--(n);
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.54\textwidth}
+\centering
+\textbf{Yang tercatat: urutan \ist{timestamp}}\par\bigskip
+\begin{tikzpicture}[x=0.0117cm]
+  \draw[thick,black!45,-{Stealth}] (60,0)--(700,0);
+  \foreach \t/\lab/\col in {120/pesanan/ugmblue,250/pengiriman/salah,410/pembayaran/ugmblue,630/notifikasi/ugmblue}{
+    \fill[\col] (\t,0) circle (3.2pt);
+    \node[above=4pt,font=\footnotesize,text=\col] at (\t,0) {\lab};
+    \node[below=4pt,font=\scriptsize,text=black!65] at (\t,0) {,\t};}
+  \draw[salah,thick] (250,-0.75)--(410,-0.75);
+  \node[below=2pt,font=\footnotesize,text=salah] at (330,-0.75) {pengiriman tampak mendahului pembayaran};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\vspace{0.35cm}
+
+\textbf{Masalah:} bagaimana memeriksa alur kerja asinkron terhadap model pengembang tanpa bergantung pada jam yang tersinkronisasi?
+\source{Contoh dari Tabel 3.2 skripsi. Relasi \ist{happened-before}: Lamport (1978).}
+\end{frame}
+
+% ===== S3 =====
+\begin{frame}{Tiga pertanyaan penelitian dan batas klaimnya}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.55\textwidth}
+\textbf{Rumusan masalah}
+\begin{enumerate}\setlength{\itemsep}{7pt}
+  \item Bagaimana observasi OpenTelemetry dibentuk menjadi \textbf{urutan parsial}?
+  \item Bagaimana \textbf{kompatibilitas} dengan alur kerja diperiksa ketika bukti tidak selalu memadai?
+  \item Kapan \textbf{informasi kausal} dan \textbf{pencarian urutan alternatif} mengubah ketepatan, cakupan, dan biaya, serta sejauh mana kesalahan aplikasi terdeteksi?
+\end{enumerate}
+\end{column}
+\begin{column}{0.39\textwidth}
+\textbf{Lingkup}
+\begin{itemize}\setlength{\itemsep}{4pt}
+  \item Verifikasi \ist{offline} atas bukti saat aplikasi berjalan
+  \item Masukan OTLP JSON, satu alur kerja berhingga
+  \item DFA kecil yang ditulis pengembang
+  \item Di luar lingkup: konsensus, \ist{liveness}, \ist{streaming}
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{0.4cm}
+\centering
+\colorbox{sorot}{\parbox{0.94\textwidth}{\centering\vspace{2pt}\textbf{Kompatibel dengan model $\not\Rightarrow$ aplikasi benar.} Keduanya diberi label dan dinilai terpisah.\vspace{2pt}}}
+\end{frame}
+
+% ===== S4 =====
+\begin{frame}{Celah: teori \ist{multitrace} belum memakai sisi kausal}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}L{3.75cm}YY@{}}
+\toprule
+Karya & Yang disediakan & Beda dengan penelitian ini \\
+\midrule
+\rowcolor{sorot}\textbf{Weil-Kennedy dkk. (2025)} \newline landasan utama & \ist{Multitrace} diterima bila satu penggabungan diterima automaton & Tidak memakai bukti hubungan lintas lokasi; mengasumsikan \ist{trace} lokal sudah tersedia \\
+Fidge (1988), Mattern (1989) & Urutan parsial melalui jam vektor & OpenTelemetry tidak menyediakan jam vektor \\
+X-Trace, Dapper, Sakai \& Takahashi (2022) & \ist{Tracing} lintas layanan dan model proses & Titik bisnis dan arti sisi ditetapkan lewat kontrak \\
+Adriansyah dkk. (2011) & \ist{Alignment} log terhadap Petri net, biaya $A^*$ & Log berurutan total; di sini urutan parsial dipertahankan \\
+\bottomrule
+\end{tabularx}
+\vspace{0.3cm}
+
+\small\textbf{Posisi penelitian:} prosedur terpusat Weil-Kennedy dkk. diperumum dari kumpulan rantai ke \textbf{graf kausal} OpenTelemetry, dengan kontrak observasi dan evaluasi yang mengisolasi pengaruh sisi lintas layanan.
+\end{frame}
+
+% ===== S5 =====
+\begin{frame}{Kontrak mengubah telemetri menjadi graf kausal}
+\centering
+\vspace{0.1cm}
+\begin{tikzpicture}[node distance=0.42cm]
+  \node[tahap] (a) {\textbf{Ekspor}\\[3pt]OTLP JSON};
+  \node[tahap,right=of a] (b) {\textbf{Peristiwa bisnis}\\[3pt]\scriptsize dikelompokkan menurut \kode{order.id}};
+  \node[tahap,right=of b] (c) {\textbf{Gerbang bukti}\\[3pt]\scriptsize lengkap, rujukan utuh, tanpa siklus};
+  \node[tahap,right=of c] (d) {\textbf{Graf} $G_w$\\[3pt]\scriptsize sisi dari \kode{porv. predecessors}};
+  \node[tahap,right=of d,fill=sorot] (e) {\textbf{Uji DFA}\\[3pt]\scriptsize cari satu urutan yang diterima};
+  \draw[flow] (a)--(b); \draw[flow] (b)--(c); \draw[flow] (c)--(d); \draw[flow] (d)--(e);
+  \node[event,draw=black!50,below=0.4cm of b,text width=2.15cm] (l) {catatan aksi};
+  \node[event,draw=black!50,below=0.4cm of d,text width=2.15cm] (x) {tidak dapat disimpulkan};
+  \draw[flow,black!55] (l.east)-|([xshift=-0.5cm]c.south);
+  \draw[flow,black!55] ([xshift=0.5cm]c.south)|-node[pos=0.75,above,font=\scriptsize]{gagal}(x.west);
+\end{tikzpicture}
+\par\vspace{0.1cm}
+
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.47\textwidth}
+\textbf{Sisi yang diterima}
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item Urutan lokal yang dijamin instrumentasi
+  \item Awal \ist{span} induk ke awal \ist{span} anak
+  \item Pengiriman ke pemrosesan pesan
+  \item Rujukan pendahulu yang eksplisit
+\end{itemize}
+\end{column}
+\begin{column}{0.47\textwidth}
+\textbf{Aturan bukti}
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item \ist{Timestamp} tidak pernah membentuk sisi
+  \item Titik bisnis dicatat setelah aksi tersimpan
+  \item Lengkap: semua aksi tercatat ada di ekspor
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ===== S6 =====
+\begin{frame}{Cukup satu urutan kausal yang diterima model}
+\small\abovedisplayskip=0pt\belowdisplayskip=4pt
+\[
+  \text{kompatibel}(G,P)\iff\exists\,\pi\in\operatorname{Lin}(G):\ \lambda(\pi)\in L(P)
+\]
+\vspace{-0.35cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.43\textwidth}
+\centering
+\begin{tikzpicture}[node distance=0.3cm and 0.3cm]
+  \node[cfg] (0) {$(\varnothing,\,q_0)$};
+  \node[cfg,below=of 0] (1) {$(\{c\},\,q_1)$};
+  \node[cfg,below=of 1] (2) {$(\{c,p\},\,q_2)$};
+  \node[cfg,below left=0.42cm and -0.55cm of 2] (3) {$(\{c,p,s\},\,q_3)$};
+  \node[cfg,below right=0.42cm and -0.55cm of 2,draw=black!45,text=black!60] (4) {$(\{c,p,n\},\,q_4)$};
+  \node[cfg,below=1.38cm of 2,fill=sorot] (5) {$(\{c,p,s,n\},\,q_5)$ $\checkmark$};
+  \draw[flow] (0)--(1); \draw[flow] (1)--(2); \draw[flow] (2)--(3); \draw[flow] (3)--(5);
+  \draw[flow,black!45,dashed] (2)--(4); \draw[flow,black!45,dashed] (4)--(5);
+\end{tikzpicture}\par\smallskip
+{\scriptsize Saksi $cpsn$; cabang putus-putus tidak perlu dijelajahi.}
+\end{column}
+\begin{column}{0.53\textwidth}
+\textbf{Pencarian termemoisasi atas $(S,q)$}
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item $S$: himpunan peristiwa yang sudah diproses
+  \item Pilih peristiwa yang pendahulunya sudah di $S$
+  \item Tiap pasangan $(S,q)$ dikunjungi sekali
+\end{itemize}
+\vspace{0.1cm}
+\textbf{Batas:} $|Q|\,(n+1)^w$ konfigurasi, polinomial untuk lebar $w$ tetap
+\vspace{0.02cm}
+
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{3.4cm}Y@{}}
+\toprule
+Kompatibel & saksi ditemukan \\
+Tidak kompatibel & tuntas tanpa saksi \\
+Tidak dapat disimpulkan & bukti kurang atau batas \\
+\bottomrule
+\end{tabularx}
+\end{column}
+\end{columns}
+\source{Batas pencarian: 10 detik atau $10^6$ konfigurasi. Definisi dan sketsa bukti: B6.}
+\end{frame}
+
+% ===== S7 =====
+\begin{frame}{Lima eksperimen dan lima pembanding}
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.475\textwidth}
+\begin{tabularx}{\textwidth}{@{}lL{3.05cm}Y@{}}
+\toprule
+& Korpus & Yang dinilai \\
+\midrule
+E1 & 1.400 graf kecil & Kebenaran \\
+E2 & 1.200 graf sintetis & Kausal, cari \\
+E3 & Graf yang sama & Biaya \\
+E4 & 300 eksekusi aplikasi & Deteksi \\
+E5 & 30 pesanan OTel Demo & Integrasi \\
+\bottomrule
+\end{tabularx}
+\end{column}
+\begin{column}{0.495\textwidth}
+\begin{tabularx}{\textwidth}{L{3.3cm}CCC}
+\toprule
+Strategi & Kausal & Jam & Cari \\
+\midrule
+\rowcolor{sorot}\textbf{Eksistensial (PORV)} & $\checkmark$ & & $\checkmark$ \\
+\ist{Multitrace} & & & $\checkmark$ \\
+Satu urutan topologis & $\checkmark$ & & \\
+\ist{Timestamp} langsung & & $\checkmark$ & \\
+Interval \ist{timestamp} & & $\checkmark$ & \\
+Prasyarat kausal & $\checkmark$ & & \\
+\bottomrule
+\end{tabularx}
+\end{column}
+\end{columns}
+\vspace{0.12cm}
+{\scriptsize\color{black!60}Kausal: sisi lintas layanan. Cari: mencoba urutan alternatif. Prasyarat: keterjangkauan, tanpa DFA.\par}
+\vspace{0.15cm}
+
+\small
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item Semua strategi memakai masukan dan gerbang bukti yang sama.
+  \item \ist{Oracle} terpisah: enumerasi, program dinamis, catatan aksi.
+  \item Manifest dan \ist{seed} dibekukan sebelum korpus resmi.
+\end{itemize}
+\end{frame}
+
+% ===== S8 =====
+\begin{frame}{E1: 1.400 graf, semuanya sesuai \ist{oracle}}
+\vspace{0.25cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.3\textwidth}
+\angka{1.400}{graf kecil, semuanya sesuai enumerasi ($n\leq8$, $w\leq4$)}
+\end{column}
+\begin{column}{0.3\textwidth}
+\angka{0}{ketidaksesuaian dan 0 \ist{abstain}}
+\end{column}
+\begin{column}{0.32\textwidth}
+\angka{1.290}{observasi aplikasi E4, semuanya sesuai enumerasi}
+\end{column}
+\end{columns}
+\vspace{0.4cm}
+\small
+\begin{itemize}\setlength{\itemsep}{4pt}
+  \item 880 graf kompatibel dan 520 tidak. Graf terbesar memiliki 1.260 urutan.
+  \item Hasil dengan dan tanpa pemeriksaan lokal identik.
+  \item \textbf{Deterministik:} saksi selalu sama, dan berkas keputusan E1 dan E2 identik per \ist{byte} pada dua mesin.
+  \item \textbf{Bukti cacat tidak menjadi penolakan:} 30 eksekusi S8 dan 90 varian S9 semuanya tidak dapat disimpulkan.
+\end{itemize}
+\source{Tabel 4.1, Bagian 4.3.}
+\end{frame}
+
+% ===== S9 =====
+\pgfplotsset{batang/.style={xbar,bar width=7pt,width=5.35cm,height=4.0cm,scale only axis=false,
+  xmin=0,xmax=68,axis x line=none,axis y line*=left,ytick style={draw=none},y axis line style={draw=black!35},
+  symbolic y coords={Interval,Timestamp,Topologis,Multitrace,Eksistensial},ytick={Interval,Timestamp,Topologis,Multitrace,Eksistensial},
+  y tick label style={font=\footnotesize},enlarge y limits=0.13,
+  every node near coord/.style={font=\footnotesize,text=black,anchor=west},
+  /pgf/number format/.cd,use comma,fixed,fixed zerofill,precision=1}}
+\begin{frame}{E2: manfaat sisi kausal dan pencarian}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.5\textwidth}
+\textbf{Tidak kompatibel yang lolos (\%)}\par
+{\scriptsize\color{black!60}kelas \ist{none}, 450 graf}\par
+\begin{tikzpicture}
+\begin{axis}[batang,nodes near coords={\pgfmathprintnumber[assume math mode=true]\pgfplotspointmeta},point meta=x]
+  \addplot[draw=none,fill=pembanding,bar shift=0pt] coordinates {(0.0,Interval) (1.3,Timestamp) (0.0,Topologis) (26.2,Multitrace)};
+  \addplot[draw=none,fill=ugmblue,bar shift=0pt] coordinates {(0.0,Eksistensial)};
+\end{axis}
+\end{tikzpicture}
+
+Tanpa sisi lintas layanan: \textbf{118 dari 450} lolos.
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Kompatibel yang ditolak (\%)}\par
+{\scriptsize\color{black!60}kelas \ist{mixed}, 300 graf}\par
+\begin{tikzpicture}
+\begin{axis}[batang,nodes near coords={\pgfmathprintnumber[assume math mode=true]\pgfplotspointmeta},point meta=x]
+  \addplot[draw=none,fill=pembanding,bar shift=0pt] coordinates {(53.9,Interval) (49.0,Timestamp) (48.3,Topologis) (0.0,Multitrace)};
+  \addplot[draw=none,fill=ugmblue,bar shift=0pt] coordinates {(0.0,Eksistensial)};
+\end{axis}
+\end{tikzpicture}
+
+Tanpa mencari alternatif: \textbf{145 dari 300} tertolak.
+\end{column}
+\end{columns}
+\vspace{0.2cm}
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item Interval ($k=1$) hanya memutuskan 37,7\% graf; galatnya di antara keputusan itu.
+  \item Pada kelas \ist{all}, satu urutan topologis tidak pernah salah.
+\end{itemize}
+\source{Tabel 4.2, tanpa pergeseran jam. Besaran berlaku untuk generator ini. Rincian: B1.}
+\end{frame}
+
+% ===== S10 =====
+\begin{frame}{E3: biaya tumbuh menurut lebar graf}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.6\textwidth}
+\textbf{P95 waktu inti (mikrodetik, skala log)}\par
+\begin{tikzpicture}
+\begin{axis}[width=7.6cm,height=4.9cm,ymode=log,ymin=3,ymax=2500,xmin=3,xmax=22.5,
+  xtick={4,8,12,16,20},ytick={10,100,1000},yticklabels={10,100,1.000},
+  xlabel={jumlah peristiwa $n$},axis lines=left,axis line style={black!45},
+  ymajorgrids,grid style={black!10},tick label style={font=\footnotesize},label style={font=\footnotesize},clip=false]
+  \addplot[ugmblue!40,line width=1.6pt,mark=*,mark size=2pt] coordinates {(4,4.66)(8,10.66)(12,18.02)(16,23.95)(20,36.75)} node[right,font=\footnotesize,text=black]{$w=1$};
+  \addplot[ugmblue!70,line width=1.6pt,mark=*,mark size=2pt] coordinates {(4,6.38)(8,19.80)(12,43.01)(16,63.15)(20,116.02)} node[right,font=\footnotesize,text=black]{$w=2$};
+  \addplot[ugmblue,line width=1.6pt,mark=*,mark size=2pt] coordinates {(4,12.54)(8,52.53)(12,228.01)(16,535.97)(20,1210.20)} node[right,font=\footnotesize,text=black]{$w=4$};
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.36\textwidth}
+\angka{0}{pencarian berhenti karena batas; cakupan 100\%}
+\medskip
+\angka{1,21 ms}{P95 tertinggi, pada $n=20$ dan $w=4$}
+\medskip
+\angka{5.692}{konfigurasi terbanyak, dari batas $10^6$}
+\end{column}
+\end{columns}
+\vspace{0.15cm}
+Pemeriksaan lokal \textbf{tidak} menghemat waktu: median 24,4 berbanding 9,3 mikrodetik di $n=20$, $w=4$. Manfaatnya menunjuk layanan penyebab.
+\source{Tabel 4.5 dan Gambar 4.1. Tabel lengkap: B2.}
+\end{frame}
+
+% ===== S11 =====
+\begin{frame}{E4: geser 100 ms merusak \ist{timestamp}}
+\small
+Empat layanan, 10 skenario, 30 eksekusi baru per skenario: \textbf{300 eksekusi}.
+\vspace{0.15cm}
+
+\textbf{Eksekusi benar yang ditolak, dari 90 yang buktinya lengkap}\par\smallskip
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}L{4.1cm}CCCC}
+\toprule
+Pergeseran jam & 0 & 100 ms & 1 detik & 5 menit \\
+\midrule
+\textbf{Eksistensial (PORV)} & \cellcolor{sorot}0 & \cellcolor{sorot}0 & \cellcolor{sorot}0 & \cellcolor{sorot}0 \\
+\ist{Timestamp} langsung & 0 & \cellcolor{salah!16}\textbf{90} & \cellcolor{salah!16}\textbf{90} & \cellcolor{salah!16}\textbf{90} \\
+Interval ($k=1$) & 0 & 0 & 0 & 0 \\
+\quad cakupan interval & 86\% & 0\% & 0\% & 0\% \\
+\bottomrule
+\end{tabularx}
+\vspace{0.3cm}
+\begin{itemize}\setlength{\itemsep}{4pt}
+  \item Interval aman karena \textbf{menahan} semua keputusan. Eksistensial tetap memutuskan 90\%.
+  \item Jam selaras: tidak ada alarm palsu pada strategi mana pun (McNemar $p=1$).
+\end{itemize}
+\source{Tabel 4.8 dan 4.9. Payment dan notification digeser maju, shipping mundur. Rincian: B3, B4.}
+\end{frame}
+
+% ===== S12 =====
+\begin{frame}{E4: S7 adalah batas deteksi verifier eksistensial}
+\footnotesize
+\textbf{Kesalahan aplikasi yang terdeteksi, dari 30 eksekusi per skenario} (jam selaras)\par\smallskip
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}L{2.75cm}CCCCCCL{1.5cm}@{}}
+\toprule
+& S4 & S5 & S6 & \textbf{S7} & S11a & S11b & $b:c$ \\
+\midrule
+\textbf{Eksistensial} & 30 & 30 & 30 & \cellcolor{salah!16}\textbf{0} & 30 & 30 & \\
+\ist{Multitrace} & \cellcolor{salah!16}0 & 30 & 30 & \cellcolor{salah!16}0 & \cellcolor{salah!16}0 & 30 & 60 : 0 * \\
+Satu topologis & 30 & 30 & 30 & 18 & 30 & 30 & 0 : 18 * \\
+\ist{Timestamp} & 30 & 30 & 30 & 30 & 30 & 30 & 0 : 30 * \\
+Interval ($k=1$) & 30 & 28 & 27 & 30 & 30 & 27 & 0 : 30 * \\
+Prasyarat & 30 & 30 & 30 & 30 & 30 & \cellcolor{salah!16}0 & 30 : 30 \\
+\bottomrule
+\end{tabularx}
+\par\vspace{0.1cm}{\scriptsize\color{black!60}$b:c$ = hanya eksistensial benar : hanya pembanding benar. * McNemar eksak dengan Holm, $p<0{,}001$.\par}
+\vspace{0.02cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.36\textwidth}
+\centering
+\begin{tikzpicture}[node distance=0.55cm]
+  \node[event] (c) {pesanan dibuat};
+  \node[event,below left=0.3cm and -0.7cm of c] (p) {pembayaran};
+  \node[event,below right=0.3cm and -0.7cm of c] (s) {pengiriman};
+  \draw[flow] (c)--(p); \draw[flow] (c)--(s);
+  \draw[draw=salah,thick,dashed] (p)--(s);
+\end{tikzpicture}\par
+{\scriptsize\color{salah}S7: tanpa sisi pembayaran\dash{}pengiriman}
+\end{column}
+\begin{column}{0.62\textwidth}
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item Pengiriman terjadi lebih dulu, tetapi graf mengizinkan $cpsn$.
+  \item Jam andal dan analisis prasyarat menangkapnya.
+  \item 18 pada topologis: kebetulan identitas \ist{span}.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ===== S13 =====
+\begin{frame}{E5: integrasi OpenTelemetry Demo 2.0.2}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.37\textwidth}
+\centering
+\textbf{30 pesanan, tiga titik SDK}\par\medskip
+\begin{tikzpicture}
+  \node[event,text width=3.2cm] (a) {$a$: publikasi dimulai\\{\scriptsize checkout}};
+  \node[event,below left=0.65cm and -1.6cm of a,text width=1.95cm] (c) {$c$: klien sukses\\{\scriptsize checkout}};
+  \node[event,below right=0.65cm and -1.6cm of a,text width=1.95cm] (p) {$p$: diproses\\{\scriptsize accounting}};
+  \draw[flow] (a)--(c); \draw[flow] (a)--node[right,font=\scriptsize]{Kafka}(p);
+\end{tikzpicture}\par\smallskip
+{\footnotesize Model menerima $acp$ dan $apc$.}
+\end{column}
+\begin{column}{0.6\textwidth}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}Yccc@{}}
+\toprule
+& Dasar & Geser jam & Hilang \\
+Strategi & (30) & (180) & (60) \\
+\midrule
+\textbf{Eksistensial} & 30/0/0 & \textbf{180/0/0} & 0/0/60 \\
+\ist{Multitrace}, topologis & 30/0/0 & 180/0/0 & 0/0/60 \\
+\ist{Timestamp} langsung & 30/0/0 & \cellcolor{salah!16}149/\textbf{31}/0 & 0/0/60 \\
+Interval ($k=1$) & 30/0/0 & 60/0/\textbf{120} & 0/0/60 \\
+\bottomrule
+\end{tabularx}
+{\scriptsize\color{black!60}Format: kompatibel/tidak kompatibel/tidak dapat disimpulkan.\par}
+\end{column}
+\end{columns}
+\vspace{0.3cm}
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item 31 penolakan \ist{timestamp}: 30 pada mundur 5 menit dan 1 pada mundur 1 detik.
+  \item Telemetri yang hilang selalu menjadi tidak dapat disimpulkan, tidak pernah penolakan.
+\end{itemize}
+\vspace{0.1cm}
+\centering
+\colorbox{sorot}{\parbox{0.94\textwidth}{\centering\vspace{1pt}\textbf{Klaim E5 hanya integrasi.} Kedua urutan normal diterima dan kesalahan bisnis tidak diuji.\vspace{1pt}}}
+\end{frame}
+
+% ===== S14 =====
+\begin{frame}{Pilih strategi menurut bukti yang bisa dipercaya}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{L{4.0cm}L{3.7cm}Y}
+\toprule
+Kondisi & Pilihan & Alasan dari data \\
+\midrule
+\rowcolor{sorot}Jam tidak terjamin, sisi kausal terekam & \textbf{Eksistensial (PORV)} & Tidak berubah pada semua pergeseran; 0 alarm palsu \\
+Jam selaras dengan batas galat yang diketahui & Interval \ist{timestamp} & Menangkap S7; cakupan 86\%, lalu 0\% setelah jam bergeser \\
+Ada aturan ``A wajib menjadi pendahulu B'' & Tambahkan analisis prasyarat & Menangkap S7, tetapi melewatkan S11b \\
+Model menerima semua pertukaran & Satu urutan topologis cukup & Tidak pernah salah pada kelas \ist{all} \\
+Telemetri tidak lengkap & Tahan keputusan & Tidak ada penolakan dari bukti kurang (S8, S9, E5) \\
+\bottomrule
+\end{tabularx}
+\vspace{0.35cm}
+
+\small
+\textbf{Harga adopsi PORV} bukan waktu komputasi, melainkan instrumentasi: titik bisnis, identitas alur kerja, rujukan pendahulu, dan rekonsiliasi kelengkapan.
+\end{frame}
+
+% ===== S15 =====
+\begin{frame}{Batas penelitian menentukan batas klaim}
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}L{4.5cm}Y@{}}
+\toprule
+Batas & Akibat pada klaim \\
+\midrule
+Verifikasi \ist{offline} & Belum berlaku untuk pemantauan \ist{streaming} atau pencegahan \\
+Kontrak diinstrumentasi manual & \ist{Trace} standar tanpa makna bisnis tidak cukup \\
+Titik buta S7 & Kesalahan tanpa sisi kausal tetap kompatibel \\
+Profil $n\leq20$, $w\leq4$, DFA acak 8 keadaan & Besaran galat dan waktu tidak digeneralisasi ke luar generator \\
+Satu mesin, jam digeser \ist{offline} & Keunggulan \ist{timestamp} pada S7 bergantung pada jam bersama \\
+E5 hanya jalur normal, satu partisi & Bukti integrasi, bukan bukti deteksi kesalahan \\
+\bottomrule
+\end{tabularx}
+\vspace{0.35cm}
+
+\small
+\textbf{Mitigasi:} \ist{oracle} independen, manifest dibekukan sebelum korpus resmi, cakupan selalu dilaporkan bersama galat, dan keputusan sintetis diperiksa pada dua mesin.
+\source{Bagian 3.4.4 dan 4.9.}
+\end{frame}
+
+% ===== S16 =====
+\begin{frame}{Kesimpulan dan saran}
+\small
+\begin{enumerate}\setlength{\itemsep}{3pt}
+  \item \textbf{Representasi.} Kontrak observasi membentuk graf yang dapat diperiksa pada 270 observasi lengkap E4 dan 30 pesanan OTel Demo.
+  \item \textbf{Kompatibilitas.} Pencarian sesuai \ist{oracle} pada 1.400 graf, P95 paling tinggi 1,21 ms, dan bukti yang kurang tidak pernah menjadi penolakan.
+  \item \textbf{Manfaat dan batas.} Sisi lintas layanan mencegah 26,2\% pelanggaran lolos. Pencarian mencegah 48,3\% penolakan keliru, \textbf{hanya} pada model campuran. S7 tetap tidak terdeteksi.
+\end{enumerate}
+\vspace{0.1cm}
+\textbf{Saran}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item Model alur kerja nyata, bukan DFA acak
+  \item Kesalahan bisnis eksternal, multi-partisi
+  \item Mesin dan jam yang benar-benar terpisah
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item Pemeriksaan \ist{streaming}
+  \item Gabungan dengan prasyarat atau jam andal
+  \item Studi kegunaan penjelasan
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{0.3cm}
+\centering\textbf{\color{ugmblue}Kompatibel dengan model tidak sama dengan aplikasi benar.}
+\end{frame}
+
+\appendix
+% ===== B1 =====
+\begin{frame}{Backup B1: E2 lengkap}
+\footnotesize\renewcommand{\arraystretch}{0.96}
+\textbf{Matriks keputusan terhadap label eksistensial} (1.200 graf, tanpa pergeseran jam)\par\smallskip
+\begin{tabularx}{\textwidth}{L{3.4cm}CCCCCCCC}
+\toprule
+Strategi & TP & FP & FN & TN & Tahan & FPR & FNR & Cak. \\
+\midrule
+\rowcolor{sorot}Eksistensial & 450 & 0 & 0 & 750 & 0 & 0,000 & 0,000 & 1,000 \\
+\ist{Multitrace} & 332 & 0 & 118 & 750 & 0 & 0,000 & 0,262 & 1,000 \\
+Satu urutan topologis & 450 & 145 & 0 & 605 & 0 & 0,193 & 0,000 & 1,000 \\
+\ist{Timestamp} langsung & 444 & 152 & 6 & 598 & 0 & 0,203 & 0,013 & 1,000 \\
+Interval ($k=1$) & 173 & 55 & 0 & 224 & 748 & 0,197 & 0,000 & 0,377 \\
+\bottomrule
+\end{tabularx}
+\vspace{0.12cm}
+
+\textbf{Perbandingan berpasangan terhadap eksistensial}\par\smallskip
+\begin{tabularx}{\textwidth}{L{3.4cm}CCCCL{4.0cm}}
+\toprule
+Pembanding & Pasangan & Keluar & $b$ & $c$ & Selisih galat [IK 95\%] \\
+\midrule
+\ist{Multitrace} & 1.200 & 0 & 118 & 0 & 0,098 [0,086; 0,111] \\
+Satu urutan topologis & 1.200 & 0 & 145 & 0 & 0,121 [0,107; 0,135] \\
+\ist{Timestamp} langsung & 1.200 & 0 & 158 & 0 & 0,132 [0,117; 0,147] \\
+Interval ($k=1$) & 452 & 748 & 55 & 0 & 0,046 [0,036; 0,057] \\
+\bottomrule
+\end{tabularx}
+\source{FPR 0,193 = 145/750 (\ist{all} dan \ist{mixed}); 48,3\% = 145/300 (\ist{mixed}). IK \ist{bootstrap}, 10.000 replikasi. Tabel 4.2, 4.3.}
+\end{frame}
+
+% ===== B2 =====
+\begin{frame}{Backup B2: E3 lengkap}
+\footnotesize
+\textbf{Verifier eksistensial dengan pemeriksaan lokal} (waktu dalam mikrodetik)\par\smallskip
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}c|CCC|CCC|CCC@{}}
+\toprule
+& \multicolumn{3}{c|}{$w=1$ (60 graf)} & \multicolumn{3}{c|}{$w=2$ (90 graf)} & \multicolumn{3}{c}{$w=4$ (90 graf)} \\
+$n$ & Median & P95 & Maks. & Median & P95 & Maks. & Median & P95 & Maks. \\
+\midrule
+4 & 3,2 & 4,7 & 10 & 4,8 & 6,4 & 21 & 4,4 & 12,5 & 52 \\
+8 & 6,8 & 10,7 & 18 & 10,0 & 19,8 & 85 & 9,2 & 52,5 & 309 \\
+12 & 10,4 & 18,0 & 26 & 14,9 & 43,0 & 185 & 16,2 & 228,0 & 1.020 \\
+16 & 13,6 & 23,9 & 34 & 14,8 & 63,2 & 323 & 20,8 & 536,0 & 2.788 \\
+20 & 17,8 & 36,8 & 42 & 25,1 & 116,0 & 530 & 24,4 & \textbf{1.210,2} & \textbf{5.692} \\
+\bottomrule
+\end{tabularx}
+\vspace{0.1cm}
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item Maks.: konfigurasi terbanyak. Batas teoretis di $n=20$, $w=4$, $|Q|=8$ adalah $8\cdot21^4=1.555.848$.
+  \item Sel $n=20$, $w=4$: tanpa pemeriksaan lokal median 9,3 dan P95 1.035,4; \ist{multitrace} median 13,5 dan P95 3.605,1.
+  \item Pembanding satu urutan (topologis, \ist{timestamp}, interval) di bawah 16 mikrodetik pada P95.
+\end{itemize}
+\source{Tabel 4.5. Mesin awan: P95 tertinggi 0,82 ms dengan jumlah konfigurasi yang sama persis.}
+\end{frame}
+
+% ===== B3 =====
+\begin{frame}{Backup B3: E4 per skenario dan uji McNemar}
+\scriptsize
+\renewcommand{\arraystretch}{1.02}
+\begin{tabularx}{\textwidth}{lL{3.6cm}cCCCCCC}
+\toprule
+& Skenario & Salah & Eksist. & \ist{Multitr.} & Topol. & \ist{Timest.} & Interval & Prasy. \\
+\midrule
+S1 & sekuensial & tidak & 30/0/0 & 30/0/0 & 30/0/0 & 30/0/0 & 30/0/0 & 30/0/0 \\
+S2 & konkuren & tidak & 30/0/0 & 30/0/0 & 30/0/0 & 30/0/0 & 27/0/3 & 30/0/0 \\
+S4 & kirim dini, sisi terekam & ya & 0/30/0 & 30/0/0 & 0/30/0 & 0/30/0 & 0/30/0 & 0/30/0 \\
+S5 & pembayaran tidak dilakukan & ya & 0/30/0 & 0/30/0 & 0/30/0 & 0/30/0 & 0/28/2 & 0/30/0 \\
+S6 & pengiriman ganda & ya & 0/30/0 & 0/30/0 & 0/30/0 & 0/30/0 & 0/27/3 & 0/30/0 \\
+\rowcolor{sorot}S7 & prasyarat tidak terurut & ya & 30/0/0 & 30/0/0 & 12/18/0 & 0/30/0 & 0/30/0 & 0/30/0 \\
+S8 & telemetri hilang & tidak & 0/0/30 & 0/0/30 & 0/0/30 & 0/0/30 & 0/0/30 & 0/0/30 \\
+S11 & percobaan ulang & tidak & 30/0/0 & 30/0/0 & 30/0/0 & 30/0/0 & 29/0/1 & 30/0/0 \\
+S11a & kirim sebelum ulang sukses & ya & 0/30/0 & 30/0/0 & 0/30/0 & 0/30/0 & 0/30/0 & 0/30/0 \\
+S11b & gagal setelah sukses & ya & 0/30/0 & 0/30/0 & 0/30/0 & 0/30/0 & 0/27/3 & 30/0/0 \\
+\midrule
+\multicolumn{3}{l}{TP / FN (FP = 0 untuk semua)} & 150/30 & 90/90 & 168/12 & 180/0 & 172/0 & 150/30 \\
+\multicolumn{3}{l}{McNemar kelas salah, $b:c$} & & 60 : 0 & 0 : 18 & 0 : 30 & 0 : 30 & 30 : 30 \\
+\multicolumn{3}{l}{$p$ setelah Holm} & & 1,7e-17 & 5,3e-5 & 1,7e-8 & 1,7e-8 & 1 \\
+\bottomrule
+\end{tabularx}
+\source{Kompatibel/tidak kompatibel/tidak dapat disimpulkan, jam selaras. Kelas benar: $b=c=0$, $p=1$. S3 dan S9 varian turunan; S10 pada kelas \ist{mixed} sintetis. Tabel 4.6\dash{}4.8.}
+\end{frame}
+
+% ===== B4 =====
+\begin{frame}{Backup B4: pergeseran jam, risiko, dan cakupan}
+\footnotesize\renewcommand{\arraystretch}{0.96}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\textbf{E4, label aplikasi} (300 masukan)\par\smallskip
+\begin{tabularx}{\textwidth}{L{1.85cm}CCCC}
+\toprule
+Cakupan & 0 & 0,1 s & 1 s & 300 s \\
+\midrule
+\rowcolor{sorot}Eksistensial & 0,900 & 0,900 & 0,900 & 0,900 \\
+\ist{Timestamp} & 0,900 & 0,900 & 0,900 & 0,900 \\
+$k=0{,}5$ & 0,863 & 0,100 & 0,100 & 0,100 \\
+$k=1$ & 0,860 & 0 & 0 & 0 \\
+$k=2$ & 0,700 & 0 & 0 & 0 \\
+\midrule
+Salah & 0 & 0,1 s & 1 s & 300 s \\
+\midrule
+\rowcolor{sorot}Eksistensial & 30 & 30 & 30 & 30 \\
+\ist{Timestamp} & 0 & 90 & 90 & 90 \\
+$k=0{,}5$ & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{E2, label eksistensial} (1.200 graf)\par\smallskip
+\begin{tabularx}{\textwidth}{L{1.35cm}CCCC}
+\toprule
+Cakupan & 0 & 0,1 s & 1 s & 300 s \\
+\midrule
+$k=0$ & 1,000 & 1,000 & 1,000 & 1,000 \\
+$k=0{,}5$ & 0,614 & 0,170 & 0,175 & 0,182 \\
+$k=1$ & 0,377 & 0,102 & 0,109 & 0,104 \\
+$k=2$ & 0,183 & 0,055 & 0,049 & 0,059 \\
+\midrule
+FPR & 0 & 0,1 s & 1 s & 300 s \\
+\midrule
+$k=0$ & 0,203 & 0,225 & 0,236 & 0,223 \\
+$k=0{,}5$ & 0,191 & 0,057 & 0,066 & 0,045 \\
+$k=1$ & 0,197 & 0,016 & 0,015 & 0,015 \\
+$k=2$ & 0,164 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{column}
+\end{columns}
+\vspace{0.1cm}
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item 30 keputusan salah eksistensial di E4 seluruhnya S7 dan tidak bergantung pada jam.
+  \item Batas galat lebih lebar menurunkan risiko dengan membayar cakupan.
+\end{itemize}
+\source{Tabel 4.4 dan 4.9; \kode{e4/report.md}. Tanpa keputusan, risiko tidak terdefinisi. Varian geser bersifat deskriptif.}
+\end{frame}
+
+% ===== B5 =====
+\begin{frame}{Backup B5: gerbang kelengkapan E5}
+\footnotesize
+\centering
+\begin{tikzpicture}[node distance=0.55cm,b/.style={event,text width=2.35cm,minimum height=1.0cm}]
+  \node[b] (co) {\textbf{checkout}\\{\scriptsize mencatat $a$ dan $c$}};
+  \node[b,right=1.5cm of co] (k) {\textbf{Kafka}\\{\scriptsize satu partisi}};
+  \node[b,right=1.5cm of k] (ac) {\textbf{accounting}\\{\scriptsize mencatat $p$}};
+  \draw[flow] (co)--node[above,font=\scriptsize]{ID pesan}(k);
+  \draw[flow] (k)--node[above,font=\scriptsize]{rujukan $a$}(ac);
+  \node[b,fill=sorot,below=0.6cm of k,text width=4.6cm] (r) {\textbf{Rekonsiliasi} $K_w$\\{\scriptsize catatan aksi = ekspor = \ist{offset} broker}};
+  \draw[flow,black!55] (co.south)|-(r.west); \draw[flow,black!55] (ac.south)|-(r.east); \draw[flow,black!55] (k)--(r);
+\end{tikzpicture}
+\vspace{0.2cm}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.5\textwidth}
+\textbf{Penutupan pengumpulan}
+\begin{enumerate}\setlength{\itemsep}{2pt}
+  \item Catatan aksi ditulis terpisah ke disk.
+  \item Kedua sumber dibekukan setelah respons.
+  \item \ist{Offset} broker: tepat satu pesan.
+  \item Kolektor ditutup, peristiwa dicocokkan.
+\end{enumerate}
+\end{column}
+\begin{column}{0.46\textwidth}
+\textbf{Yang perlu diingat}
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item $c$ bukan konfirmasi broker (\kode{NoResponse}).
+  \item $p$: pesanan dicatat lewat log, bukan basis data.
+  \item $30\times9$ varian $\times5$ strategi = 1.350 keputusan.
+  \item Podman; batas 20 MiB checkout dihapus.
+\end{itemize}
+\end{column}
+\end{columns}
+\source{Tabel 3.4, Bagian 4.7, Lampiran A. Revisi demo \kode{63649d6}. Tiga percobaan penyiapan gagal dan dipisahkan dari korpus.}
+\end{frame}
+
+% ===== B6 =====
+\begin{frame}{Backup B6: definisi formal dan kompleksitas}
+\footnotesize\abovedisplayskip=3pt\belowdisplayskip=3pt
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.47\textwidth}
+\textbf{Definisi}
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item $G_w=(V_w,D_w)$: graf kausal tanpa siklus.
+  \item $\operatorname{Lin}(G)$: semua urutan topologis.
+  \item $\lambda$: peristiwa ke simbol, konteks ke $\epsilon$.
+  \item $w$: ukuran \ist{antichain} terbesar.
+\end{itemize}
+\medskip
+\textbf{Hubungan dengan Weil-Kennedy dkk.}
+
+Bila $G$ hanya rantai per layanan,
+\[
+\operatorname{Lin}(G)=\mu_1\sqcup\!\sqcup\cdots\sqcup\!\sqcup\,\mu_k .
+\]
+Batasnya sama: $\prod_i(|\mu_i|+1)\,|Q|$. Sisi lintas layanan hanya dapat \textbf{mengurangi} banyak ideal.
+\end{column}
+\begin{column}{0.49\textwidth}
+\textbf{Sketsa batas $|Q|(n+1)^w$}
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item Setiap $S$ yang tercapai adalah ideal urutan.
+  \item Dilworth: $V$ terbagi menjadi $w$ rantai.
+  \item Ideal ditentukan oleh prefiks tiap rantai:
+  \[
+  |\mathcal I(G)|\leq\prod_{i=1}^{w}(n_i+1)\leq(n+1)^w .
+  \]
+  \item Memoisasi: $N\leq|Q|\,|\mathcal I(G)|$.
+\end{enumerate}
+\medskip
+\textbf{Kesulitan umum:} NP-\ist{hard} bahkan untuk bahasa tetap $(ab)^*$ (Amarilli \& Paperman, 2018). Saksi diperiksa dalam waktu polinomial, jadi NP-\ist{complete}.
+\end{column}
+\end{columns}
+\source{Persamaan 2.1, 2.2, dan 3.1; Bagian 2.5\dash{}2.6 dan 3.2.3.}
+\end{frame}
+
+% ===== B7 =====
+\begin{frame}{Backup B7: manifest reproduksi}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}Y@{}}
+\toprule
+Kode & PORV \ist{commit} \kode{8f50a8b}; \kode{porv-commit.txt} memuat \kode{d6c6d9f}, isi kode identik \\
+Manifest & \kode{final-1}, \ist{seed} 2026122206; kalibrasi terpisah dengan \ist{seed} 1 \\
+Mesin resmi & AMD Ryzen AI 7 350, WSL2 Ubuntu 26.04.1, Go 1.27.5, 23 Desember 2026 \\
+Mesin kedua & Intel Xeon 2,10 GHz empat inti, Go 1.27.5, 22 Desember 2026 \\
+\kode{suite.csv} (E1) & SHA-256 \kode{29c44fa3\,...\,4dcef90}, identik pada kedua mesin \\
+\kode{decisions.csv} (E2) & SHA-256 \kode{b78307be\,...\,8e62307}, identik pada kedua mesin \\
+Hasil & \kode{results/laptop-1/}: \kode{synthetic/}, \kode{e4/}, \kode{e5/}, \kode{RUN-REPORT.md} \\
+Tabel Bab IV & \kode{experiments/results/make\_tables.py} \\
+\bottomrule
+\end{tabularx}
+\vspace{0.3cm}
+
+\textbf{Ulangi E1 langsung} (dari repositori PORV pada \kode{8f50a8b}):\par\smallskip
+{\scriptsize\ttfamily go build -o bin/conformance-eval ./cmd/conformance-eval\\
+./bin/conformance-eval --manifest experiments/manifest-final.json --only suite --out /tmp/e1\\
+sha256sum /tmp/e1/suite.csv\par}
+\vspace{0.2cm}
+Berkas mentah besar (\kode{decisions.csv}, \kode{timing.csv}, \kode{e4.csv}) tidak disertakan di repositori skripsi.
+\end{frame}
+
+% ===== B8 =====
+\begin{frame}{Backup B8: referensi utama}
+\fontsize{7.4pt}{8.9pt}\selectfont
+\setlength{\leftmargini}{0.35cm}
+\begin{itemize}\setlength{\itemsep}{1.5pt}
+  \item Adriansyah, A., van Dongen, B. F., \& van der Aalst, W. M. P. (2011). Conformance Checking Using Cost-Based Fitness Analysis. \ist{EDOC 2011}, 55\dash{}64.
+  \item Amarilli, A., \& Paperman, C. (2018). Topological Sorting with Regular Constraints. \ist{ICALP 2018}, 115:1\dash{}115:14.
+  \item Dilworth, R. P. (1950). A Decomposition Theorem for Partially Ordered Sets. \ist{Annals of Mathematics}, 51(1), 161\dash{}166.
+  \item Fidge, C. J. (1988). Timestamps in Message-Passing Systems That Preserve the Partial Ordering. \ist{Australian Computer Science Communications}, 10(1), 56\dash{}66.
+  \item Lamport, L. (1978). Time, Clocks, and the Ordering of Events in a Distributed System. \ist{Communications of the ACM}, 21(7), 558\dash{}565.
+  \item Mattern, F. (1989). Virtual Time and Global States of Distributed Systems. \ist{Parallel and Distributed Algorithms}, 215\dash{}226.
+  \item Omer, M., Peled, D., Momtaz, A., \& Bonakdarpour, B. (2026). Prove: A Runtime Monitor of Linear Temporal Properties over Partial Order Executions. Zenodo.
+  \item Sakai, M., \& Takahashi, K. (2022). Constructing a Service Process Model Based on Distributed Tracing for Conformance Checking of Microservices. \ist{NOMS 2022}, 1\dash{}6.
+  \item \textbf{Weil-Kennedy, C., Rammal, D., Gaston, C., \& Lapitre, A. (2025). Runtime Verification of Interactions Using Automata. arXiv:2511.00531v1 (\ist{preprint}).}
+  \item OpenTelemetry. OpenTelemetry Demo, rilis 2.0.2, revisi \kode{63649d6}; Tracing API; OTLP Specification.
+\end{itemize}
+\source{Daftar lengkap pada Daftar Pustaka skripsi.}
+\end{frame}
