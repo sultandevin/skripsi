@@ -46,6 +46,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Build LaTeX image
+        run: make build-docker
+
       - name: Compile proposal with Docker
         run: make proposal-docker
 
@@ -62,6 +65,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Build LaTeX image
+        run: make build-docker
 
       - name: Compile skripsi with Docker
         run: make skripsi-docker
@@ -80,6 +86,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Build LaTeX image
+        run: make build-docker
+
       - name: Compile proposal presentation with Docker
         run: make presentation-docker
 
@@ -96,6 +105,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Build LaTeX image
+        run: make build-docker
 
       - name: Compile skripsi presentation with Docker
         run: make presentation-skripsi-docker
