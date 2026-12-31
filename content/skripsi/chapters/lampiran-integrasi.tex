@@ -1,5 +1,8 @@
-\chapter{REPRODUKSI INTEGRASI EKSTERNAL}
+\chapter{REPRODUKSI EKSPERIMEN DAN INTEGRASI EKSTERNAL}
 \label{app:external}
+
+Lampiran ini mendokumentasikan identitas revisi, prosedur penutupan pengumpulan, manifest kelayakan, daftar eksekusi resmi E5, serta versi kode dan \ist{checksum} artefak eksperimen E1--E4 agar seluruh hasil pada Bab~\ref{chap:hasil} dapat ditelusuri dan diulang.
+
 \section{Identitas dan Konfigurasi}
 Target integrasi eksternal adalah OpenTelemetry Demo rilis 2.0.2, berlisensi Apache-2.0, pada commit berikut \citep{oteldemo2025}:
 \begin{lstlisting}
@@ -47,3 +50,19 @@ Ringkasan terstruktur tersimpan pada \path{experiments/otel-pilot/completeness-o
 Eksperimen resmi E5 dijalankan pada 23 Desember 2026 pukul 21.27--23.34 WIB pada lingkungan laptop WSL2 (Bagian~\ref{sec:pelaksanaan}) menggunakan Podman 5.7.0 dan \kode{podman-compose} 1.5.0. Sebanyak 30 pesanan normal berurutan selesai dengan penutupan kelengkapan terpenuhi, mulai dari run \kode{20261223T142704Z-a98e2a30} hingga \kode{20261223T163420Z-274da8c1}. Tiga percobaan awal yang gagal saat penyiapan Podman dipisahkan dari daftar run resmi.
 
 Model normal (\path{experiments/e5/model.yaml}), skrip pengumpulan (\path{experiments/e5/run_orders.sh}), dan evaluator varian (\path{experiments/e5/evaluate_e5.py}) menjalankan lima strategi kesesuaian melalui \kode{porv conform} (\ist{commit} \kode{8f50a8b}) terhadap setiap eksekusi beserta enam varian pergeseran jam dan dua varian kehilangan telemetri (total 270 observasi dan 1.350 keputusan). Seluruh hasil tersimpan pada \path{results/laptop-1/e5/e5.csv} dan dirangkum dalam laporan pelaksanaan \path{results/laptop-1/RUN-REPORT.md}.
+
+\section{Versi Kode PORV dan Artefak Eksperimen E1--E4}
+Seluruh hasil resmi E1--E4 dijalankan menggunakan manifest akhir \kode{final-1} (\ist{seed} evaluasi 2026122206; kalibrasi memakai \ist{seed} 1) dan tersimpan pada direktori \path{results/laptop-1/}. Identitas penuh \ist{commit} kode sumber PORV adalah:
+\begin{lstlisting}
+8f50a8b9ee2bd8f3b3fbf4f3cdd5f390173d084b
+\end{lstlisting}
+Pohon sumber \ist{commit} tersebut identik dengan \ist{commit} sebelum penulisan ulang pesan pada 29 Desember 2026 yang masih tercatat di dalam berkas \path{results/laptop-1/porv-commit.txt}:
+\begin{lstlisting}
+d6c6d9f066f153ccd9068e06c9f9d5f12b84a447
+\end{lstlisting}
+Kesamaan byte demi byte berkas keputusan E1 dan E2 antara laptop peneliti dan mesin awan diverifikasi menggunakan \ist{checksum} SHA-256 berikut:
+\begin{lstlisting}
+suite.csv     : 29c44fa38df8d575fb2daaadad2194372b93433b258c4d0fd38b6acfd4dcef90
+decisions.csv : b78307be978bc8360399920e14237087dfaef161622be5874229ed03b8e62307
+\end{lstlisting}
+Ringkasan lengkap pelaksanaan, lingkungan perangkat keras, dan daftar deviasi penyiapan E5 terdokumentasi pada \path{results/laptop-1/RUN-REPORT.md}.

@@ -1,5 +1,7 @@
 \chapter{TINJAUAN PUSTAKA}
 
+Bab ini menguraikan konsep sistem terdistribusi asinkron, observabilitas berbasis OpenTelemetry, relasi urutan parsial, teori verifikasi interaksi berbasis automata sebagai landasan utama, serta semantik yang dipakai pada penelitian ini. Tinjauan penelitian terdahulu dan posisi penelitian melengkapi bagian akhir bab.
+
 \section{Sistem Terdistribusi dan Interaksi Layanan Asinkron}
 Dalam penelitian ini, sistem terdistribusi dipandang sebagai kumpulan proses yang berkomunikasi untuk menyelesaikan pekerjaan aplikasi. \ist{Microservices} merupakan salah satu bentuk pengorganisasian aplikasi tersebut: setiap layanan menangani tanggung jawab tertentu. Fokus penelitian bukan kesamaan algoritma pada replika protokol konsensus, melainkan dependensi pekerjaan pada layanan yang berbeda.
 
@@ -36,6 +38,8 @@ Urutan total menetapkan posisi bagi setiap pasangan peristiwa. Salah satu urutan
 Prove memantau properti \ist{past-time} LTL atas eksekusi urutan parsial yang dibentuk dari jam vektor dan memberikan keputusan eksistensial maupun universal atas seluruh linearisasinya \citep{omer2026prove}. Alat tersebut juga menerima batas selisih jam antarproses untuk menyingkirkan linearisasi yang mustahil secara fisik; pada studi kasusnya, batas ini mengurangi ruang keadaan dan pada sebagian kasus mengubah keputusan. Keputusan eksistensial Prove sejalan dengan semantik penelitian ini. Perbedaannya, penelitian ini memakai DFA alur kerja sebagai spesifikasi, membentuk urutan parsial dari kontrak observasi OpenTelemetry alih-alih jam vektor, dan tidak menggunakan batas selisih jam pada verifier utama. Asumsi batas jam hanya dipakai pada pembanding \ist{timestamp} dengan batas galat. Karena memerlukan jam vektor yang tidak disediakan OpenTelemetry dan memakai spesifikasi PT-LTL, Prove tidak dijadikan pembanding.
 
 \section{Distributed Tracing dan OpenTelemetry}
+Bagian ini membahas fondasi \ist{distributed tracing} dan komponen OpenTelemetry yang menjadi sumber data penelitian. Pembahasan berurutan mencakup evolusi \ist{tracing} kausal, pemisahan operasi teknis dari peristiwa bisnis, mekanisme korelasi antarperistiwa, serta syarat kelengkapan bukti observasi.
+
 \subsection{Tracing Kausal dan Visualisasi Eksekusi}
 X-Trace merekonstruksi hubungan tugas lintas lapisan melalui metadata yang dipropagasikan bersama operasi \citep{xtrace2007}. Dapper menunjukkan penerapan tracing berskala besar dengan instrumentasi pustaka bersama dan sampling \citep{dapper2010}. Pivot Tracing menggabungkan instrumentasi dinamis dengan \ist{happened-before join} untuk menghubungkan pengukuran lintas komponen \citep{pivot2015}. Ketiganya menyediakan dasar observasi dan diagnosis; penelitian ini menggunakan titik bisnis terpilih serta model penerimaan eksplisit untuk memeriksa satu alur kerja.
 
@@ -184,6 +188,8 @@ Semantik ini berbeda dari persyaratan bahwa semua urutan yang kompatibel harus d
 Pada bukti tidak lengkap, peristiwa atau sisi yang hilang dapat mengubah himpunan urutan dan kata yang diterima. Karena itu, hasil utama keseluruhan alur kerja memerlukan kontrak kelengkapan; tanpa kontrak tersebut statusnya tidak dapat disimpulkan. Status kompatibel dengan model hanya berlaku pada model, observasi, dan cakupan alur kerja yang dinyatakan. Ia bukan pembuktian seluruh implementasi benar atau jaminan liveness pada eksekusi tanpa batas.
 
 \section{Penelitian Terdahulu}
+Bagian ini menelaah karya-karya yang berkaitan dengan pemeriksaan kesesuaian perilaku sistem terdistribusi terhadap model atau spesifikasi. Uraian dibagi menjadi pemeriksaan kesesuaian pada \ist{microservices}, pendekatan berbasis \ist{alignment} dan pemantauan terdesentralisasi, serta kerangka validasi protokol dan desain terverifikasi.
+
 \subsection{Pemeriksaan Kesesuaian pada \ist{Microservices}}
 \citet{sakai2022} membahas pembentukan model proses layanan dari distributed tracing untuk pemeriksaan kesesuaian. Pekerjaan tersebut relevan sebagai contoh pemanfaatan observasi lintas layanan untuk menilai proses. Penelitian ini mengambil sumber observasi yang sejenis, tetapi membatasi model pada aturan yang ditulis pengembang dan menelaah semantik dependensi secara eksplisit.
 

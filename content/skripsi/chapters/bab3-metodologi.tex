@@ -1,5 +1,7 @@
 \chapter{METODE PENELITIAN}
 
+Bab ini menjabarkan rancangan penelitian untuk membangun dan mengevaluasi prototipe PORV. Pembahasan mencakup gambaran umum, rancangan sistem beserta kontrak observasi dan algoritmanya, lingkungan pengembangan, protokol evaluasi eksperimental, kriteria keberhasilan, serta ancaman terhadap validitas.
+
 \section{Deskripsi Umum Penelitian}
 Penelitian dilakukan melalui pengembangan prototipe dan evaluasi eksperimental terkontrol. Prototipe menerima aturan interaksi serta ekspor observasi, membentuk graf kausal per alur kerja, memeriksa aturan, dan menghasilkan keputusan beserta penjelasan. Alur pemesanan digunakan sebagai objek uji: pembayaran wajib mendahului pengiriman, sedangkan pengiriman dan notifikasi konfirmasi berjalan konkuren setelah pembayaran.
 
@@ -13,6 +15,8 @@ Pemeriksaan utama menggunakan semantik eksistensial pada Persamaan~\ref{eq:exist
 \end{figure}
 
 \section{Rancangan Sistem}
+Bagian ini menguraikan rancangan sistem dari alur kerja penelitian hingga keluaran penjelasan pelanggaran. Subbagian berikut secara berurutan membahas tahapan penelitian, kontrak observasi untuk membentuk graf kausal, representasi model dan algoritma pemeriksaan, strategi pembanding serta analisis prasyarat, dan rancangan penjelasan ketidaksesuaian.
+
 \subsection{Tahapan Penelitian}
 Tahapan penelitian ditunjukkan pada Gambar~\ref{fig:methodology} dan dijelaskan sebagai berikut.
 \begin{enumerate}
@@ -33,6 +37,8 @@ Tahapan penelitian ditunjukkan pada Gambar~\ref{fig:methodology} dan dijelaskan 
 \end{figure}
 
 \subsection{Kontrak Observasi dan Pembentukan Graf}
+Kontrak observasi mengatur pemetaan data OpenTelemetry mentah menjadi graf kausal yang siap diverifikasi. Empat hal yang ditetapkan adalah sumber informasi yang digunakan, unit peristiwa beserta identitas alur kerja, sumber sisi kausal yang sah, serta validasi masukan dan gerbang kelengkapan.
+
 \subsubsection{Informasi Standar dan Instrumentasi Aplikasi}
 Kontrak observasi membedakan tiga sumber informasi. Sumber pertama adalah informasi standar OpenTelemetry, yaitu identitas \ist{trace}/\ist{span}, hubungan induk--anak, \ist{link}, peristiwa pada \ist{span}, serta konteks komunikasi pesan. Informasi ini menyediakan struktur observasi dan korelasi, tetapi tidak otomatis menetapkan dependensi bisnis \citep{otelapi,otelmessaging}. Sumber kedua adalah instrumentasi bisnis aplikasi, misalnya identitas alur \kode{order.id} dan titik bisnis \kode{payment.succeeded}; makna, waktu pencatatan, serta pemetaannya ke simbol model ditentukan pengembang, meskipun disimpan melalui atribut dan \ist{span event} standar. Sumber ketiga adalah metadata kausal tambahan, yaitu nomor urut lokal atau referensi pendahulu yang secara eksplisit merekam dependensi sesuai kontrak. Metadata ini hanya digunakan jika hubungan yang diperlukan tidak dapat diperoleh dari konteks standar yang tersedia.
 
@@ -63,6 +69,8 @@ Gerbang kelengkapan tidak menggunakan penerimaan DFA sebagai bukti. Pada skenari
 Pembentukan graf dan pemeriksaan siklus memerlukan waktu $O(|V_w|+|D_w|)$. Biaya pencarian kesesuaian berbeda: banyaknya kombinasi peristiwa dan keadaan dapat tumbuh eksponensial. Penelitian tidak menyamakan replikasi banyak graf kecil dengan satu alur kerja besar yang memiliki banyak pilihan urutan.
 
 \subsection{Representasi Alur Kerja dan Algoritma Pemeriksaan}
+Subbagian ini merinci model spesifikasi dan mekanisme verifikasi utama PORV. Uraian dimulai dari format mesin keadaan dan dasar keputusannya, dilanjutkan contoh penelusuran satu pesanan, pemeriksaan lokal per layanan, pencarian urutan yang diterima, serta analisis kompleksitas terhadap lebar urutan parsial.
+
 \subsubsection{Mesin Keadaan yang Didukung}
 Spesifikasi awal berupa automaton berhingga deterministik (\ist{deterministic finite automaton}, DFA) $P=(Q,\Sigma,\delta,q_0,F)$: himpunan keadaan, alfabet peristiwa bisnis, fungsi transisi parsial, keadaan awal, dan keadaan penerima. Transisi yang tidak didefinisikan menolak langkah tersebut. Setiap observasi yang dinyatakan lengkap mewakili satu alur kerja tertutup; keadaan akhir harus termasuk $F$. Kebijakan untuk alur kerja yang berhenti secara sah, pembatalan, atau percobaan ulang ditulis sebagai transisi dan keadaan penerima tersendiri bila dibutuhkan aplikasi.
 
@@ -182,6 +190,8 @@ Lebar poset penuh menjadi faktor eksperimen yang dikendalikan, bukan hanya jumla
 
 \subsection{Pembanding dan Analisis Prasyarat}
 \label{sec:comparators}
+Untuk memisahkan pengaruh informasi kausal, pencarian alternatif, dan waktu fisik, verifier eksistensial dibandingkan dengan empat strategi pembanding pada masukan yang sama. Subbagian ini menjelaskan keempat pembanding tersebut beserta analisis keterjangkauan prasyarat kausal sebagai evaluasi pendukung yang terpisah.
+
 \subsubsection{\ist{Multitrace} tanpa Sisi Lintas Layanan}
 Pembanding ini menerapkan prosedur terpusat \citet{weilkennedy2025} pada bentuk observasi aslinya. Graf dibentuk dari peristiwa, pemetaan simbol, DFA, dan gerbang bukti yang sama, tetapi hanya mempertahankan sisi urutan eksekusi lokal dalam satu layanan. Sisi induk--anak, pesan, dan referensi pendahulu lintas layanan dihapus. Pencarian yang sama kemudian dijalankan pada graf tersebut. Jika urutan lokal setiap layanan berupa rantai, pembanding ini tepat sama dengan Persamaan~\ref{eq:wk-accept}.
 
@@ -220,6 +230,8 @@ Penerimaan menyertakan satu urutan saksi. Penolakan menyertakan model, identitas
 Kasus sederhana seperti pengiriman yang diketahui mendahului pembayaran dapat ditampilkan bersama lintasan dan transisi yang bertentangan. Jika alasan ringkas belum dapat diperoleh dengan benar, seluruh graf alur kerja dilaporkan. Tidak diklaim adanya \ist{counterexample} minimal atau bahwa subgraf penjelasan selalu membuktikan ketidaksesuaian secara mandiri. Keluaran penjelasan diperiksa dari sisi kebenaran aturan, saksi, dan layanan penyebab, sedangkan pengukuran kuantitatif kepadatan penjelasan berada di luar evaluasi utama.
 
 \section{Lingkungan Pengembangan}
+Bagian ini menetapkan perangkat, aplikasi uji, dan batas integrasi yang digunakan selama pengembangan maupun uji kelayakan awal. Uraian meliputi lingkungan dan bahan penelitian, kontrak jalur eksternal OpenTelemetry Demo, prosedur penutupan pengumpulan terbatas, status uji kelayakan, serta cakupan minimum eksperimen.
+
 \subsection{Lingkungan dan Bahan Penelitian}
 Verifier dirancang dengan pemisahan \ist{adapter}, graf, model alur kerja, pencarian, dan pemformat keluaran. Aplikasi terkontrol terdiri atas empat proses layanan, yaitu order, payment, shipping, dan notification, dengan penyimpanan lokal terpisah. Aksi pembayaran merupakan simulasi dan tidak memakai penyedia pembayaran atau transaksi keuangan nyata.
 
@@ -272,6 +284,8 @@ Cakupan minimum mencakup verifier eksistensial dengan pemeriksaan lokal, empat p
 Matriks menggunakan kombinasi representatif yang ditetapkan sebelum korpus resmi dibentuk. Dalam pelaksanaan, seluruh cakupan minimum beserta jalur normal OpenTelemetry Demo dapat dijalankan tanpa pengurangan, sedangkan kesalahan bisnis eksternal, aplikasi kedua, dan beban di atas profil utama tetap berada di luar eksperimen resmi. Gerbang bukti minimum, validasi \ist{oracle}, empat pembanding, analisis prasyarat tanpa pengulangan, kasus S7, dan pengendalian lebar dipertahankan seluruhnya.
 
 \section{Protokol Evaluasi dan Metodologi}
+Bagian ini mendefinisikan protokol evaluasi eksperimental yang dibekukan sebelum pengambilan data resmi. Pembahasan mencakup skenario uji dan label acuan, desain eksperimen beserta protokol pengukuran dan analisis statistik, kriteria keberhasilan beserta target operasional, serta ancaman terhadap validitas.
+
 \subsection{Skenario dan Label Acuan}
 \label{sec:scenarios}
 Label kesesuaian eksistensial dan label perilaku aplikasi disimpan terpisah; profil prasyarat memiliki label dukungan lintasan tambahan. Label kesesuaian observasi menyatakan ada atau tidaknya urutan yang diterima model. Untuk graf kecil, label ini ditentukan oleh enumerasi independen seluruh urutan topologis dan pemeriksaan model, bukan pencarian termemoisasi yang dievaluasi. Kasus lebih besar menggunakan konstruksi dengan saksi yang diketahui atau kontradiksi yang dapat dibuktikan independen; label yang belum terverifikasi tidak dimasukkan ke akurasi utama.
@@ -303,6 +317,8 @@ S7 menguji batas interpretasi kesesuaian eksistensial. Pada varian aplikasi, pen
 Pada S11, varian pengiriman sebelum percobaan ulang berhasil ditolak verifier utama karena sisi $s\prec p$ terekam, sedangkan pembanding \ist{multitrace} menerima penggabungan $cfpsn$. Varian $p$ lalu $f$ ditolak keduanya melalui pemeriksaan lokal layanan pembayaran.
 
 \subsection{Desain Eksperimen dan Protokol Pengukuran}
+Desain eksperimen memastikan perbandingan antarstrategi berjalan adil dan dapat diulang pada masukan yang sama. Enam aspek yang ditetapkan mencakup variabel dan korpus, prosedur pengumpulan data, metrik ketepatan dan cakupan, analisis statistik, analisis risiko--cakupan, serta metrik biaya.
+
 \subsubsection{Variabel dan Korpus}
 Variabel utama adalah strategi pemeriksaan: pencarian eksistensial, \ist{multitrace} tanpa sisi lintas layanan, satu urutan topologis deterministik, \ist{timestamp} langsung, dan \ist{timestamp} dengan batas galat. Analisis prasyarat dilaksanakan terpisah pada profil dependensi eksplisit. Faktor utama adalah jenis skenario, jumlah peristiwa, lebar poset penuh, pergeseran jam, dan kualitas bukti. Ukuran DFA serta kepadatan sisi dicatat dan dijaga tetap dalam setiap seri skala. Aturan, input normalisasi, mesin, serta kondisi proses dijaga sama pada pasangan pengukuran.
 
@@ -376,6 +392,8 @@ Manifest prakalibrasi mencatat target di atas, generator, kombinasi ukuran, leba
 Graf di luar profil utama digunakan untuk menunjukkan batas skala. Suite kebenaran graf kecil tetap mensyaratkan 100\% kesesuaian \ist{oracle} tanpa abstain; target operasional yang gagal tetap merupakan hasil penelitian. Kesimpulan empiris dibatasi pada generator, profil aplikasi, serta ukuran yang diuji.
 
 \subsection{Ancaman terhadap Validitas}
+Subbagian ini mengidentifikasi keterbatasan rancangan yang dapat memengaruhi interpretasi hasil beserta langkah mitigasinya. Tinjauan dikelompokkan ke dalam validitas internal, validitas konstruk, validitas eksternal, serta reliabilitas dan reproduksibilitas.
+
 \subsubsection{Validitas Internal}
 Label yang ditentukan oleh verifier sendiri dapat membuat evaluasi melingkar. Mitigasinya adalah catatan skenario dan fakta aplikasi yang independen, serta pemeriksaan \ist{oracle} untuk graf kecil. Seluruh strategi memakai input normalisasi yang sama dan gerbang kualitas bukti yang setara. Label eksistensial secara definisi sesuai tujuan verifier utama; \ist{oracle} independen mengurangi risiko kesalahan implementasi, tetapi tidak menghilangkan keberpihakan definisi tersebut sebagai ukuran manfaat. Karena itu, pembandingan aplikasi memakai label bisnis terpisah, dan analisis prasyarat memakai label lintasan sendiri. Pergeseran \ist{timestamp} dipisahkan dari perubahan perilaku, sehingga sebab perbedaan keputusan dapat ditelusuri.
 
