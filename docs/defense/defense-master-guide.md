@@ -23,7 +23,7 @@ Naskah: [`script.md`](../../presentation/skripsi/contents/script.md) · Tanya ja
 | --- | --- | --- | --- | --- |
 | S1 Judul | 0:20 | Salam, nama, judul | – | `content/skripsi/main.tex` |
 | S2 Masalah | 0:55 | Jam pengiriman tertinggal 400 ms, sehingga urutan benar tampak salah | B6 | Bagian 1.1 dan 2.3; Gambar 2.1; Tabel 3.2 |
-| S3 Rumusan masalah | 0:50 | Tiga pertanyaan; kompatibel tidak sama dengan benar | – | Bagian 1.2 dan 1.3 |
+| S3 Rumusan masalah | 0:50 | Satu masalah dengan tiga aspek; kompatibel tidak sama dengan benar | – | Bagian 1.2 dan 1.3 |
 | S4 Celah | 0:50 | Weil-Kennedy memakai rantai lokal; skripsi menambahkan sisi lintas layanan | B6, B8 | Bagian 2.5, 2.7, 2.8; Tabel 2.1 dan 2.2 |
 | S5 Kontrak | 1:05 | Empat sumber sisi, *timestamp* bukan sisi, kelengkapan lewat catatan aksi | B5 | Bagian 3.2.2; Gambar 3.1; `docs/OTEL-OBSERVATION-CONTRACT.md` |
 | S6 Algoritma | 1:05 | ∃π, memoisasi (S,q), batas \|Q\|(n+1)^w, tiga keputusan | B6 | Persamaan 2.2 dan 3.1; Tabel 3.1 dan 3.3; Bagian 3.2.3 |
@@ -36,7 +36,7 @@ Naskah: [`script.md`](../../presentation/skripsi/contents/script.md) · Tanya ja
 | S13 E5 | 0:55 | 30 pesanan, 270 observasi; klaimnya hanya integrasi | B5 | Tabel 3.4 dan 4.10; Lampiran A; `e5/e5.csv` |
 | S14 Panduan | 0:45 | Pilih menurut bukti; harga utamanya instrumentasi | B4 | Bagian 4.8 |
 | S15 Batas | 0:30 | Setiap batas mempersempit satu klaim | B4, B5 | Bagian 3.4.4 dan 4.9 |
-| S16 Penutup | 0:40 | Jawab tiga pertanyaan, lalu saran | – | Bagian 5.1 dan 5.2 |
+| S16 Penutup | 0:40 | Jawab ketiga aspek, lalu saran | – | Bagian 5.1 dan 5.2 |
 
 Total 13:40. Berkas hasil pada tabel berada di bawah `results/laptop-1/`.
 

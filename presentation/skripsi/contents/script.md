@@ -31,9 +31,9 @@ Sekarang jam layanan pengiriman tertinggal 400 milidetik. Kalau catatan diurutka
 
 Jadi masalahnya adalah bagaimana memeriksa alur kerja asinkron terhadap model yang ditulis pengembang, tanpa bergantung pada jam yang tersinkronisasi.
 
-## Slide 3: Tiga pertanyaan penelitian dan batas klaimnya (0:50)
+## Slide 3: Satu masalah, tiga aspek, dan batas klaimnya (0:50)
 
-Ada tiga pertanyaan. Pertama, bagaimana observasi OpenTelemetry dibentuk menjadi urutan parsial. Kedua, bagaimana kompatibilitasnya diperiksa ketika bukti tidak selalu memadai, misalnya ketika sebagian telemetri hilang. Ketiga, kapan informasi kausal dan pencarian urutan alternatif benar-benar mengubah ketepatan, cakupan, dan biaya, serta sejauh mana kesalahan aplikasi dapat terdeteksi.
+Masalah saya satu: memeriksa kesesuaian alur kerja dari data OpenTelemetry tanpa bergantung pada jam yang tersinkronisasi. Masalah ini punya tiga aspek. Pertama, observasi OpenTelemetry perlu dibentuk menjadi urutan parsial berdasarkan kontrak observasi. Kedua, kompatibilitasnya perlu diperiksa ketika bukti tidak selalu lengkap, misalnya ketika sebagian telemetri hilang. Ketiga, pengaruh informasi kausal dan pencarian urutan alternatif terhadap ketepatan, cakupan, dan biaya perlu dievaluasi, berikut batas deteksi kesalahan aplikasi.
 
 Verifikasi dilakukan secara *offline*, setelah telemetri dikumpulkan. Satu batas perlu saya tegaskan dari awal: kompatibel dengan model tidak berarti aplikasinya benar. Karena itu keduanya saya beri label dan saya nilai secara terpisah.
 
@@ -151,7 +151,7 @@ Batas utamanya ada di tabel ini. Verifikasi masih *offline*, kontraknya diinstru
 
 ## Slide 16: Kesimpulan dan saran (0:40)
 
-Kesimpulannya, observasi OpenTelemetry dapat dibentuk menjadi graf kausal bila kontraknya terpenuhi. Kompatibilitasnya dapat diperiksa dengan benar dan murah pada profil yang diuji. Sisi kausal dan pencarian bermanfaat pada kondisi yang berbeda, dan S7 menandai batas deteksinya.
+Untuk ketiga aspek tadi: observasi OpenTelemetry dapat dibentuk menjadi graf kausal bila kontraknya terpenuhi. Kompatibilitasnya dapat diperiksa dengan benar dan murah pada profil yang diuji. Sisi kausal dan pencarian bermanfaat pada kondisi yang berbeda, dan S7 menandai batas deteksinya.
 
 Langkah berikutnya adalah model alur kerja nyata, kesalahan bisnis eksternal, jam yang benar-benar terpisah, dan pemeriksaan *streaming*. Terima kasih. Saya siap menerima pertanyaan Bapak/Ibu.
 

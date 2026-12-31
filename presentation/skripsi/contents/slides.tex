@@ -46,15 +46,15 @@ Satu pesanan ditangani empat layanan. Jam layanan pengiriman tertinggal 400 ms.
 \end{frame}
 
 % ===== S3 =====
-\begin{frame}{Tiga pertanyaan penelitian dan batas klaimnya}
+\begin{frame}{Satu masalah, tiga aspek, dan batas klaimnya}
 \small
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.55\textwidth}
-\textbf{Rumusan masalah}
-\begin{enumerate}\setlength{\itemsep}{7pt}
-  \item Bagaimana observasi OpenTelemetry dibentuk menjadi \textbf{urutan parsial}?
-  \item Bagaimana \textbf{kompatibilitas} dengan alur kerja diperiksa ketika bukti tidak selalu memadai?
-  \item Kapan \textbf{informasi kausal} dan \textbf{pencarian urutan alternatif} mengubah ketepatan, cakupan, dan biaya, serta sejauh mana kesalahan aplikasi terdeteksi?
+\textbf{Rumusan masalah:} memeriksa kesesuaian alur kerja dari OpenTelemetry tanpa jam yang tersinkronisasi. Tiga aspeknya:
+\begin{enumerate}\setlength{\itemsep}{3pt}
+  \item Membentuk observasi menjadi \textbf{urutan parsial} berdasarkan kontrak observasi.
+  \item Memeriksa \textbf{kompatibilitas} dengan alur kerja ketika bukti tidak selalu lengkap.
+  \item Mengevaluasi pengaruh \textbf{informasi kausal} dan \textbf{pencarian urutan alternatif} terhadap ketepatan, cakupan, dan biaya, serta batas deteksi kesalahan aplikasi.
 \end{enumerate}
 \end{column}
 \begin{column}{0.39\textwidth}
@@ -67,7 +67,7 @@ Satu pesanan ditangani empat layanan. Jam layanan pengiriman tertinggal 400 ms.
 \end{itemize}
 \end{column}
 \end{columns}
-\vspace{0.4cm}
+\vspace{0.15cm}
 \centering
 \colorbox{sorot}{\parbox{0.94\textwidth}{\centering\vspace{2pt}\textbf{Kompatibel dengan model $\not\Rightarrow$ aplikasi benar.} Keduanya diberi label dan dinilai terpisah.\vspace{2pt}}}
 \end{frame}
