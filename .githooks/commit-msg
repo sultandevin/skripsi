@@ -1,0 +1,16 @@
+#!/bin/sh
+# Keeps Claude out of commit attribution. Lives in commit-msg because
+# pre-commit runs before the message exists and is skipped for merges.
+
+msg=$(sed -E \
+	-e '/^[[:space:]]*Co-Authored-By:.*(claude|anthropic)/Id' \
+	-e '/Generated with .*Claude/Id' \
+	-e '/^[[:space:]]*Claude-Session:/Id' "$1" | cat -s) || exit 1
+printf '%s\n' "$msg" > "$1"
+
+# A hook cannot change the author or committer, so refuse the commit instead.
+if { git var GIT_AUTHOR_IDENT; git var GIT_COMMITTER_IDENT; } | grep -qi 'noreply@anthropic\.com'; then
+	echo 'commit-msg: the author or committer is Claude. Set your own git user.name and user.email,' >&2
+	echo 'unset any GIT_AUTHOR_*/GIT_COMMITTER_* variables, then commit again.' >&2
+	exit 1
+fi
