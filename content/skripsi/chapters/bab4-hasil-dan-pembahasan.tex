@@ -183,7 +183,7 @@ Aspek ketiga dijawab secara terpisah untuk informasi kausal dan pencarian. Infor
 \label{sec:ancaman-hasil}
 \begin{enumerate}
   \item Model sintetis adalah DFA total acak dengan himpunan penerima yang dipilih untuk mencapai kelas tertentu. Model tersebut tidak mewakili seluruh bentuk model alur kerja nyata, sehingga besaran kesalahan pembanding pada E2 berlaku untuk generator ini.
-  \item Seluruh layanan aplikasi terkontrol berjalan pada satu mesin dengan jam bersama. Keunggulan pembanding waktu pada S7 bergantung pada kondisi tersebut; pergeseran jam diterapkan secara \ist{offline} sebagai varian turunan, bukan sebagai jam terpisah yang sebenarnya.
+  \item Seluruh layanan aplikasi terkontrol berjalan pada satu mesin dengan jam bersama. Keunggulan pembanding waktu pada S7 bergantung pada kondisi tersebut; pergeseran jam diterapkan secara \ist{offline} sebagai varian turunan, bukan sebagai jam terpisah yang sebenarnya. E4 hanya menguji satu pola arah pergeseran.
   \item Jeda pemrosesan 5--20 ms merupakan pilihan desain. Tanpa jeda, peristiwa pada satu mesin berjarak kurang dari 1~ms dan pembanding interval hampir selalu menahan keputusan.
   \item \ist{Oracle} aplikasi bergantung pada penempatan pencatatan aksi yang dipercaya, dan fakta urutan diambil dari jam mesin yang sama.
   \item Waktu diukur pada laptop dengan WSL2 dan mode daya \ist{Balanced}. Run pada mesin awan menghasilkan keputusan yang identik, tetapi angka waktu berbeda, misalnya persentil ke-95 tertinggi 0,82~ms dibandingkan 1,21~ms. Pola terhadap $n$ dan $w$ menjadi fokus analisis, bukan angka absolut.

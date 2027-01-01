@@ -78,8 +78,8 @@ Setiap jawaban dirancang untuk 30–60 detik. Kalimat pertama adalah jawabannya;
 **Bukti:** Bagian 4.6, Tabel 4.8. **Buka:** B3.
 
 ### Q17. Bagaimana S7 dibuat? Apakah urutannya alami?
-**Jawaban:** "S7 adalah kesalahan yang sengaja disuntikkan. Penegakan prasyarat dimatikan, lalu pembayaran dan pengiriman dipanggil bersamaan. Pembayaran diberi jeda tambahan 150 milidetik supaya pengiriman pasti tersimpan lebih dulu, di luar jeda acak 5 sampai 20 milidetik yang berlaku untuk semua layanan. Jeda 150 milidetik ini ada di kode tetapi belum tertulis di Bab IV. S7 menguji apakah kesalahan itu terdeteksi, bukan seberapa sering ia terjadi."
-**Bukti:** `internal/shop/scenario.go:103–114`, Bagian 3.4.1. **Buka:** B3.
+**Jawaban:** "S7 adalah kesalahan yang sengaja disuntikkan. Penegakan prasyarat dimatikan, lalu pembayaran dan pengiriman dipanggil bersamaan. Pembayaran diberi jeda tambahan 150 milidetik supaya pengiriman pasti tersimpan lebih dulu, di luar jeda acak 5 sampai 20 milidetik yang berlaku untuk semua layanan. Jeda 150 milidetik ini tertulis di Bagian 4.1. S7 menguji apakah kesalahan itu terdeteksi, bukan seberapa sering ia terjadi."
+**Bukti:** `internal/shop/scenario.go:103–114`, Bagian 3.4.1 dan 4.1. **Buka:** B3.
 
 ### Q18. Mengapa McNemar, dan mengapa koreksi Holm?
 **Jawaban:** "Karena semua strategi menilai eksekusi yang sama, jadi datanya berpasangan dan yang informatif adalah pasangan yang tidak selaras. Saya memakai versi eksak dua sisi. Ada lima pembanding pada dua kelas aplikasi, jadi sepuluh uji dalam satu keluarga, dikoreksi Holm pada 0,05. Empat bermakna, semuanya pada kelas salah: *multitrace* 60:0, topologis 0:18, *timestamp* 0:30, dan interval 0:30."

@@ -65,7 +65,7 @@ Total 13:40. Berkas hasil pada tabel berada di bawah `results/laptop-1/`.
 
 Butir berikut ditemukan saat mencocokkan skripsi dengan kode dan hasil. Jawaban lengkapnya ada di `qa.md`.
 
-1. **Jeda S7.** Kode menambahkan jeda tetap 150 ms pada pembayaran di S7 (`internal/shop/scenario.go:106`). Bab IV hanya menyebut jeda acak 5–20 ms. Sampaikan apa adanya. (Q17)
+1. **Jeda S7.** Kode menambahkan jeda tetap 150 ms pada pembayaran di S7 (`internal/shop/scenario.go:106`). Bagian 4.1 sudah menyebutnya, di samping jeda acak 5–20 ms. Sampaikan apa adanya. (Q17)
 2. **Arah geser E4.** Payment dan notification maju, shipping mundur, dan hanya satu pola arah itu yang diuji. Pada label 100 ms, jarak relatif payment dan shipping berubah 200 ms. (Q15)
 3. **Isi `porv-commit.txt`.** Berkas memuat `d6c6d9f`, sedangkan Bab IV menyebut `8f50a8b`. Isi kodenya identik; hanya pesan *commit* yang ditulis ulang. (Q30)
 4. **Berkas mentah.** `e4/e4.csv`, `synthetic/decisions.csv`, dan `synthetic/timing.csv` tidak ada di repositori ini, padahal Bab III menyebut data waktu mentah disertakan. `make skripsi-tables RESULTS=results/laptop-1` akan berhenti pada tabel E4. Salin folder mentah ke laptop sidang bila masih ada. (Q31)
