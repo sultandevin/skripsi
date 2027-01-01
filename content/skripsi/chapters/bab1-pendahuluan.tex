@@ -21,7 +21,7 @@ Berdasarkan latar belakang tersebut, permasalahan yang ditangani penelitian ini 
 \section{Batasan Masalah}
 Agar penelitian tetap terfokus, batasan masalah ditetapkan sebagai berikut.
 \begin{enumerate}
-  \item Objek uji mencakup aplikasi terkontrol, graf sintetis, dan satu alur kerja aplikasi sumber terbuka, yaitu OpenTelemetry Demo rilis 2.0.2. Jalur eksternal menjadi evaluasi integrasi terbatas; manfaat pencarian dan deteksi kesalahan aplikasi diuji pada aplikasi terkontrol dan graf sintetis.
+  \item Objek uji mencakup aplikasi terkontrol, graf sintetis, dan satu alur kerja aplikasi sumber terbuka, yaitu OpenTelemetry Demo rilis 2.0.2. Jalur eksternal menjadi evaluasi integrasi terbatas; manfaat pencarian dinilai pada graf sintetis, sedangkan deteksi kesalahan aplikasi diuji pada aplikasi terkontrol.
   \item Spesifikasi utama berupa mesin keadaan berhingga untuk alur kerja terbatas per alur kerja. Penerimaan memakai semantik eksistensial atas urutan topologis sebagaimana dijelaskan pada Bab II. Analisis prasyarat kausal kedua dibatasi pada aturan dependensi eksplisit dan menggunakan label dukungan lintasan tersendiri. Penelitian tidak mengembangkan bahasa formal baru, tidak memverifikasi konsensus, dan tidak membuktikan \ist{liveness} tanpa batas.
   \item Verifikasi dilakukan secara \ist{offline} terhadap hasil observasi eksekusi. Istilah \ist{runtime} merujuk pada sumber bukti yang diperoleh saat aplikasi berjalan; pemeriksaan \ist{streaming} dan intervensi otomatis berada di luar lingkup penelitian ini.
   \item Masukan berupa ekspor OTLP JSON yang dinormalisasi. Dukungan terhadap format biner, semua varian backend tracing, dan instrumentasi otomatis seluruh aplikasi berada di luar lingkup.
