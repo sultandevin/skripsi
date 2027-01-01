@@ -188,5 +188,6 @@ Aspek ketiga dijawab secara terpisah untuk informasi kausal dan pencarian. Infor
   \item \ist{Oracle} aplikasi bergantung pada penempatan pencatatan aksi yang dipercaya, dan fakta urutan diambil dari jam mesin yang sama.
   \item Waktu diukur pada laptop dengan WSL2 dan mode daya \ist{Balanced}. Run pada mesin awan menghasilkan keputusan yang identik, tetapi angka waktu berbeda, misalnya persentil ke-95 tertinggi 0,82~ms dibandingkan 1,21~ms. Pola terhadap $n$ dan $w$ menjadi fokus analisis, bukan angka absolut.
   \item E5 hanya mencakup jalur normal dengan satu partisi dan pergeseran jam yang diterapkan secara \ist{offline}. Wadah dijalankan dengan Podman, dan batas memori checkout bawaan demo dihapus.
+  \item Gerbang kelengkapan tidak mendeteksi atribut dependensi yang hilang tanpa laporan, karena catatan aksi tidak menyimpan pendahulu. Sisi yang hilang hanya dapat membuat verifier lebih longgar, sehingga dapat menyembunyikan kesalahan seperti S4 tetapi tidak dapat menimbulkan alarm palsu.
   \item Ukuran penjelasan pelanggaran tidak diukur secara kuantitatif; pemeriksaan keluaran penjelasan dibatasi pada kebenaran aturan, saksi, dan layanan penyebab.
 \end{enumerate}
