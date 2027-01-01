@@ -1,8 +1,10 @@
 # Laptop runbook: official E1 to E5 runs
 
-Goal: rerun the frozen experiments on your laptop so the main results come
+This guide is a step-by-step recipe for rerunning the thesis experiments (E1 to E5) on a Windows/WSL laptop. Open it when you want to reproduce the raw result files yourself or compare your laptop timings against the earlier cloud run.
+
+Goal: rerun the frozen experiments (locked code, rules, and random seeds) on your laptop so the main results come
 from a machine you control. The cloud run (`results/final-1`, Dec 22) becomes
-the second machine. Same seed, so the synthetic decisions should match it
+the second machine. Same seed (starting number for generating graphs), so the synthetic decisions should match it
 exactly and only timings should differ.
 
 ## 0. Once: install (WSL Ubuntu)
@@ -10,7 +12,7 @@ exactly and only timings should differ.
 | Need | Check | If missing |
 | --- | --- | --- |
 | Go 1.25 or newer | `go version` | install from go.dev/dl into WSL |
-| gcc (SQLite in the demo app uses CGO) | `gcc --version` | `sudo apt install build-essential` |
+| gcc (C compiler needed because SQLite in the demo app uses CGO, Go's bridge to C) | `gcc --version` | `sudo apt install build-essential` |
 | Python 3 | `python3 --version` | `sudo apt install python3` |
 | Docker Desktop with WSL integration on (E5 only) | `docker version` | Docker Desktop, Settings, Resources, WSL integration |
 | TeX Live (already set up per README) | `latexmk -v` | see README |
@@ -24,6 +26,8 @@ cd ~/skripsi && git checkout bab4-hasil
 ```
 
 ## 1. E1 to E4 (about 5 minutes in total)
+
+**In plain words:** These commands compile the checker and the four-service demo shop, run the synthetic graph tests (E1 to E3), run 300 fresh orders on the local demo shop (E4), and generate the summary reports. At the end, you check that the synthetic decision files match the earlier cloud run byte for byte.
 
 ```sh
 cd ~/porv
@@ -55,6 +59,8 @@ cmp $OUT/synthetic/decisions.csv <cloud copy>/synthetic/decisions.csv && echo sa
 
 ## 2. E5: OpenTelemetry Demo (roughly 1 to 1.5 hours for 30 orders, not yet timed)
 
+**In plain words:** This step runs 30 single orders through the third-party OpenTelemetry Demo shop, resetting the containers between orders so each recording stays isolated. Afterward, the evaluation script edits copies of those recordings to simulate shifted clocks and missing events, then checks how each verifier reacts.
+
 One-time setup, from `experiments/otel-pilot/README.md` (clone the pinned demo
 into `.research/opentelemetry-demo`, `prepare_client.py`,
 `apply_checkpoints.py`, the checkout `go build`, and the two `docker build`
@@ -70,7 +76,7 @@ python3 -I experiments/e5/evaluate_e5.py --porv ~/porv/bin/porv \
 Each order is reset, started, submitted, closed with `close_run.py` and torn
 down. My estimate is 2 to 3 minutes per order, mostly container startup.
 `evaluate_e5.py` derives, per order, the clock-shift variants (accounting
-shifted ±100 ms, ±1 s, ±5 min) and two telemetry-loss variants, and runs all
+shifted ±100 ms, ±1 s, ±5 min) and two telemetry-loss variants (copies with a recorded event removed), and runs all
 five strategies. `run_orders.sh` was written without Docker access, so watch
 the first order and stop if anything looks off. If time is short, 10 orders
 is enough: E5 is descriptive integration evidence, not a statistical test.
@@ -89,13 +95,13 @@ Then edit by hand only the machine, the date and the E5 text in §4.2 and
 ## Windows and WSL catches
 
 - Keep repos and results in the WSL filesystem. On `/mnt/c`, E4 and Docker
-  bind mounts get many times slower (E4 took 6.5 min on a slow mount versus
+  bind mounts (Windows folders mounted into WSL or shared with containers) get many times slower (E4 took 6.5 min on a slow mount versus
   about 1 min on local disk in the cloud run).
 - Plug the laptop in, switch off battery saver and sleep, and close heavy
   apps before E3 timing and the E5 loop. Note the power mode in §4.2.
 - After the laptop sleeps, the WSL clock can drift. Run `wsl --shutdown` from
   Windows before starting, so timestamps start correct.
 - Clone inside WSL, not with Windows Git, so `run_orders.sh` keeps Unix line
-  endings (otherwise: "bad interpreter").
+  endings (Linux-style line breaks; otherwise: "bad interpreter").
 - Give Docker Desktop at least 4 GB of memory; the pilot stack used about
   765 MiB, plus image builds.

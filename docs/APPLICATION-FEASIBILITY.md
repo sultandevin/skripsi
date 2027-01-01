@@ -1,5 +1,7 @@
 # External application feasibility comparison
 
+**In plain words:** This is a dated planning note written before either external app was actually run, comparing two open-source demo shops to decide which one to use for E5. Open this file when examiners ask why the thesis used OpenTelemetry Demo instead of Microsoft eShop.
+
 Assessed on 6 October 2026 (Asia/Jakarta). This is a static source and local-environment assessment, not a completed execution experiment. No application was deployed and no telemetry dataset was collected.
 
 Follow-up on 7 October: Docker became available and the OpenTelemetry Demo execution pilot passed its initial correlation/export/reset checks. See [pilot results](OTEL-PILOT-RESULTS.md) for evidence and remaining instrumentation work. The assessment below preserves the original static findings.
@@ -21,6 +23,8 @@ Sources: [OTel revision](https://github.com/open-telemetry/opentelemetry-demo/tr
 
 ## Comparison
 
+**In plain words:** OpenTelemetry Demo is already built for showing telemetry and was missing fewer tools on this machine, but its accounting service only logs incoming orders instead of saving real business state to a database. Microsoft eShop tracks full order steps like checked stock, paid, and shipped, which gives stronger proof of bugs, but it takes much more setup and extra code changes to trace properly.
+
 | Criterion | OpenTelemetry Demo | Microsoft eShop |
 | --- | --- | --- |
 | Bounded workflow | Successful order publication by checkout, followed by accounting processing | Order submitted, awaiting validation, stock confirmed, paid, then explicitly shipped; cancellation modeled separately |
@@ -36,6 +40,8 @@ Sources: [OTel revision](https://github.com/open-telemetry/opentelemetry-demo/tr
 Subset deployment is a proposal to test, not a confirmed supported configuration. Broker and database reset procedures, image availability, required memory, export compatibility and repeatability remain unmeasured.
 
 ## OpenTelemetry Demo findings
+
+**In plain words:** In OpenTelemetry Demo, checkout can report success even when email or Kafka messaging fails, so a normal success response is not enough to prove an order was sent. Also, the accounting service only logs orders without a database or duplicate check, so we have to be careful about what we call a real bug versus a normal resend.
 
 The checkout source performs preparation, payment, shipping, cart clearing, email attempt, and Kafka publication. Payment and shipping are sequential. Email failure is logged but does not necessarily fail checkout. Kafka publication failure also does not necessarily fail the returned checkout response. Therefore HTTP success alone cannot label successful publication or complete accounting processing.
 
@@ -53,6 +59,8 @@ Proposed observation contract:
 Sources: [checkout](https://github.com/open-telemetry/opentelemetry-demo/blob/63649d6d6a59de88fb421b88c3c3a6185b6d21ad/src/checkout/main.go), [accounting consumer](https://github.com/open-telemetry/opentelemetry-demo/blob/63649d6d6a59de88fb421b88c3c3a6185b6d21ad/src/accounting/Consumer.cs), [accounting log](https://github.com/open-telemetry/opentelemetry-demo/blob/63649d6d6a59de88fb421b88c3c3a6185b6d21ad/src/accounting/Log.cs), [deployment dependencies](https://github.com/open-telemetry/opentelemetry-demo/blob/63649d6d6a59de88fb421b88c3c3a6185b6d21ad/docker-compose.yml).
 
 ## Microsoft eShop findings
+
+**In plain words:** Microsoft eShop enforces real rules—like refusing to ship an unpaid order—and updates inventory after payment, which makes it useful for testing real business bugs. The catch is that its services pass work through a database and separate web requests, so we would need extra recording after each database save to keep the cause-effect links honest.
 
 The order aggregate permits progression from Submitted to AwaitingValidation to StockConfirmed to Paid. Shipping explicitly throws unless the order is Paid. Shipping is triggered by a separate API action, so Paid is a legitimate endpoint for a bounded payment workflow; an observation ending at Paid must not be rejected simply because shipping has not been requested. Choose either a payment workflow ending at Paid or a controlled fulfillment workflow including the explicit shipping request.
 
@@ -79,6 +87,8 @@ Execution cannot yet be assessed in this environment. Docker Desktop must be run
 Sources: [SDK pin](https://github.com/dotnet/eShop/blob/dc7ea499cd356924fb6689b3702964a5869dbae9/global.json), [eShop prerequisites](https://github.com/dotnet/eShop/blob/dc7ea499cd356924fb6689b3702964a5869dbae9/README.md), [application host](https://github.com/dotnet/eShop/blob/dc7ea499cd356924fb6689b3702964a5869dbae9/src/eShop.AppHost/AppHost.cs).
 
 ## Execution gate and proposed pilot
+
+**In plain words:** Before running full experiments on an external app, we need a small test run that resets cleanly, tracks one order end to end, proves our adapter can read the exported records, and separates bug changes from recording changes. Both demo apps mostly run steps one after another, so they test real-world integration rather than proving why searching multiple parallel orderings helps.
 
 1. Make the container engine available; verify the pinned images/build dependencies can be obtained. For eShop, provide the required SDK and Aspire tooling.
 2. Run the smallest faithful service subset, retain one order at a time initially, and demonstrate resetting application and broker state.

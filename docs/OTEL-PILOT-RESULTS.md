@@ -1,5 +1,7 @@
 # OpenTelemetry Demo pilot results
 
+This file is the dated lab log of the 7 October 2026 trial runs on OpenTelemetry Demo 2.0.2, covering the initial smoke test, the business-checkpoint patch, and the controlled completeness checks. Read it when checking what actually happened in those early feasibility tests—not the later December experiments or final fault results.
+
 Executed on 7 October 2026 (Asia/Jakarta).
 
 ## Outcome
@@ -19,6 +21,10 @@ The collector image tag is `0.120.0`, while its startup log reports binary versi
 
 ## Observations
 
+**In plain words:** All three trial orders flowed through checkout, Kafka, and accounting and left usable records, with accounting's receive step living in a separate trace that pointed back to checkout without a PORV cause-effect label. A later check also caught that Kafka's sender reports success without waiting for server confirmation, so the pilot keeps the consumer's message position instead of the sender's.
+
+**Key terms:** *span* (one timed step inside a trace); *trace* (the full set of recorded steps for one request); *offset* (a message's numbered slot in the Kafka queue); *`sarama.NoResponse`* (the sender setting that does not wait for the Kafka server to confirm receipt).
+
 | Run (UTC identifier) | Order ID | Retained spans across linked traces | Accounting evidence |
 | --- | --- | --- | --- |
 | `20261007T111630Z-ada7272d` | `8d26d50f-c240-11f1-940f-4ed46abd6049` | 44 | Process log and one matching OTLP log |
@@ -34,6 +40,10 @@ Follow-up instrumentation exposed that the upstream producer uses `sarama.NoResp
 A single Docker memory snapshot summed to approximately 765 MiB across pilot containers. It is not a peak-memory, instrumentation-overhead or capacity benchmark.
 
 ## Adapter smoke check
+
+**In plain words:** Running the older `porv` binary on the first trial export worked without crashing and answered "inconclusive", because the accounting link had no cause-effect label and completeness was not proven. At this date, that older tool only checked simple prerequisite rules rather than searching over all allowed event orders.
+
+**Key terms:** *smoke check* (a quick sanity test confirming a tool can read data without crashing); *causal-prerequisite rules* (simple "event B must be caused by event A" checks).
 
 The existing `porv` binary read the first run's aggregated ordinary OTLP JSON successfully and returned `inconclusive` (exit code 3). The smoke protocol matched checkout's `charged` and `shipped` events using `app.order.id`.
 
@@ -52,6 +62,8 @@ The raw artifacts and upstream checkout are intentionally ignored by Git but rem
 
 ## Next stage
 
+**In plain words:** This list captures the planned next steps right after the baseline smoke runs on 7 October 2026. The two dated follow-up sections below completed part of this list, while the full order-search checker and fault tests were still ahead.
+
 1. Freeze a narrow publication-to-accounting workflow. Declare whether its terminal business action is successful parse/recording, without inventing a database effect or exactly-once requirement absent from this revision.
 2. Add explicit SDK business milestones for the send attempt, corresponding client-reported publication result, and successful accounting processing. Give each a stable event identity and order correlation. Retain the original raw observations alongside instrumented outputs. A broker acknowledgement would require a separately documented change to the current `NoResponse` configuration.
 3. Establish and record the direction and identity of the message dependency, including the observed cross-trace link. Tie the receive and processing points using instrumented execution order. Do not simply label every general span link causal.
@@ -62,6 +74,8 @@ The raw artifacts and upstream checkout are intentionally ignored by Git but rem
 At the baseline stage, fault patches, completeness instrumentation, the existential verifier and formal comparison runs remained outstanding. The selected external path is predominantly sequential, so controlled concurrent/synthetic cases remain necessary to evaluate search across alternative orderings.
 
 ## Business-checkpoint follow-up, 7 October 2026
+
+**In plain words:** This follow-up added three explicit milestones and passed checkout's send-attempt ID through Kafka headers so accounting could record its direct predecessor. Testing disproved the first draft's claim of server confirmation because checkout printed slot 0 while accounting read slot 1, so the milestone was renamed honestly and passed both normal runs and clock-shift sanity tests. At this stage, completeness was still unestablished.
 
 Added and exercised a separate instrumentation patch: [business checkpoint patch](../experiments/otel-pilot/business-checkpoints.patch). Checkout now records the send attempt and the matching client-success notification. It propagates order/message correlation and the send-attempt event identity in Kafka headers. Accounting records its processing completion after its original order log call and attaches the explicit predecessor. The [v2 contract](OTEL-OBSERVATION-CONTRACT.md) defines the recording points and causal meaning.
 
@@ -88,6 +102,10 @@ Compact results are in [checkpoint observations](../experiments/otel-pilot/check
 The corrected projection is still explicitly incomplete. The pilot services were stopped after collection. No application-fault patch, completeness assertion or existential-verifier result was produced in this stage. Next: define controlled workflow closure and independent action/message reconciliation before evaluating missing or extra actions as business faults.
 
 ## Controlled completeness follow-up, 7 October 2026
+
+**In plain words:** This follow-up added separate disk logs, and a busy/idle flag on accounting, so the test runner could pause both services and check nothing disappeared between the action, Kafka, and the exported file. The first try stayed "inconclusive" because the collector was killed after one second, while the next two fresh runs proved completeness after raising the stop timeout to 45 seconds. All eight sanity tests on saved evidence behaved as expected, though this still checked collection only—not workflow compliance or app bugs.
+
+**Key terms:** *collector* (the service that gathers telemetry from apps and writes it to disk); *exit 137* (the system forcibly killing a process that failed to stop in time).
 
 The v3 instrumentation adds a separate synced action ledger to checkout/accounting and an accounting operation-phase marker. [The current contract](OTEL-OBSERVATION-CONTRACT.md) limits completeness to the three business checkpoint types for one successful order in a fresh, single-partition broker epoch, through a recorded source freeze. The journals witness the selected action boundaries independently of SDK export; they are trusted experiment instrumentation, not an independent business-state oracle.
 

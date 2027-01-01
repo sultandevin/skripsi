@@ -1,6 +1,12 @@
 # OpenTelemetry Demo business-checkpoint contract, pilot v3
 
+This file defines the recording agreement used in the 7 October 2026 pilot for tracking one isolated order from checkout to accounting in OpenTelemetry Demo 2.0.2. Read it when you want to know what the three custom events mean and what "complete" covers in that pilot—it is not a production guarantee.
+
 This contract covers one isolated order in the pinned 2.0.2 checkout-to-accounting path. It is a pilot contract, not a production completeness guarantee. Raw automatic instrumentation is preserved alongside the additional business records.
+
+**In plain words:** To track one order without relying on system clocks, the pilot records three milestones: checkout starting to send the order, checkout's sender library reporting it sent, and accounting finishing its order log. Checkout passes the first milestone's ID inside the Kafka message so accounting can point back to it directly. Because the sender does not wait for Kafka to confirm storage, the sender's own "success" cannot prove the server saved the message.
+
+**Key terms:** *checkpoint* (a marked milestone event recorded by the app); *asynchronous producer* (a sender that hands a message to a queue without waiting for the server to finish saving it); *Kafka broker* (the message server that stores and delivers order messages); *offset* (a message's numbered slot in a Kafka queue); *`NoResponse` mode* (a sender setting that does not wait for Kafka to confirm receipt); *OTLP* (OpenTelemetry's standard export format); *SDK link* (an automatic pointer between traces, which by itself does not prove a business cause-effect link).
 
 | Checkpoint | Exact recording point | Meaning |
 | --- | --- | --- |
@@ -25,6 +31,10 @@ The original Kafka receive link remains an ordinary unannotated SDK link. It is 
 
 ## Limits and validation
 
+**In plain words:** This pilot runs only one order at a time with overload switches turned off, so it does not prove safe behavior under concurrent traffic or permanent log storage. A separate checking script verifies that the three milestones and message link line up, while keeping raw exports untouched. Any official workflow model would still need explicit rules for failures and retries.
+
+**Key terms:** *business projection* (a trimmed copy containing only the three business events, leaving raw exports unchanged); *exactly-once processing* (guaranteeing a message takes effect once and never twice); *DFA* (a small state-machine map of allowed event orders).
+
 - The pilot runs one order at a time, with Kafka overload/republication flags disabled. Upstream shares producer success/error channels across requests. A mismatched producer result produces no successful checkpoint; this instrumentation does not claim concurrency-safe acknowledgement attribution or fix that producer design.
 - Accounting logging indicates the log call returned; it does not guarantee durable persistence of a log record or exactly-once processing.
 - Business completion is recorded as an SDK span event after the action; a receive-span start is not substituted for completion.
@@ -34,6 +44,10 @@ The original Kafka receive link remains an ordinary unannotated SDK link. It is 
 - Instrumentation additions are saved separately in `experiments/otel-pilot/business-checkpoints.patch`; no business-fault patch is included.
 
 ## V3 controlled completeness scope
+
+**In plain words:** Seeing three events arrive does not prove nothing was missed. In this narrow pilot setup, both services also write a plain disk log at each action, pause once checkout has responded and accounting is idle, and a checker matches those logs one-to-one with the exported events and confirms Kafka holds that single message. Even when everything matches, that only proves the data was collected completely—it does not check the workflow rules or prove the app is bug-free.
+
+**Key terms:** *JSONL action ledger / journal* (a disk file storing one line per recorded action outside the telemetry pipeline); *atomic phase marker* (a tiny status flag switching between busy and idle so pausing does not miss half-finished work); *OOM* (out-of-memory crash); *conformance checker* (the tool that tests whether recorded events fit the allowed workflow).
 
 The supported profile is a fresh broker topic, one partition, one successful order, one message, no other requests, no overload flag, and no source restarts. It covers only the three checkpoint types for that order through a recorded freeze of checkout and accounting. It does not establish completeness of automatic spans, the whole application, failed runs, or future deliveries after resuming services.
 

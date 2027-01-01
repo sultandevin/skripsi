@@ -1,15 +1,21 @@
 # Panduan Utama Sidang Skripsi
 
+Berkas ini adalah pegangan utama Anda sebelum dan saat sidang skripsi. Di sini ada ringkasan inti skripsi, istilah penting, panduan per slide, angka yang perlu dihafal, serta daftar hal yang harus dicek. Buka berkas ini saat latihan presentasi atau ketika ingin menyegarkan ingatan menjelang tanya jawab.
+
 Deck: [`presentation/skripsi/main.pdf`](../../presentation/skripsi/main.pdf), 14 slide utama dan 4 slide cadangan, untuk paparan paling lama 10 menit.
 Naskah: [`script.md`](../../presentation/skripsi/contents/script.md) · Tanya jawab: [`qa.md`](qa.md) · Letak bukti: [`source-map.md`](source-map.md) · Navigasi kode: [`thesis-and-code-walkthrough.md`](thesis-and-code-walkthrough.md)
 
 ## Inti skripsi dalam tiga kalimat
 
-1. PORV membentuk graf kausal dari telemetri OpenTelemetry dan mencari sedikitnya satu urutan topologis yang diterima DFA alur kerja.
-2. Sisi kausal lintas layanan mencegah 26,2% observasi tidak kompatibel lolos (118/450). Pencarian alternatif mencegah 48,3% observasi kompatibel tertolak (145/300), khusus pada model campuran.
+**Sederhananya:** PORV membaca catatan kejadian dari beberapa layanan aplikasi, misalnya pesan, bayar, dan kirim barang, lalu mengikuti petunjuk sebab-akibat yang direkam sistem pencatatan, bukan jam komputer. Alat ini menerima satu eksekusi asalkan ada paling sedikit satu urutan yang sesuai dengan alur kerja yang diizinkan, jadi hasil yang sesuai belum tentu berarti aplikasinya tanpa kesalahan. Cara ini tetap stabil walau jam antarlayanan berbeda, tetapi melewatkan kasus saat barang dikirim sebelum pembayaran tanpa ada petunjuk sebab-akibat yang terekam.
+
+1. PORV membentuk graf kausal (peta sebab-akibat) dari telemetri OpenTelemetry (catatan kejadian aplikasi) dan mencari sedikitnya satu urutan topologis (urutan yang mematuhi sebab-akibat) yang diterima DFA alur kerja (model aturan alur kerja).
+2. Sisi kausal lintas layanan (hubungan sebab-akibat antarlayanan) mencegah 26,2% observasi tidak kompatibel lolos (118/450). Pencarian alternatif mencegah 48,3% observasi kompatibel tertolak (145/300), khusus pada model campuran (model yang hanya menerima sebagian urutan kejadian).
 3. Keputusannya tidak berubah karena pergeseran jam, tetapi S7 lolos: pengiriman mendahului pembayaran tanpa sisi kausal yang terekam.
 
 ## Tiga istilah yang tidak boleh tertukar
+
+**Sederhananya:** Bayangkan sebuah toko daring yang mewajibkan pembayaran sebelum pengiriman. Kompatibel dengan model berarti dari catatan yang ada masih mungkin disusun satu urutan bayar lalu kirim yang diizinkan aturan, bukan jaminan bahwa toko benar-benar tidak salah. Aplikasi benar berarti kejadian nyatanya memang mematuhi aturan bisnis toko, sedangkan prasyarat didukung berarti memang ada jejak sebab-akibat dari pembayaran menuju pengiriman.
 
 | Istilah | Arti | Label acuan |
 | --- | --- | --- |
@@ -59,6 +65,10 @@ Waktu bicara 9:05; sisanya sampai 10 menit untuk jeda dan menunjuk slide. Berkas
 
 ## Angka yang harus hafal
 
+**Sederhananya:** Tabel ini merangkum angka yang paling sering ditanyakan penguji agar Anda bisa langsung menjawab tanpa membuka laporan.
+
+Istilah singkat: P95 berarti 95 persen percobaan selesai paling lama dalam waktu itu, konfigurasi adalah jumlah posisi gabungan yang diperiksa program, dan *seed* adalah angka awal agar percobaan acak menghasilkan data yang sama saat diulang.
+
 | Angka | Arti |
 | --- | --- |
 | 1.400 / 0 | Graf E1 / ketidaksesuaian |
@@ -76,17 +86,17 @@ Waktu bicara 9:05; sisanya sampai 10 menit untuk jeda dan menunjuk slide. Berkas
 - **270 muncul dua kali.** Pada E4: 300 eksekusi dikurangi 30 S8, yaitu observasi dasar yang lengkap. Pada E5: 30 pesanan × 9 varian.
 - **0,193 dan 0,483.** Keduanya dari 145 graf. Penyebut 0,193 adalah 750 graf kompatibel; penyebut 0,483 adalah 300 graf campuran.
 - **1.290 observasi E4.** 300 dasar + 900 varian geser jam + 90 varian S9.
-- **FN pada E2 dan E4 berbeda label.** E2 memakai label kompatibilitas, E4 memakai label kesalahan aplikasi.
+- **FN pada E2 dan E4 berbeda label.** FN adalah kasus yang seharusnya tertangkap tetapi lolos. Di E2, yang dinilai adalah apakah observasi cocok dengan model; di E4, yang dinilai adalah apakah kesalahan aplikasi berhasil terdeteksi.
 
 ## Hal yang perlu disiapkan sebelum sidang
 
 Butir berikut ditemukan saat mencocokkan skripsi dengan kode dan hasil. Jawaban lengkapnya ada di `qa.md`.
 
 1. **Jeda S7.** Kode menambahkan jeda tetap 150 ms pada pembayaran di S7 (`internal/shop/scenario.go:106`). Bagian 4.1 sudah menyebutnya, di samping jeda acak 5–20 ms. Sampaikan apa adanya. (Q17)
-2. **Arah geser E4.** Payment dan notification maju, shipping mundur, dan hanya satu pola arah itu yang diuji. Pada label 100 ms, jarak relatif payment dan shipping berubah 200 ms. (Q15)
-3. **Isi `porv-commit.txt`.** Berkas memuat `d6c6d9f`, sedangkan Bab IV menyebut `8f50a8b`. Isi kodenya identik; hanya pesan *commit* yang ditulis ulang. (Q30)
+2. **Arah geser E4.** Jam layanan payment dan notification dimajukan, sedangkan shipping dimundurkan, dan hanya satu pola arah itu yang diuji. Pada label 100 ms, jarak relatif payment dan shipping berubah 200 ms. (Q15)
+3. **Isi `porv-commit.txt`.** Berkas memuat `d6c6d9f`, sedangkan Bab IV menyebut `8f50a8b`. Isi kodenya identik; hanya pesan *commit* (catatan versi kode) yang ditulis ulang. (Q30)
 4. **Berkas mentah.** `e4/e4.csv`, `synthetic/decisions.csv`, dan `synthetic/timing.csv` tidak ada di repositori ini, padahal Bab III menyebut data waktu mentah disertakan. `make skripsi-tables RESULTS=results/laptop-1` akan berhenti pada tabel E4. Salin folder mentah ke laptop sidang bila masih ada. (Q31)
-5. **Ukuran DFA.** Bab III menyebut profil 2–16 keadaan. Korpus resmi memakai 8 keadaan pada E2 dan E3, serta 4 keadaan pada E1. (Q11)
+5. **Ukuran DFA.** Bab III menyebut profil 2–16 keadaan. Korpus (kumpulan data) resmi memakai 8 keadaan pada E2 dan E3, serta 4 keadaan pada E1. (Q11)
 
 ## Daftar periksa
 
@@ -95,7 +105,7 @@ Butir berikut ditemukan saat mencocokkan skripsi dengan kode dan hasil. Jawaban 
 - [ ] Buka `main.pdf` di laptop dan proyektor. Periksa slide 7, 8, 10, dan 11 dari jarak belakang ruangan.
 - [ ] Simpan `main.pdf` dan skripsi di laptop, USB, dan penyimpanan daring.
 - [ ] Bangun ulang PORV pada `8f50a8b` dan jalankan demo di `thesis-and-code-walkthrough.md`. Biner lama di `bin/` bisa jadi belum memiliki `conform`.
-- [ ] Hafalkan jawaban S7, NP-*complete*, dan alasan E5 hanya integrasi.
+- [ ] Hafalkan jawaban S7, NP-*complete* (kelas masalah yang bisa menjadi sangat lambat saat data membesar), dan alasan E5 hanya integrasi.
 - [ ] Isi tanggal ujian di skripsi bila masih tertulis "(menyusul)".
 
 **Satu jam sebelumnya**

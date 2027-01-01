@@ -1,6 +1,8 @@
 # OpenTelemetry Demo execution pilot
 
-This pilot uses upstream revision `63649d6d6a59de88fb421b88c3c3a6185b6d21ad` and versioned `2.0.2-*` service images. It preserves checkout dependencies, adds accounting and quote, removes background load and dashboards, and replaces the collector configuration with OTLP receivers and JSON file exporters. It does not change application business logic.
+This guide explains how to run a stripped-down test version of the OpenTelemetry Demo shop so we can record clean order events for E5 without dashboards or fake background traffic. Use it when setting up the demo app, checking one order, or rerunning the pilot steps.
+
+This pilot uses upstream revision (the exact pinned version of the original demo repository) `63649d6d6a59de88fb421b88c3c3a6185b6d21ad` and versioned `2.0.2-*` service images. It preserves checkout dependencies, adds accounting and quote, removes background load and dashboards, and replaces the collector (the service that gathers telemetry) configuration with OTLP receivers and JSON file exporters (saving telemetry as plain text files). It does not change application business logic.
 
 Prerequisites: working Docker Engine/Compose, Python 3, and the pinned checkout in `.research/opentelemetry-demo`. Raw data and generated deployment files are ignored by Git. Run commands from the research workspace root.
 
@@ -34,6 +36,8 @@ Before formal experiments, record image digests, verify message attribution and 
 
 ## Business-checkpoint pilot
 
+**In plain words:** This step applies a small patch to checkout and accounting so they record custom markers at real business moments, instead of leaving us to guess from technical logs. It rebuilds just those two services in containers while keeping the original unpatched recordings saved separately for comparison.
+
 The separate `business-checkpoints.patch` adds application observations. Read [the pilot contract](../../docs/OTEL-OBSERVATION-CONTRACT.md) for their meaning and scope. The checkout build uses a local Go toolchain and the accounting build uses an isolated SDK container; no system .NET installation is required.
 
 ```sh
@@ -55,14 +59,16 @@ Run `python3 experiments/otel-pilot/validate_controls.py /absolute/path/to/run-d
 
 ## Controlled completeness (v3)
 
-Start from `reset.py` and submit exactly one order. The v3 image override enables separate synced action journals and an accounting operation-phase marker. Then run:
+**In plain words:** For a single normal order, pausing the services and stopping the collector lets us compare what the apps actually wrote to their action journals against what arrived in telemetry and Kafka. If anything expected is missing or from an unsupported run, the check stays inconclusive instead of calling it a failure.
+
+Start from `reset.py` and submit exactly one order. The v3 image override enables separate synced action journals (local append-only records of each completed step) and an accounting operation-phase marker. Then run:
 
 ```sh
 python3 experiments/otel-pilot/close_run.py /absolute/path/to/run-directory
 python3 experiments/otel-pilot/validate_completeness_controls.py /absolute/path/to/run-directory
 ```
 
-The closure runner freezes checkout/accounting and stops the collector. It checks the frozen journals against exported checkpoints and fresh Kafka offsets. It can establish completeness only for the three-checkpoint normal-run scope in the contract. A missing checkpoint or unsupported epoch stays inconclusive. The sources remain paused for inspection. To remove the pilot after preserving results:
+The closure runner freezes checkout/accounting and stops the collector. It checks the frozen journals against exported checkpoints and fresh Kafka offsets. It can establish completeness only for the three-checkpoint normal-run scope in the contract. A missing checkpoint or unsupported epoch (run identifier for a fresh pilot state) stays inconclusive. The sources remain paused for inspection. To remove the pilot after preserving results:
 
 ```sh
 docker compose -f .research/otel-pilot/compose.instrumented.json unpause checkout accounting

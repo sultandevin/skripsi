@@ -1,8 +1,14 @@
 # Prospective evaluation protocol — 7 October 2026
 
+This file is the experiment rulebook written on 7 October 2026, before the official tests ran. Read it when you want to see which pass/fail targets, sample sizes, and statistics were locked in ahead of time—these are plans, not final results.
+
 This records design choices adopted before formal corpus generation, not completed experiments or an external preregistration. Chapters II–IV describe the same plan. Existential compatibility remains primary; prerequisite reachability is a bounded diagnostic for explicit dependency rules without repetition.
 
 ## Fixed targets
+
+**In plain words:** Before running any official experiments, this table locks in the pass/fail limits the checker must aim for. It caps how long each check may run, expects clear answers on almost every test case, and requires 100% agreement with a separate reference checker on small graphs.
+
+**Key terms:** *poset width* (most events that can happen side by side with no recorded cause-effect link between them); *antichain* (a group of events where none leads to another); *minimum chain partition* (the fewest step-by-step lanes needed to cover every event); *DFA* (a small state-machine map of allowed workflow steps); *independent oracle* (a separate reference checker that does not reuse PORV's search code); *abstention* (saying "cannot tell" instead of guessing compatible or incompatible).
 
 | Field | Requirement |
 | --- | --- |
@@ -18,6 +24,10 @@ These are prospective offline-workflow targets, not measured performance. Slow s
 
 ## Freeze sequence
 
+**In plain words:** These four steps prevent tweaking the rules after seeing test results. You write down the plan first, try things out on separate practice runs, lock the final settings and computer setup before creating fresh test data, and then run every planned case without dropping slow ones.
+
+**Key terms:** *pre-calibration manifest* (a saved settings sheet listing all rules before practice runs); *seed* (a starting number that makes random test generation repeatable).
+
 1. Before calibration: save generator definitions, selected cells, sample counts, primary contrast/profile, label construction, clock bounds, fixed targets, analysis choices, identity ordering and timing procedure in a versioned pre-calibration manifest. Select and record the experimental machine.
 2. Use separate pilot and calibration executions/seeds to validate implementation, oracle, structural feasibility and measurement tools. Record structurally impossible cells; do not remove cells because they are slow.
 3. Freeze final manifest, machine, software and instrumentation versions before generating the official corpus with fresh seeds. Save normalized and raw cases before measurement.
@@ -26,6 +36,10 @@ These are prospective offline-workflow targets, not measured performance. Slow s
 The complete generator/cell manifest is an implementation deliverable. Its absence means formal evaluation has not started. Operational numerical targets above are already chosen and are not selected from calibration performance.
 
 ## Sampling and statistics
+
+**In plain words:** This section stops repeated copies of the same run from pretending to be new evidence. Each fresh graph or app run counts once, while clock shifts and extra timings stay grouped inside it, and two checkers are compared on the exact same cases where both give a clear answer.
+
+**Key terms:** *cluster* (one original run grouped with all its modified copies); *exact McNemar test* (a test checking whether two methods differ on the cases where they disagree); *Holm familywise alpha* (a correction that guards against false alarms when running several tests together); *stratified cluster bootstrap* (resampling whole groups within each category to estimate an uncertainty range); *FPR/FNR* (the share of good cases wrongly rejected, and the share of bad cases wrongly accepted); *Clopper–Pearson interval* (an exact uncertainty range for a yes/no error rate on independent runs).
 
 - At least 30 independent base units per selected cell. A base unit is a generated graph or a fresh-state application execution. A seed alone does not establish independence if it reuses the same underlying execution.
 - Derived clock shifts, evidence-loss variants and repeated timings stay in their base unit's cluster. Summarize timing repetitions by a per-unit median.
@@ -37,6 +51,10 @@ The complete generator/cell manifest is an implementation deliverable. Its absen
 - Statistical uncertainty concerns the declared generator/execution profile. Designed correctness fixtures and external feasibility controls are descriptive. A small sample or zero observed errors does not establish universal accuracy.
 
 ## Scaling and abstention
+
+**In plain words:** This section plans how to plot speed as workflows get bigger and how to track "cannot tell" answers honestly. It tests both workflows where event order does not matter and ones where only some orders are allowed, and it varies the clock checker's error margin to show the trade-off between guessing wrong and refusing to answer.
+
+**Key terms:** *swap-invariant* (order does not matter: every possible sequence is accepted); *accepted/rejected extensions* (different possible event orders of the same graph where some fit the model and some do not); *censored* (cut off at the time or step limit before finishing); *risk–coverage sweep* (comparing error rate against the share of answered cases as the allowed clock error changes).
 
 - Compare both swap-invariant models and graphs with accepted/rejected extensions. Width-one graphs have a single extension, so mixed acceptance is inapplicable.
 - Plot core time, explored configurations and cutoff proportion against event count, grouped by verified width. Hold model and acceptance class constant within a series.

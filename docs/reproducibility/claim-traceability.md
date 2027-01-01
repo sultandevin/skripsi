@@ -2,9 +2,11 @@
 
 This document maps every headline numerical claim and result table in the thesis
 (`content/skripsi/main.tex` abstracts, Bab IV, and Bab V) to its raw artifact
-under `results/laptop-1/`, generator script, and code/seed provenance.
+under `results/laptop-1/`, generator script, and code/seed provenance (where it came from). Open it when you want to verify a number before the defense or show an examiner the exact file behind a thesis claim.
 
 ## 1. Code, Seed, and Cross-Machine Provenance
+
+**In plain words:** This table records the exact code version, random starting number, and computer used for the official run. Running that same code and starting number on both a cloud server and the laptop produced byte-for-byte identical synthetic decision files; only the timings changed.
 
 | Property | Value | Source Artifact |
 | :--- | :--- | :--- |
@@ -16,6 +18,8 @@ under `results/laptop-1/`, generator script, and code/seed provenance.
 | **Table & plot generators** | `experiments/results/make_tables.py` (E1–E5 LaTeX tables + E3 `.dat` plot series + `e4-summary.csv`); `experiments/e5/evaluate_e5.py` (E5 `e5.csv` from 30 closed runs) | `experiments/results/make_tables.py`, `experiments/e5/evaluate_e5.py` |
 
 ## 2. Numerical Claim Traceability Matrix
+
+**In plain words:** Each row links one headline thesis claim (C1 to C12) to its chapter location, raw output file, and table generator. Remember that "compatible" only means at least one allowed order fits the recorded cause-effect links: in E4, S7 is shipping before payment with no recorded link, so PORV misses those 30 of 180 faulty runs, while searching alternative orders helped only on the synthetic mixed graphs.
 
 | ID | Thesis Location | Exact Reported Claim / Value | Raw Artifact(s) | Generator / Table File |
 | :--- | :--- | :--- | :--- | :--- |

@@ -1,12 +1,24 @@
 # Peta Sumber Bukti
 
-Dipakai saat penguji bertanya "angka ini dari mana?". Cari nomor tabel atau klaimnya, lalu buka berkas di kolom terakhir.
+Gunakan berkas ini saat penguji bertanya "angka ini dari mana?" atau meminta bukti suatu klaim. Cari klaim, tabel, atau gambarnya, lalu buka berkas yang tertulis di kolom terakhir.
 
-**Singkatan:** `L1/` = `results/laptop-1/`, `T/` = `content/skripsi/tables/`, `BAB3` = `content/skripsi/chapters/bab3-metodologi.tex` (pola yang sama untuk bab lain). Berkas berawalan `PORV:` berada di repositori PORV pada *commit* `8f50a8b`; nomor barisnya hanya berlaku pada *commit* itu.
+**Singkatan:** `L1/` = `results/laptop-1/`, `T/` = `content/skripsi/tables/`, `BAB3` = `content/skripsi/chapters/bab3-metodologi.tex` (pola yang sama untuk bab lain). Berkas berawalan `PORV:` berada di repositori PORV pada *commit* (titik simpan versi kode) `8f50a8b`; nomor barisnya hanya berlaku pada versi itu.
 
 Versi yang disusun menurut klaim juga tersedia di [`docs/reproducibility/claim-traceability.md`](../reproducibility/claim-traceability.md).
 
 ## 1. Klaim utama
+
+**Sederhananya:** Tabel ini membantu Anda membuktikan angka apa pun yang disebut saat sidang. Jika penguji meminta sumber suatu klaim, cari barisnya lalu buka berkas pada kolom paling kanan.
+
+Istilah singkat pada tabel:
+
+- *Oracle*: jawaban acuan yang dihitung terpisah.
+- *Multitrace*: pembanding yang mengabaikan hubungan sebab-akibat antarlayanan.
+- FPR dan FNR: bagian kasus yang seharusnya diterima tetapi ditolak, dan bagian yang seharusnya ditolak tetapi lolos.
+- *Abstain*: alat tidak memutuskan karena bukti tidak cukup.
+- TP, FN, TN: kesalahan yang tertangkap, kesalahan yang lolos, dan kasus benar yang diterima.
+- P95: batas waktu yang dipenuhi 95 persen pengukuran.
+- McNemar: uji untuk membandingkan dua metode pada data yang sama.
 
 Kolom Slide menunjukkan slide tentang klaim itu; tidak semua angkanya tertulis di slide.
 
@@ -35,6 +47,8 @@ Kolom Slide menunjukkan slide tentang klaim itu; tidak semua angkanya tertulis d
 
 ## 2. Tabel
 
+Daftar ini menunjukkan letak setiap tabel di naskah LaTeX serta berkas data asal yang dipakai untuk membuatnya.
+
 | Tabel | Isi | Berkas LaTeX | Data asal |
 | --- | --- | --- | --- |
 | 2.1 | Pemetaan konsep Weil-Kennedy | `BAB2`, label `tab:wk-mapping` | Makalah Weil-Kennedy dkk. |
@@ -57,6 +71,8 @@ Kolom Slide menunjukkan slide tentang klaim itu; tidak semua angkanya tertulis d
 | A.1 | Uji kelayakan penutupan | `lampiran-integrasi.tex`, `tab:pilot-closure` | `experiments/otel-pilot/completeness-observations.json` |
 
 ## 3. Gambar, listing, dan persamaan
+
+Daftar ini menunjukkan berkas sumber untuk setiap gambar, potongan kode atau konfigurasi (*listing*), dan rumus utama di skripsi.
 
 | Nomor | Isi | Berkas |
 | --- | --- | --- |
@@ -87,6 +103,10 @@ Kolom Slide menunjukkan slide tentang klaim itu; tidak semua angkanya tertulis d
 
 ## 5. Identitas eksperimen
 
+**Sederhananya:** Bagian ini menyimpan identitas pasti dari kode, angka acak awal, dan berkas hasil yang dipakai pada sidang. Penguji bisa memakainya untuk memastikan bahwa angka Anda benar-benar berasal dari versi program dan isi data yang sama, bukan tertukar dengan percobaan lama.
+
+Istilah singkat: *seed* adalah angka awal pembangkit data acak agar eksperimen bisa diulang persis sama, dan SHA-256 adalah *hash* (sidik jari digital) untuk mengecek apakah isi dua berkas sama persis.
+
 | Butir | Nilai | Berkas |
 | --- | --- | --- |
 | *Commit* PORV | `8f50a8b` (dahulu `d6c6d9f`, isi identik) | `L1/RUN-REPORT.md` bagian 3; `L1/porv-commit.txt` memuat *hash* lama |
@@ -98,6 +118,8 @@ Kolom Slide menunjukkan slide tentang klaim itu; tidak semua angkanya tertulis d
 
 ## 6. Yang tidak ada di repositori ini
 
+**Sederhananya:** Beberapa berkas data mentah tidak ikut disimpan di repositori ini, tetapi sebagian angkanya tetap bisa dicek lewat berkas ringkasan. Khusus untuk daftar keputusan eksperimen sintetis, Anda bisa membuatnya ulang dalam hitungan detik dengan hasil yang persis sama.
+
 | Berkas | Akibat | Pengganti |
 | --- | --- | --- |
 | `e4/e4.csv` | Tabel 4.6, 4.7, dan 4.9 tidak dapat dibangkitkan ulang; `make_tables.py` berhenti di sini | `L1/e4/e4-summary.csv`, `L1/e4/report.md` |
@@ -105,7 +127,7 @@ Kolom Slide menunjukkan slide tentang klaim itu; tidak semua angkanya tertulis d
 | `synthetic/timing.csv` | Sampel waktu mentah tidak dapat dibuka | `scaling.csv` |
 | `.research/otel-pilot/runs/` | Bukti mentah E5 per pesanan hanya disimpan lokal | `L1/e5/e5.csv` |
 
-Membangkitkan ulang `decisions.csv` dari PORV `8f50a8b`:
+Untuk membuat ulang `decisions.csv` dari PORV `8f50a8b` (sekitar lima detik) dan mengecek kecocokan angkanya:
 
 ```bash
 ./bin/conformance-eval --manifest experiments/manifest-final.json --only corpus --out /tmp/corpus

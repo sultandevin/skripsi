@@ -1,8 +1,12 @@
 # Penelusuran Skripsi dan Kode
 
-Panduan navigasi bila penguji meminta melihat kode atau data. Nomor baris PORV berlaku pada *commit* `8f50a8b`. Cabang `main` PORV sudah direstrukturisasi, jadi jangan memakainya untuk mencocokkan nomor baris.
+Buka berkas ini kalau penguji meminta Anda memperlihatkan kode program, menjalankan demo langsung, atau menelusuri asal angka dari berkas data. Setiap bagian menjelaskan dulu tugas kode dengan bahasa sederhana, baru menunjukkan nama berkas dan nomor barisnya.
+
+Nomor baris PORV berlaku pada *commit* (titik simpan versi kode) `8f50a8b`. Cabang `main` PORV sudah direstrukturisasi, jadi jangan memakainya untuk mencocokkan nomor baris.
 
 ## 1. Persiapan (sebelum sidang)
+
+Perintah di bawah membuat salinan terpisah dari kode versi `8f50a8b`, lalu menyusun dua program yang dipakai saat demo (`porv` dan `conformance-eval`).
 
 ```bash
 cd ~/university/porv
@@ -13,6 +17,8 @@ go build -o bin/conformance-eval ./cmd/conformance-eval
 ```
 
 ## 2. Hubungan bab, kode, dan data
+
+**Sederhananya:** Diagram ini memetakan bagian skripsi ke folder kodenya. Bab II berisi aturan dasar, Bab III berisi kode utama yang membaca catatan kejadian lalu memeriksa urutannya, dan Bab IV berisi skrip eksperimen yang menghasilkan data hingga menjadi tabel di skripsi.
 
 ```text
 Bab II  semantik eksistensial (Pers. 2.2)
@@ -34,6 +40,8 @@ Semua perintah dijalankan dari `porv-8f50a8b`. Variabel `M` dan `T` dari Demo A 
 
 ### Demo A: jam tertinggal, urutan kausal tetap benar
 
+**Sederhananya:** Demo ini menunjukkan satu pesanan yang sebenarnya benar (bayar dulu baru kirim), tetapi jam layanan pengirimannya tertinggal sehingga terlihat terbalik. PORV tetap menerima karena hubungan sebab-akibatnya benar, sedangkan pembanding berbasis jam menolaknya.
+
 ```bash
 M=examples/workflow/checkout.yaml; T=examples/workflow/worked-example.json
 ./bin/porv conform --model $M --trace $T
@@ -54,6 +62,8 @@ Kalimat pengantar: "Ini contoh Tabel 3.2. Jam pengiriman tertinggal, sehingga *t
 
 ### Demo B: pengiriman benar-benar mendahului pembayaran
 
+**Sederhananya:** Demo ini membalik hubungan sebab-akibatnya sehingga catatan sistem benar-benar menunjukkan pengiriman terjadi sebelum pembayaran. PORV menolaknya, tetapi pembanding tanpa hubungan antarlayanan tetap menerimanya karena petunjuk lintas layanan itu diabaikan.
+
 ```bash
 sed -e '/"e2"/s/\["e1"\]/["e1","e3"]/' -e '/"id": "e3"/s/\["e2"\]/["e1"]/' $T > /tmp/early.json
 ./bin/porv conform --model $M --trace /tmp/early.json
@@ -72,6 +82,8 @@ Kalimat pengantar: "Sisinya sekarang merekam pengiriman sebelum pembayaran. Veri
 
 ### Demo C: batas S7
 
+**Sederhananya:** Demo ini menghapus hubungan sebab-akibat dari pembayaran ke pengiriman, sehingga kedua kejadian tampak tidak saling terhubung. PORV menerimanya karena urutan pembayaran lebih dulu masih mungkin terjadi, walaupun aplikasinya bisa saja mengirim lebih dulu. Inilah keterbatasan S7.
+
 ```bash
 sed -e '/"id": "e3"/s/\["e2"\]/["e1"]/' $T > /tmp/s7.json
 ./bin/porv conform --model $M --trace /tmp/s7.json
@@ -86,6 +98,8 @@ Kalimat pengantar: "Sisi pembayaran ke pengiriman dihapus. Verifier menerima, ka
 
 ### Demo D: mengulang E1
 
+**Sederhananya:** Demo ini menjalankan ulang pengujian kebenaran pada graf kecil, lalu memeriksa bahwa berkas hasil barunya sama persis dengan data di skripsi dan bahwa isi kode kedua titik simpan tidak berbeda.
+
 ```bash
 ./bin/conformance-eval --manifest experiments/manifest-final.json --only suite --out /tmp/e1
 sha256sum /tmp/e1/suite.csv ~/university/skripsi/results/laptop-1/synthetic/suite.csv
@@ -98,6 +112,10 @@ Kode keluar `porv conform`: 0 kompatibel, 1 tidak kompatibel, 2 kesalahan masuka
 
 ## 4. Kontrak observasi menjadi graf
 
+**Sederhananya:** Kode pada bagian ini mengubah catatan mentah dari aplikasi menjadi peta kejadian untuk setiap pesanan. Sebelum pemeriksaan dimulai, ada gerbang pemeriksa bukti yang langsung menahan keputusan jika catatan tampak rusak, tidak lengkap, atau berputar melingkar, tanpa melihat aturan alur kerja sama sekali.
+
+Istilah singkat: OTLP JSON adalah format berkas ekspor OpenTelemetry, `porv.predecessors` menyimpan daftar kejadian yang mendahului suatu peristiwa, dan lebar `w` adalah jumlah terbanyak kejadian yang tidak saling berurutan.
+
 | Langkah | Skripsi | Kode |
 | --- | --- | --- |
 | Membaca OTLP JSON | Bagian 3.2.2 | `internal/trace/otlp.go:125` `adaptOTLP` |
@@ -109,6 +127,10 @@ Kode keluar `porv conform`: 0 kompatibel, 1 tidak kompatibel, 2 kesalahan masuka
 Yang perlu ditunjukkan pada `Gate`: ada tiga alasan menahan keputusan, yaitu cacat bukti, kelengkapan tidak dinyatakan, dan siklus. Tidak satu pun memakai hasil DFA.
 
 ## 5. Pencarian dan pembanding
+
+**Sederhananya:** Setelah peta kejadian siap, kode ini mencari paling sedikit satu urutan yang diterima aturan alur kerja sambil mencatat posisi yang sudah dicoba agar pekerjaan tidak diulang. Program menolak lebih awal jika urutan satu layanan saja sudah mustahil, dan berhenti dengan jawaban belum bisa diputuskan jika melewati batas waktu atau jumlah langkah. Bagian ini juga berisi kode empat pembanding, pemeriksa jawaban acuan, dan pemeriksaan prasyarat tambahan dari pembayaran ke pengiriman.
+
+Istilah singkat: memoisasi berarti menyimpan posisi yang sudah dicoba agar tidak diulang; *bitset* adalah cara ringkas menandai kejadian mana yang sudah diproses; proyeksi DFA adalah aturan alur kerja yang disaring khusus untuk satu layanan; *oracle* adalah pemeriksa jawaban acuan yang dibuat terpisah; dan pembanding interval memberi rentang batas galat pada jam.
 
 | Yang ditanyakan | Kode | Yang ditunjukkan |
 | --- | --- | --- |
@@ -128,13 +150,17 @@ Yang perlu ditunjukkan pada `Gate`: ada tiga alasan menahan keputusan, yaitu cac
 
 ### E1–E3, sintetis
 
-1. `experiments/manifest-final.json` memuat *seed*, n, w, kelas, jumlah unit, dan batas.
-2. `internal/synth/synth.go:117` `Generate` membentuk graf (`:43`) dan DFA acak (`:94`), lalu memilih keadaan penerima agar kelasnya *all*, *none*, atau *mixed*.
+**Sederhananya:** Kode pada bagian ini membuat ribuan contoh grafik kejadian buatan beserta aturan alur kerjanya secara acak, lalu membandingkan keputusan PORV dengan jawaban acuan dan keempat pembanding. Program ini juga menggeser jam buatan dan mencatat waktu pemeriksaan agar kita tahu kapan tiap metode berhasil, kapan salah, dan seberapa cepat ia berjalan.
+
+1. `experiments/manifest-final.json` memuat *seed* (angka awal pengacak), n, w, kelas, jumlah unit, dan batas.
+2. `internal/synth/synth.go:117` `Generate` membentuk graf (`:43`) dan DFA acak (`:94`), lalu memilih keadaan penerima agar kelasnya *all* (semua urutan diterima), *none* (tidak ada urutan diterima), atau *mixed* (hanya sebagian urutan diterima).
 3. `internal/synth/synth.go:200` `Apply` memberi *timestamp*. Tanda pergeserannya acak per layanan.
 4. `internal/conformance/run.go:108` `Suite` menjalankan E1, dan `:171` `Corpus` menjalankan E2 dan E3.
-5. `experiments/analysis/analyze.py` menghitung matriks, McNemar, *bootstrap*, dan ringkasan waktu.
+5. `experiments/analysis/analyze.py` menghitung matriks (tabel benar-salah), McNemar (uji beda dua metode), *bootstrap* (perkiraan rentang ketidakpastian lewat sampel ulang), dan ringkasan waktu.
 
 ### E4, aplikasi terkontrol
+
+**Sederhananya:** Bagian ini menjalankan aplikasi toko contoh berisi layanan pesanan, pembayaran, pengiriman, dan notifikasi dalam berbagai skenario benar maupun yang sengaja dibuat salah. Setiap kali satu aksi selesai, aplikasi menulis dua catatan terpisah: catatan telemetri untuk diperiksa PORV, dan catatan aksi tepercaya sebagai acuan apakah aplikasi benar-benar melakukan kesalahan.
 
 | Langkah | Kode |
 | --- | --- |
@@ -150,6 +176,8 @@ Arah pergeseran E4 tetap: payment dan notification maju, shipping mundur. Ini be
 
 ### E5, OpenTelemetry Demo
 
+**Sederhananya:** Bagian ini memasang tiga titik pencatatan pada aplikasi toko sumber terbuka, lalu menjalankan 30 pesanan normal satu per satu dari kondisi bersih. Setelah catatan terkumpul dan dicocokkan dengan catatan aksi, skrip terpisah menggeser jam atau menghapus satu kejadian dan mencabut tanda lengkap pada salinan data untuk melihat apakah PORV tetap stabil dan menahan keputusan saat bukti hilang.
+
 | Langkah | Berkas di repositori skripsi |
 | --- | --- |
 | Menambahkan titik a, c, p pada demo | `experiments/otel-pilot/business-checkpoints.patch` |
@@ -163,6 +191,8 @@ Arah pergeseran E4 tetap: payment dan notification maju, shipping mundur. Ini be
 Varian kehilangan dibentuk dengan menghapus satu peristiwa **dan** menetapkan `complete = False` di skrip. Jadi 60 keputusan tertahan pada E5 menguji gerbang bukti. Deteksi kehilangannya sendiri diuji oleh rekonsiliasi pada uji kelayakan dan S8, bukan oleh 60 varian itu.
 
 ## 7. Dari CSV ke tabel skripsi
+
+**Sederhananya:** Skrip pembuat tabel membaca berkas data hasil eksperimen, lalu otomatis menyusun tabel siap pakai untuk naskah skripsi. Dengan cara ini, angka di laporan tidak diketik ulang satu per satu sehingga mengurangi risiko salah salin.
 
 `experiments/results/make_tables.py` membaca folder mentah dan menulis `content/skripsi/tables/`.
 
@@ -186,6 +216,8 @@ diff /tmp/tab/tab-e3.tex content/skripsi/tables/tab-e3.tex && echo sama
 Diuji pada 29 Desember 2026: seluruh berkas E1–E3 yang ditulis identik dengan yang ada di `content/skripsi/tables/`.
 
 ## 8. Menghitung ulang angka langsung dari CSV
+
+**Sederhananya:** Jika penguji ingin melihat bahwa angka di slide benar-benar tertulis di berkas data, perintah di bawah langsung menghitung ulang lima angka utama dari berkas tabel data tersebut.
 
 ```bash
 cd ~/university/skripsi/results/laptop-1

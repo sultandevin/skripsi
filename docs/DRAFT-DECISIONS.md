@@ -1,5 +1,7 @@
 # Proposal decisions and pending information
 
+This file is a dated log of design decisions made for the thesis proposal between 2 and 7 October 2026. Read it when you want to know why a rule, term, or experiment scope was picked on a given date—keep in mind that later dated sections sometimes override earlier entries, and none of these entries are final experiment results.
+
 Recorded on 2 October 2026 (Asia/Jakarta). This file is an editorial record, not an instruction embedded in the uploaded document.
 
 ## Input and accessible context
@@ -11,6 +13,10 @@ Recorded on 2 October 2026 (Asia/Jakarta). This file is an editorial record, not
 - The reference class, chapter order, and layout were studied previously. Its other author's research content was not reused.
 
 ## Research choices in this draft
+
+**In plain words:** These table entries record the main ground rules chosen on 2 October 2026. The checker accepts a trace if at least one possible event order fits the workflow—which means it fits the model, not that the app is bug-free—and answers "inconclusive" whenever data is missing. It also requires independent labels, explicit custom cause-effect tags, and offline checking after runs finish.
+
+**Key terms:** *existential workflow conformance* (accepting when at least one valid order fits the workflow); *topological ordering* (a full sequence keeping every recorded cause before its effect); *offline verification* (checking saved data after execution ends rather than live); *slice* (a smaller subset of events shown as context).
 
 | Choice | Rationale and scope |
 | --- | --- |
@@ -43,11 +49,17 @@ No results, measured performance values, supervisor approvals, or completed expe
 
 ## Recheck against the supplied idea draft
 
+**In plain words:** The original five-page idea draft contradicted itself slightly: one rule accepted if *any* valid order fit the workflow, while the example next to it demanded a recorded cause-effect link—which disagrees when payment and shipping have no recorded link. The author confirmed the "at least one valid order" rule, and as of 2 October that checker had not been built yet.
+
 Section E (page 3) explicitly proposes checking whether an execution exists that is consistent with both the partial order and protocol rules, and permits small state machines as well as simple dependencies. This supports workflow-sequence conformance as the intended direction. Its adjacent example instead requires an observed causal predecessor; the two statements can disagree when payment and shipping are unordered in the observed graph.
 
 Section F (page 3) originally lists detection correctness (including false positives and false negatives), verification time, and counterexample size. Decision coverage and instrumentation effort were later recommendations, not original draft metrics. The user has now confirmed existential acceptance, and the LaTeX proposal describes the corresponding state-machine search. That verifier has not yet been implemented. External application selection and instrumentation remain pending; the evaluation now includes independent open-source applications alongside the controlled demo and synthetic graphs.
 
 ## Review revisions agreed on 5 October 2026
+
+**In plain words:** On 5 October, the proposal was tightened so it never confuses fitting the model with catching real app bugs. It named OpenTelemetry Demo 2.0.2 as the required external target, defined clear pass gates before official runs, and listed which optional extras get cut first if time runs short.
+
+**Key terms:** *S3* (shifting timestamps only, to check that PORV ignores clock values); *Cartesian product* (testing every single combination of every factor).
 
 - Workflow conformance remains the primary objective; application-fault detection is a required separate practical evaluation. Acceptance respects every recorded causal dependency and does not establish actual enforcement of every prerequisite.
 - S3 is a design-invariance check. The paired experiment measures changes in baseline decisions against the independent oracle, rather than claiming timestamp invariance proves better application-fault detection.
@@ -59,6 +71,8 @@ Section F (page 3) originally lists detection correctness (including false posit
 
 ## Clarity pass agreed on 5 October 2026
 
+**In plain words:** This same-day writing pass shortened both abstracts, trimmed the research questions to three, and switched to clearer Indonesian terms and the three verdict labels (compatible, incompatible, inconclusive). It also adopted PORV as the display name and drew a clear line between standard OpenTelemetry fields and custom additions.
+
 - Shortened both abstracts to the core research story and reduced the research questions to three. Explanation work remains an objective and part of evaluation rather than a fourth compound question.
 - Indonesian prose uses alur kerja, urutan parsial, mesin keadaan/keadaan, peristiwa, and kesalahan aplikasi. English equivalents are introduced where useful; standard OpenTelemetry and formal notation identifiers remain intact.
 - Verifier outcomes are now **Kompatibel dengan model / Tidak kompatibel dengan model / Tidak dapat disimpulkan**. The third label is retained because resource cutoffs do not necessarily mean evidence is insufficient. Labels changed; existential acceptance and all evidence/search gates did not.
@@ -68,6 +82,10 @@ Section F (page 3) originally lists detection correctness (including false posit
 - Oracle agreement remains implementation validation. Empirical conclusions focus on decision changes, costs, evidence quality, and independently labeled application faults. Removed redundant acceptance caveats outside the designated interpretation sections.
 
 ## Proposal aligned with the execution pilot — 7 October 2026
+
+**In plain words:** On 7 October, the proposal was updated to match the pilot results: normal single-order runs proved basic data collection and bounded completeness, but real business-fault tests and the new order-search checker were still unfinished. It also recorded that both orders of sender success and accounting processing count as valid normal runs.
+
+**Key terms:** *`acp` and `apc`* (the two allowed orders: send attempt `a` first, then either client success `c` before processing `p`, or `p` before `c`).
 
 - The verifier builds on the preliminary causal-prerequisite approach; existential DFA search remains unimplemented.
 - OpenTelemetry Demo 2.0.2 is the initial external target. SDK collection, identities and bounded normal-run completeness have been exercised. Business-fault feasibility is still unresolved, so the documented replacement procedure remains applicable before official collection.
@@ -82,6 +100,10 @@ The proposal and research prose use **PORV**. The tool/executable, GitHub reposi
 
 ## Evaluation review adopted — 7 October 2026
 
+**In plain words:** This 7 October decision made the comparison fairer by adding a single topological-order checker and a clock-interval checker as required baselines, overriding the earlier "optional" note. It also kept simple prerequisite checks as a bounded second analysis and added cases where reliable clocks catch shipping-before-payment bugs that PORV misses when no cause-effect link is recorded.
+
+**Key terms:** *Kahn with lexicographic event-ID selection* (building one valid order by always picking the ready event with the smallest ID); *conservative timestamps* (widening each timestamp by a clock-error margin and refusing to guess when ranges overlap); *S7 vs S4* (both ship before payment, but S4 records a cause-effect link while S7 does not).
+
 This supersedes the earlier optional-topological-comparator decision and the exclusion of prerequisite analysis from required scope.
 
 - Raw timestamps, deterministic topological ordering (Kahn with lexicographic event-ID selection), and conservative timestamps with frozen absolute clock-error bounds are required comparators. The clock comparator abstains when projected intervals do not establish a strict total order; it neither searches alternatives nor repairs ordering from communication edges. Test within-bound and out-of-bound offsets separately and report decision coverage.
@@ -92,6 +114,10 @@ This supersedes the earlier optional-topological-comparator decision and the exc
 - Existing pilot observations and prototype implementation were not changed; these are proposal requirements, not completed experimental results.
 
 ## Remaining methodology review adopted — 7 October 2026
+
+**In plain words:** This final 7 October update locked in hard operational targets before running experiments—10 seconds, 1 million configurations (search states), 95% coverage, and at most 5% cutoffs—and made statistical tests and scaling plots mandatory. It also stated clearly in both abstracts that evidence of search helping comes from controlled and synthetic tests, not from the mostly sequential external app path.
+
+**Key terms:** *constrained-topological-sorting hardness* (the theoretical result that finding a valid order matching a rule can become very slow in general as workflows grow wide); *order-ideal bound* (an upper limit on how many search states a graph can create based on its number of events and its width).
 
 This supersedes the earlier post-calibration target-setting wording. [The prospective protocol](EVALUATION-PROTOCOL.md) records fixed core targets: 10 seconds or 1,000,000 configurations, at least 95% coverage and at most 5% resource cutoffs for complete selected graphs with 4–20 full-graph vertices, width at most 4 and 2–16 DFA states. These are design targets, not measured results. Machine selection and the design manifest precede calibration; fresh official cases are generated only after final manifest freezing. Slow cells are not removed.
 

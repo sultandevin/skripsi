@@ -1,6 +1,12 @@
 # Source verification
 
+This file is a dated fact-checking log from 2–7 October 2026 showing how cited papers, web specs, and links were checked against primary sources. Read it when examiners ask how reliable a citation is or why a paper is described only broadly.
+
 Reviewed on 2 October 2026. The uploaded idea draft was the substantive starting point; source titles, identifiers, and scope were checked against primary records where available.
+
+**In plain words:** Every row notes how much of a source could actually be checked—such as fixing a cut-off paper ID, noting when only metadata was visible instead of the full PDF, and adding access dates for live web docs that can change over time.
+
+**Key terms:** *DOI* (a paper's permanent catalog ID); *preprint* (a draft posted online before formal peer review); *PT-LTL* (a logic language for writing rules about past events); *vector clocks* (numbered lists services keep to track which events happened before others).
 
 | Source | Verification and use |
 | --- | --- |
@@ -23,6 +29,8 @@ For live documentation, `year = 2026` indicates the year accessed, not a claim a
 
 ## Review additions checked on 5 October 2026
 
+**In plain words:** These entries double-check classic ordering papers, the pinned OpenTelemetry Demo 2.0.2 source files, and the UGM formatting guide. They record what could not be read—a failed full scan for Fidge (1988) and a locked university guide folder—so no unsupported claims slip into the bibliography.
+
 - Fidge (1988): paper title/abstract and first-page publication metadata appear in indexed university-hosted scans; volume 10(1), pp. 56–66 also appear in [author-hosted related work](https://www.cs.uic.edu/~ajayk/ext/IPL92.pdf). Direct full-scan retrieval failed. Discussion is restricted to its foundational partial-order timestamping topic.
 - Mattern (1989): [university-hosted author paper](https://pages.cs.wisc.edu/~remzi/Classes/739/Fall2018/Papers/mattern89.pdf) and [author publication materials](https://vs.inf.ethz.ch/edu/WS0203/VA/slides/Vorl.VertAlgWS0203_1.pdf) support virtual time/vector-clock scope and 1989 proceedings publication; the workshop occurred in 1988.
 - Chase and Garg (1998): [publisher record](https://link.springer.com/article/10.1007/s004460050049) and [author manuscript](https://users.ece.utexas.edu/~garg/dist/dc98.pdf) verify title, predicate-detection scope, DOI, and pp. 191–201. The differently titled older entry on Garg's overview page is not used as this paper's metadata.
@@ -32,6 +40,10 @@ For live documentation, `year = 2026` indicates the year accessed, not a claim a
 - Template check: [department academic documents](https://dcse.fmipa.ugm.ac.id/dokumen-akademik/) provides a guide/template link to [this share](https://simpan.ugm.ac.id/s/3mjDdKlsg1JrHMA). The share did not expose readable contents; its public WebDAV endpoint returned HTTP 401. No current program-specific declaration-page requirement or bibliography mandate was verified. The cover/title pair is explicitly separate in the inherited class. Local `ugmplainnat.bst` preserves plainnat attribution/license and changes wording; it is not a certified UGM style.
 
 ## Methodology review sources checked on 7 October 2026
+
+**In plain words:** These entries verify the complexity, tracing, process-mining, and statistics sources added on 7 October. They also flag where author lists or publication dates differ across websites, and note that our protocol uses the exact version of McNemar's test rather than R's standard large-sample approximation.
+
+**Key terms:** *NP-hardness / NP-completeness* (problems widely believed to have no fast general solution as inputs grow large); *Petri-net alignments* (matching a recorded event log to a workflow model by counting edits); *asymptotic* (an approximate statistical formula meant for large samples rather than exact counts).
 
 - Amarilli and Paperman (2018): [publisher record and abstract](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2018.115) verify ICALP, volume 107, pp. 115:1–115:14, DOI and NP-hardness for fixed language (ab)*. General explicit-DFA NP membership follows by checking a proposed ordering; the proposal combines this with hardness to state NP-completeness. It does not transfer hardness to every small workflow model.
 - Dilworth (1950): [original paper scan](https://www.math.ucsd.edu/~asuk/dilworth.pdf), first article page, states decomposition into k disjoint chains where k is the largest independent subset. Front-page metadata gives Annals of Mathematics 51(1), pp. 161–166. The ideal-prefix product and configuration bound are derived in the proposal from that chain partition; they are not presented as a separately cited runtime theorem or new contribution.
