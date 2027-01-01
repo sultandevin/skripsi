@@ -17,7 +17,7 @@ Repository ini berisi naskah LaTeX lengkap, materi sidang, artefak reproduksibil
 | Artefak | Lokasi Utama | Perintah Build / Cek |
 | --- | --- | --- |
 | **Naskah Skripsi** (Bab I–V + Lampiran A) | [content/skripsi/main.pdf](content/skripsi/main.pdf) | `make skripsi` |
-| **Slide Sidang Skripsi** (16 utama + 8 cadangan + skrip bicara) | [presentation/skripsi/main.pdf](presentation/skripsi/main.pdf), [script.md](presentation/skripsi/contents/script.md) | `make presentation-skripsi` |
+| **Slide Sidang Skripsi** (14 utama + 4 cadangan + skrip bicara) | [presentation/skripsi/main.pdf](presentation/skripsi/main.pdf), [script.md](presentation/skripsi/contents/script.md) | `make presentation-skripsi` |
 | **Panduan & Q&A Sidang** | [defense-master-guide.md](docs/defense/defense-master-guide.md), [qa.md](docs/defense/qa.md), [source-map.md](docs/defense/source-map.md), [thesis-and-code-walkthrough.md](docs/defense/thesis-and-code-walkthrough.md) | — |
 | **Reproduksibilitas & Hasil Eksperimen** (E1–E5) | [results/laptop-1/](results/laptop-1/RUN-REPORT.md), [make_tables.py](experiments/results/make_tables.py), [claim-traceability.md](docs/reproducibility/claim-traceability.md) | `make skripsi-tables RESULTS=results/laptop-1` |
 | **Audit Gaya Naskah** | [scripts/check_thesis_style.py](scripts/check_thesis_style.py) | `make thesis-style` |

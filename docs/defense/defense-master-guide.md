@@ -1,6 +1,6 @@
 # Panduan Utama Sidang Skripsi
 
-Deck: [`presentation/skripsi/main.pdf`](../../presentation/skripsi/main.pdf), 16 slide utama dan 8 slide cadangan.
+Deck: [`presentation/skripsi/main.pdf`](../../presentation/skripsi/main.pdf), 14 slide utama dan 4 slide cadangan, untuk paparan paling lama 10 menit.
 Naskah: [`script.md`](../../presentation/skripsi/contents/script.md) · Tanya jawab: [`qa.md`](qa.md) · Letak bukti: [`source-map.md`](source-map.md) · Navigasi kode: [`thesis-and-code-walkthrough.md`](thesis-and-code-walkthrough.md)
 
 ## Inti skripsi dalam tiga kalimat
@@ -17,28 +17,45 @@ Naskah: [`script.md`](../../presentation/skripsi/contents/script.md) · Tanya ja
 | Aplikasi benar | Aturan bisnis dipenuhi | Catatan aksi pada E4 |
 | Prasyarat didukung | Ada lintasan kausal dari pembayaran ke pengiriman | Pemeriksaan keterjangkauan |
 
+## Padanan istilah
+
+Slide memakai bahasa sehari-hari. Saat tanya jawab, pakai istilah skripsi.
+
+| Di slide | Di skripsi |
+| --- | --- |
+| Hubungan sebab-akibat | Sisi kausal |
+| Hubungan antarlayanan | Sisi lintas layanan |
+| Aturan atau alur kerja | Model alur kerja (DFA) |
+| Sesuai | Kompatibel dengan model |
+| Tanpa hubungan | *Multitrace* |
+| Satu urutan | Satu urutan topologis |
+| Urutan jam | *Timestamp* langsung |
+| Jam dengan batas galat | Interval *timestamp* |
+| Aturan tambahan | Analisis prasyarat kausal |
+| Jawaban acuan | *Oracle* atau catatan aksi |
+| Aturan yang menerima sebagian urutan saja | Kelas *mixed* |
+| $w$, kejadian yang tidak saling berurutan | Lebar graf (*antichain* terbesar) |
+
 ## Panduan per slide
 
 | Slide | Durasi | Yang harus tersampaikan | Cadangan | Rujukan skripsi dan berkas |
 | --- | --- | --- | --- | --- |
-| S1 Judul | 0:20 | Salam, nama, judul | – | `content/skripsi/main.tex` |
-| S2 Masalah | 0:55 | Jam pengiriman tertinggal 400 ms, sehingga urutan benar tampak salah | B6 | Bagian 1.1 dan 2.3; Gambar 2.1; Tabel 3.2 |
-| S3 Rumusan masalah | 0:50 | Satu masalah dengan tiga aspek; kompatibel tidak sama dengan benar | – | Bagian 1.2 dan 1.3 |
-| S4 Celah | 0:50 | Weil-Kennedy memakai rantai lokal; skripsi menambahkan sisi lintas layanan | B6, B8 | Bagian 2.5, 2.7, 2.8; Tabel 2.1 dan 2.2 |
-| S5 Kontrak | 1:05 | Empat sumber sisi, *timestamp* bukan sisi, kelengkapan lewat catatan aksi | B5 | Bagian 3.2.2; Gambar 3.1; `docs/OTEL-OBSERVATION-CONTRACT.md` |
-| S6 Algoritma | 1:05 | ∃π, memoisasi (S,q), batas \|Q\|(n+1)^w, tiga keputusan | B6 | Persamaan 2.2 dan 3.1; Tabel 3.1 dan 3.3; Bagian 3.2.3 |
-| S7 Evaluasi | 0:55 | Tiap pembanding menghilangkan satu faktor | B7 | Bagian 3.2.4 dan 3.4; Tabel 3.5; `docs/EVALUATION-PROTOCOL.md` |
-| S8 E1 | 0:40 | 1.400 graf, 0 ketidaksesuaian; membuktikan implementasi, bukan manfaat | B7 | Tabel 4.1; `synthetic/suite.csv` |
-| S9 E2 | 1:10 | 118/450 karena sisi; 145/300 karena pencarian; hanya kelas campuran | B1 | Tabel 4.2 sampai 4.4; `synthetic/confusion.csv`, `paired.csv` |
-| S10 E3 | 0:50 | P95 1,21 ms, 5.692 konfigurasi; pemeriksaan lokal tidak lebih cepat | B2 | Tabel 4.5; Gambar 4.1; `synthetic/scaling.csv` |
-| S11 E4 jam | 1:00 | 100 ms: *timestamp* menolak 90/90; interval k=1 cakupan 0% | B4 | Tabel 4.7 dan 4.9; `e4/report.md` |
-| S12 E4 S7 | 1:10 | Akui batas S7 sebelum ditanya; 60:0, 0:30, 30:30 | B3 | Tabel 4.6 dan 4.8; `e4/e4_mcnemar.csv` |
-| S13 E5 | 0:55 | 30 pesanan, 270 observasi; klaimnya hanya integrasi | B5 | Tabel 3.4 dan 4.10; Lampiran A; `e5/e5.csv` |
-| S14 Panduan | 0:45 | Pilih menurut bukti; harga utamanya instrumentasi | B4 | Bagian 4.8 |
-| S15 Batas | 0:30 | Setiap batas mempersempit satu klaim | B4, B5 | Bagian 3.4.4 dan 4.9 |
-| S16 Penutup | 0:40 | Jawab ketiga aspek, lalu saran | – | Bagian 5.1 dan 5.2 |
+| 1 Judul | 0:15 | Salam, nama, inti dalam satu kalimat | – | `content/skripsi/main.tex` |
+| 2 Konteks | 0:45 | Empat layanan, satu pesanan; ada aturan urutan | – | Bagian 1.1, 2.3, 2.4; Gambar 2.1 |
+| 3 Masalah dan gagasan | 0:50 | Jam tertinggal 400 ms; ikuti sebab-akibat, bukan jam | – | Bagian 1.1; Tabel 3.2 |
+| 4 Rumusan masalah | 0:35 | Tiga aspek; sesuai tidak sama dengan benar | – | Bagian 1.2 |
+| 5 Cara kerja | 0:50 | Cukup satu urutan yang diterima; tiga kemungkinan jawaban | B4 | Bagian 2.5, 2.6, 3.2; Tabel 3.1 |
+| 6 Desain eksperimen | 0:45 | Tiga tempat uji; jawaban acuan terpisah dari PORV | – | Bagian 3.2.4, 3.4.2, 4.2; Tabel 3.5 |
+| 7 Hasil 1 (E1, E3) | 0:50 | 1.400 graf cocok; P95 1,21 ms; rekaman hilang tidak diputuskan | – | Tabel 4.1, 4.5, 4.6; Gambar 4.1 |
+| 8 Hasil 2 (E2) | 0:55 | 118/450 karena hubungan; 145/300 karena pencarian, hanya kelas campuran | B1 | Tabel 4.2 sampai 4.4 |
+| 9 Hasil 3 (E4 jam, E5) | 0:55 | 100 ms: urutan jam menolak 90/90; E5 hanya bukti integrasi | B3 | Tabel 4.9, 4.10; Lampiran A |
+| 10 Hasil 4 (E4) | 0:45 | 150 dari 180; urutan jam unggul karena satu jam bersama | B2 | Tabel 4.6 sampai 4.8 |
+| 11 Studi kasus (S7) | 0:45 | Akui batasnya sebelum ditanya | B2 | Bagian 4.6 |
+| 12 Kesimpulan | 0:30 | Jawab ketiga aspek | – | Bagian 5.1 |
+| 13 Keterbatasan dan lanjutan | 0:20 | Data buatan, satu mesin, pesanan normal, beban belum diukur | – | Bagian 4.9 dan 5.2 |
+| 14 Penutup | 0:05 | – | – | – |
 
-Total 13:40. Berkas hasil pada tabel berada di bawah `results/laptop-1/`.
+Waktu bicara 9:05; sisanya sampai 10 menit untuk jeda dan menunjuk slide. Berkas hasil berada di bawah `results/laptop-1/`.
 
 ## Angka yang harus hafal
 
@@ -71,13 +88,11 @@ Butir berikut ditemukan saat mencocokkan skripsi dengan kode dan hasil. Jawaban 
 4. **Berkas mentah.** `e4/e4.csv`, `synthetic/decisions.csv`, dan `synthetic/timing.csv` tidak ada di repositori ini, padahal Bab III menyebut data waktu mentah disertakan. `make skripsi-tables RESULTS=results/laptop-1` akan berhenti pada tabel E4. Salin folder mentah ke laptop sidang bila masih ada. (Q31)
 5. **Ukuran DFA.** Bab III menyebut profil 2–16 keadaan. Korpus resmi memakai 8 keadaan pada E2 dan E3, serta 4 keadaan pada E1. (Q11)
 
-6. **Kehilangan telemetri di E5.** Bab IV menulis bahwa rekonsiliasi gagal pada varian kehilangan. Di skrip, penanda kelengkapan dicabut langsung saat varian dibentuk. (Q24)
-
 ## Daftar periksa
 
 **Sehari sebelumnya**
 - [ ] Latihan penuh dua kali dengan pencatat waktu, termasuk satu kali tanpa naskah.
-- [ ] Buka `main.pdf` di laptop dan proyektor. Periksa S9, S10, dan S12 dari jarak belakang ruangan.
+- [ ] Buka `main.pdf` di laptop dan proyektor. Periksa slide 7, 8, 10, dan 11 dari jarak belakang ruangan.
 - [ ] Simpan `main.pdf` dan skripsi di laptop, USB, dan penyimpanan daring.
 - [ ] Bangun ulang PORV pada `8f50a8b` dan jalankan demo di `thesis-and-code-walkthrough.md`. Biner lama di `bin/` bisa jadi belum memiliki `conform`.
 - [ ] Hafalkan jawaban S7, NP-*complete*, dan alasan E5 hanya integrasi.
@@ -86,7 +101,7 @@ Butir berikut ditemukan saat mencocokkan skripsi dengan kode dan hasil. Jawaban 
 **Satu jam sebelumnya**
 - [ ] Buka tab: deck, PDF skripsi, `source-map.md`, terminal di repositori PORV, dan `results/laptop-1/`.
 - [ ] Besarkan huruf terminal dan matikan notifikasi.
-- [ ] Hafalkan nomor halaman cadangan: B1 = 17 sampai B8 = 24.
+- [ ] Hafalkan nomor halaman cadangan: B1 = 15 sampai B4 = 18.
 
 **Saat tanya jawab**
 - [ ] Jawab satu kalimat dulu, lalu sebut angka, baru buka slide.

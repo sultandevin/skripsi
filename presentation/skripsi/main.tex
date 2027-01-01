@@ -34,14 +34,23 @@
 \newcommand{\ist}[1]{\textit{#1}}
 \newcommand{\kode}[1]{\texttt{#1}}
 \newcommand{\source}[1]{\par\smallskip{\scriptsize\color{black!60}#1\par}}
+% Ukuran teks isi, subjudul kolom, pesan inti, dan catatan kaki slide utama.
+\newcommand{\isi}{\fontsize{9.5}{12}\selectfont\vspace{0.15cm}}
+\newcommand{\sub}[1]{{\centering\fontsize{10.5}{13}\selectfont\bfseries\color{ugmblue}#1\par}\vspace{0.2cm}}
+\newcommand{\inti}[1]{\par\vspace{0.35cm}{\centering\fontsize{10.5}{13}\selectfont\bfseries\color{ugmblue}#1\par}}
+\newcommand{\catatan}[1]{\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west,inner sep=0pt,text width=13.6cm,align=left,font=\scriptsize,text=black!60]
+    at ([xshift=1.05cm,yshift=1.0cm]current page.south west) {#1};\end{tikzpicture}}
 % Angka utama beserta keterangannya.
-\newcommand{\angka}[2]{{\fontsize{22pt}{24pt}\selectfont\bfseries\color{ugmblue}#1\par}\smallskip{\footnotesize\raggedright #2\par}}
+\newcommand{\angka}[2]{{\fontsize{17pt}{19pt}\selectfont\bfseries\color{ugmblue}#1\par}{\footnotesize\raggedright #2\par}}
 
 \definecolor{salah}{HTML}{B3261E}
+\definecolor{baik}{HTML}{2E7D32}
 \colorlet{pembanding}{black!38}
 \colorlet{sorot}{ugmblue!12}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}p{#1}}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \setlength{\tabcolsep}{4pt}\setlength{\aboverulesep}{0.25ex}\setlength{\belowrulesep}{0.4ex}
 \tikzset{event/.style={draw=ugmblue,rounded corners=2pt,align=center,
@@ -60,6 +69,8 @@ Prof. Dr.-Ing. Mhd. Reza M. I. Pulungan, S.Si., M.Sc.}
 \hypersetup{pdftitle={Verifikasi Runtime Berbasis Partial Order pada Interaksi Layanan Asinkron Menggunakan OpenTelemetry},
   pdfauthor={Sultan Devino Suyudi},pdfsubject={Sidang Skripsi / Seminar Hasil}}
 
+% Kata tidak dipenggal pada slide.
+\hyphenpenalty=10000\exhyphenpenalty=10000
 \begin{document}
 \input{contents/slides}
 \end{document}

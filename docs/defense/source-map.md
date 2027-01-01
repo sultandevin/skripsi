@@ -8,28 +8,30 @@ Versi yang disusun menurut klaim juga tersedia di [`docs/reproducibility/claim-t
 
 ## 1. Klaim utama
 
+Kolom Slide menunjukkan slide tentang klaim itu; tidak semua angkanya tertulis di slide.
+
 | Klaim | Skripsi | Slide | Berkas bukti |
 | --- | --- | --- | --- |
-| 1.400 graf, 880 kompatibel, 520 tidak, 0 ketidaksesuaian, 160 dilewati | Bagian 4.3, Tabel 4.1 | S8 | `L1/synthetic/suite.csv` kolom `oracle`, `search`, `search_local`, `agree`; `L1/synthetic/report.md` |
-| Graf E1 terbesar memiliki 1.260 urutan | Bagian 4.3 | S8 | `L1/synthetic/suite.csv` kolom `total_orders` |
-| 1.290 observasi E4 sama dengan enumerasi | Bagian 4.3 | S8 | `L1/e4/report.md` |
-| 30 S8 dan 90 varian S9 tidak dapat disimpulkan | Bagian 4.3 | S8 | S8: `L1/e4/e4-summary.csv`; S9: `L1/e4/report.md` (melalui 1.290 observasi); rinciannya di `e4.csv` mentah |
-| *Multitrace* meloloskan 118/450 (FNR 0,262) | Bagian 4.4, Tabel 4.2 | S9, B1 | `L1/synthetic/confusion.csv` baris `multitrace,none` |
-| Topologis menolak 145/300 (FPR 0,483) | Bagian 4.4, Tabel 4.2 | S9, B1 | `L1/synthetic/confusion.csv` baris `topological,mixed` |
-| Interval k=1 memutuskan 452/1.200 (37,7%) | Bagian 4.4, Tabel 4.4 | S9, B1 | `L1/synthetic/confusion.csv`; `L1/synthetic/paired.csv` kolom `eligible_pairs` |
+| 1.400 graf, 880 kompatibel, 520 tidak, 0 ketidaksesuaian, 160 dilewati | Bagian 4.3, Tabel 4.1 | 7 | `L1/synthetic/suite.csv` kolom `oracle`, `search`, `search_local`, `agree`; `L1/synthetic/report.md` |
+| Graf E1 terbesar memiliki 1.260 urutan | Bagian 4.3 | – | `L1/synthetic/suite.csv` kolom `total_orders` |
+| 1.290 observasi E4 sama dengan enumerasi | Bagian 4.3 | – | `L1/e4/report.md` |
+| 30 S8 dan 90 varian S9 tidak dapat disimpulkan | Bagian 4.3 | 7, B2 | S8: `L1/e4/e4-summary.csv`; S9: `L1/e4/report.md` (melalui 1.290 observasi); rinciannya di `e4.csv` mentah |
+| *Multitrace* meloloskan 118/450 (FNR 0,262) | Bagian 4.4, Tabel 4.2 | 8, B1 | `L1/synthetic/confusion.csv` baris `multitrace,none` |
+| Topologis menolak 145/300 (FPR 0,483) | Bagian 4.4, Tabel 4.2 | 8, B1 | `L1/synthetic/confusion.csv` baris `topological,mixed` |
+| Interval k=1 memutuskan 452/1.200 (37,7%) | Bagian 4.4, Tabel 4.4 | B1 | `L1/synthetic/confusion.csv`; `L1/synthetic/paired.csv` kolom `eligible_pairs` |
 | Selisih galat dan interval kepercayaan 95% | Tabel 4.3 | B1 | `L1/synthetic/paired.csv` kolom `error_diff`, `ci_lo`, `ci_hi` |
 | Pemeriksaan lokal menolak 202/450; 98/1.200 urutan jam melawan sisi kausal | Bagian 4.4 | – | Hanya di `decisions.csv` mentah; bangkitkan ulang (bagian 6), lalu hitung alasan `local:` dan `contradicts` |
-| P95 tertinggi 1,21 ms, 5.692 konfigurasi, 0 terhenti | Bagian 4.5, Tabel 4.5 | S10, B2 | `L1/synthetic/scaling.csv` baris `existential,4,20` |
-| Lokal 24,4 µs, tanpa lokal 9,3 µs | Bagian 4.5 | S10, B2 | `L1/synthetic/scaling.csv` baris `existential,4,20` dan `existential_nolocal,4,20` |
-| P95 tertinggi di mesin awan 0,82 ms | Bagian 4.5 | B2 | `results/final-1/synthetic/scaling.csv` |
-| 300 eksekusi, 0 kegagalan, catatan aksi cocok 300/300 | Bagian 4.2 dan 4.6 | S11 | `L1/e4/report.md`, `L1/RUN-REPORT.md` bagian 4 |
-| Verifier TP 150, FN 30, TN 90, *abstain* 30 | Bagian 4.6, Tabel 4.7 | S12, B3 | `L1/e4/report.md`; dapat dijumlahkan dari `L1/e4/e4-summary.csv` |
-| Seluruh 30 FN adalah S7 | Bagian 4.6, Tabel 4.6 | S12, B3 | `L1/e4/e4-summary.csv` baris `s7-unordered-prerequisite` |
-| Geser 100 ms: *timestamp* menolak 90/90 | Bagian 4.6, Tabel 4.9 | S11, B4 | `T/tab-e4-shift.tex`; `L1/e4/report.md` (k=0, risiko 0,333) |
-| McNemar 60:0, 0:18, 0:30, 0:30, 30:30 | Tabel 4.8 | S12, B3 | `L1/e4/e4_mcnemar.csv` |
-| E5: 30 pesanan, 270 observasi, 1.350 keputusan | Bagian 4.7, Lampiran A | S13, B5 | `L1/e5/e5.csv` (1.350 baris data) |
-| *Timestamp* menolak 31/180, interval menahan 120/180 | Bagian 4.7, Tabel 4.10 | S13 | `L1/e5/e5.csv` kolom `variant`, `strategy`, `verdict` |
-| E1 dan E2 identik per *byte* pada dua mesin | Bagian 4.2 | S8, B7 | `suite.csv` di `L1/synthetic/` dan `results/final-1/synthetic/`; *hash* `decisions.csv` di `L1/RUN-REPORT.md` bagian 3 |
+| P95 tertinggi 1,21 ms, 5.692 konfigurasi, 0 terhenti | Bagian 4.5, Tabel 4.5 | 7 | `L1/synthetic/scaling.csv` baris `existential,4,20` |
+| Lokal 24,4 µs, tanpa lokal 9,3 µs | Bagian 4.5 | – | `L1/synthetic/scaling.csv` baris `existential,4,20` dan `existential_nolocal,4,20` |
+| P95 tertinggi di mesin awan 0,82 ms | Bagian 4.5 | – | `results/final-1/synthetic/scaling.csv` |
+| 300 eksekusi, 0 kegagalan, catatan aksi cocok 300/300 | Bagian 4.2 dan 4.6 | – | `L1/e4/report.md`, `L1/RUN-REPORT.md` bagian 4 |
+| Verifier TP 150, FN 30, TN 90, *abstain* 30 | Bagian 4.6, Tabel 4.7 | 10, B2 | `L1/e4/report.md`; dapat dijumlahkan dari `L1/e4/e4-summary.csv` |
+| Seluruh 30 FN adalah S7 | Bagian 4.6, Tabel 4.6 | 10, 11, B2 | `L1/e4/e4-summary.csv` baris `s7-unordered-prerequisite` |
+| Geser 100 ms: *timestamp* menolak 90/90 | Bagian 4.6, Tabel 4.9 | 9, B3 | `T/tab-e4-shift.tex`; `L1/e4/report.md` (k=0, risiko 0,333) |
+| McNemar 60:0, 0:18, 0:30, 0:30, 30:30 | Tabel 4.8 | B2 | `L1/e4/e4_mcnemar.csv` |
+| E5: 30 pesanan, 270 observasi, 1.350 keputusan | Bagian 4.7, Lampiran A | 9 | `L1/e5/e5.csv` (1.350 baris data) |
+| *Timestamp* menolak 31/180, interval menahan 120/180 | Bagian 4.7, Tabel 4.10 | 9 | `L1/e5/e5.csv` kolom `variant`, `strategy`, `verdict` |
+| E1 dan E2 identik per *byte* pada dua mesin | Bagian 4.2 | – | `suite.csv` di `L1/synthetic/` dan `results/final-1/synthetic/`; *hash* `decisions.csv` di `L1/RUN-REPORT.md` bagian 3 |
 
 ## 2. Tabel
 

@@ -1,159 +1,126 @@
-# Naskah Presentasi Sidang Skripsi (16 slide utama, sekitar 13 menit 40 detik)
+# Naskah Presentasi Sidang Skripsi (14 slide utama, sekitar 9:05 menit)
 
-> **Target durasi:** 13:40. Slide B1–B8 hanya dibuka saat tanya jawab.
+> **Target:** paling lama 10 menit, sudah termasuk ruang untuk jeda dan menunjuk slide. Waktu bicara di bawah ini dihitung dari jumlah kata dengan tempo sekitar 102 kata per menit. Slide B1–B4 hanya dibuka saat tanya jawab.
+> **Gaya:** bahasa sehari-hari. Istilah formal disimpan untuk tanya jawab; padanannya ada di [`defense-master-guide.md`](../../../docs/defense/defense-master-guide.md).
 > **Sumber angka:** `content/skripsi/tables/` dan `results/laptop-1/`.
-> Baris *Cadangan* tidak dibacakan. Baris itu menunjukkan slide yang dibuka bila penguji bertanya.
+> Nomor slide sama dengan nomor halaman PDF. Baris *Cadangan* tidak dibacakan.
 
-| Slide | Durasi | Waktu berjalan | | Slide | Durasi | Waktu berjalan |
-| --- | --- | --- | --- | --- | --- | --- |
-| S1 | 0:20 | 0:20 | | S9 | 1:10 | 7:50 |
-| S2 | 0:55 | 1:15 | | S10 | 0:50 | 8:40 |
-| S3 | 0:50 | 2:05 | | S11 | 1:00 | 9:40 |
-| S4 | 0:50 | 2:55 | | S12 | 1:10 | 10:50 |
-| S5 | 1:05 | 4:00 | | S13 | 0:55 | 11:45 |
-| S6 | 1:05 | 5:05 | | S14 | 0:45 | 12:30 |
-| S7 | 0:55 | 6:00 | | S15 | 0:30 | 13:00 |
-| S8 | 0:40 | 6:40 | | S16 | 0:40 | 13:40 |
+| Slide | Durasi | Waktu berjalan |
+| --- | --- | --- |
+| 1 Judul | 0:15 | 0:15 |
+| 2 Konteks | 0:45 | 1:00 |
+| 3 Masalah dan gagasan | 0:50 | 1:50 |
+| 4 Rumusan masalah | 0:35 | 2:25 |
+| 5 Cara kerja PORV | 0:50 | 3:15 |
+| 6 Desain eksperimen | 0:45 | 4:00 |
+| 7 Hasil 1 | 0:50 | 4:50 |
+| 8 Hasil 2 | 0:55 | 5:45 |
+| 9 Hasil 3 | 0:55 | 6:40 |
+| 10 Hasil 4 | 0:45 | 7:25 |
+| 11 Studi kasus | 0:45 | 8:10 |
+| 12 Kesimpulan | 0:30 | 8:40 |
+| 13 Keterbatasan dan penelitian lanjutan | 0:20 | 9:00 |
+| 14 Penutup | 0:05 | 9:05 |
 
-**Bila waktu menipis:** lewati tabel pembanding di S7, persingkat S10 menjadi angka 1,21 milidetik, dan gabungkan S14 dengan S15. Jangan lewati S12, karena batas S7 hampir pasti ditanyakan.
+**Bila waktu menipis:** persingkat slide 6 dan 13. Jangan lewati slide 11, karena batas itu hampir pasti ditanyakan.
 
 ---
 
-## Slide 1: Judul (0:20)
+## Slide 1: Judul (0:15)
 
-Selamat pagi/siang Bapak/Ibu dosen pembimbing dan penguji. Saya Sultan Devino Suyudi. Hari ini saya mempresentasikan skripsi berjudul *Verifikasi Runtime Berbasis Partial Order pada Interaksi Layanan Asinkron Menggunakan OpenTelemetry*.
+Selamat pagi/siang Bapak/Ibu. Saya Sultan Devino Suyudi. Skripsi saya tentang cara memeriksa apakah beberapa layanan bekerja sesuai alur, tanpa harus memercayai jam masing-masing layanan.
 
-## Slide 2: Urutan jam bukan urutan sebab-akibat (0:55)
+## Slide 2: Konteks (0:45)
 
-Bayangkan satu pesanan yang ditangani empat layanan. Pesanan dibuat, pembayaran berhasil, lalu pengiriman dan notifikasi berjalan bersamaan. Itu yang sebenarnya terjadi, dan bentuknya urutan parsial: pengiriman dan notifikasi sama-sama bergantung pada pembayaran, tetapi tidak saling bergantung. Relasi seperti ini sudah dijelaskan Lamport sejak 1978.
+Bayangkan kita memesan barang. Di belakang layar, satu pesanan ditangani empat layanan: pemesanan, pembayaran, pengiriman, dan notifikasi. Pengiriman dan notifikasi sama-sama menunggu pembayaran, tetapi keduanya tidak saling menunggu. Jadi mana yang lebih dulu tidak masalah.
 
-Sekarang jam layanan pengiriman tertinggal 400 milidetik. Kalau catatan diurutkan menurut jam, pengiriman tampak terjadi sebelum pembayaran. Aplikasinya benar, tetapi pemeriksa yang percaya pada jam akan melaporkan pelanggaran.
+Layanan-layanan ini saling berkirim pesan tanpa harus saling menunggu, dan masing-masing punya jamnya sendiri. Pengembang punya aturan, misalnya bayar dulu, baru kirim. Kejadian di tiap layanan direkam dengan OpenTelemetry, sebuah standar yang umum dipakai.
 
-Jadi masalahnya adalah bagaimana memeriksa alur kerja asinkron terhadap model yang ditulis pengembang, tanpa bergantung pada jam yang tersinkronisasi.
+Pertanyaannya sederhana: dari rekaman itu, apakah pesanan ini mengikuti aturan?
 
-## Slide 3: Satu masalah, tiga aspek, dan batas klaimnya (0:50)
+## Slide 3: Masalah dan gagasan (0:50)
 
-Masalah saya satu: memeriksa kesesuaian alur kerja dari data OpenTelemetry tanpa bergantung pada jam yang tersinkronisasi. Masalah ini punya tiga aspek. Pertama, observasi OpenTelemetry perlu dibentuk menjadi urutan parsial berdasarkan kontrak observasi. Kedua, kompatibilitasnya perlu diperiksa ketika bukti tidak selalu lengkap, misalnya ketika sebagian telemetri hilang. Ketiga, pengaruh informasi kausal dan pencarian urutan alternatif terhadap ketepatan, cakupan, dan biaya perlu dievaluasi, berikut batas deteksi kesalahan aplikasi.
+Cara paling mudah adalah mengurutkan rekaman menurut jam. Masalahnya, jam bisa menipu. Di contoh ini, jam layanan pengiriman tertinggal 400 milidetik. Pengiriman tampak terjadi sebelum pembayaran, padahal tidak. Aplikasi yang benar jadi dianggap salah. Jam di komputer yang berbeda memang tidak dijamin sama.
 
-Verifikasi dilakukan secara *offline*, setelah telemetri dikumpulkan. Satu batas perlu saya tegaskan dari awal: kompatibel dengan model tidak berarti aplikasinya benar. Karena itu keduanya saya beri label dan saya nilai secara terpisah.
+Gagasan saya adalah mengikuti sebab-akibat. Layanan pengiriman ikut mencatat pembayaran mana yang memicunya. Alat yang saya buat, namanya PORV, memakai catatan hubungan ini dan mengabaikan jam. Ibaratnya, kita tidak bertanya jam berapa barang dikirim, tetapi pengiriman ini karena pembayaran yang mana.
 
-## Slide 4: Celah penelitian (0:50)
+## Slide 4: Rumusan masalah (0:35)
 
-Landasan utama saya adalah Weil-Kennedy dan kawan-kawan tahun 2025. Mereka menerima kumpulan *trace* lokal bila ada satu penggabungan yang diterima automaton. Prosedur itu tidak membutuhkan jam global, tetapi juga tidak memakai bukti hubungan antarlokasi.
+Ada tiga hal yang saya teliti. Pertama, apakah rekaman bisa disusun menjadi hubungan sebab-akibat. Kedua, apakah kesesuaiannya bisa diperiksa, juga ketika rekamannya tidak lengkap. Ketiga, seberapa besar manfaatnya dan kesalahan apa yang masih lolos.
 
-Karya lain menyelesaikan bagian yang berbeda. Fidge dan Mattern memakai jam vektor, yang tidak disediakan OpenTelemetry. Adriansyah dan kawan-kawan mencocokkan log dengan Petri net, tetapi lognya berurutan total.
+Satu hal penting: sesuai dengan alur kerja tidak sama dengan aplikasinya benar. Keduanya saya nilai terpisah. Alasannya akan terlihat di studi kasus nanti.
 
-Padahal OpenTelemetry dapat merekam hubungan tersebut melalui propagasi konteks. Kontribusi saya adalah memperumum prosedur terpusat mereka dari kumpulan rantai ke graf kausal, menyusun kontrak observasinya, dan mengukur seberapa besar pengaruh sisi lintas layanan.
+## Slide 5: Cara kerja PORV (0:50)
 
-## Slide 5: Kontrak observasi dan alur PORV (1:05)
+PORV bekerja dalam empat langkah: mengumpulkan rekaman satu pesanan, menghubungkan kejadian menurut sebab-akibat, mencari urutan yang mungkin, lalu memutuskan.
 
-Prototipenya bernama PORV. Masukannya ekspor OTLP JSON. Peristiwa bisnis dikelompokkan menurut `order.id`, lalu melewati gerbang bukti sebelum diperiksa terhadap DFA.
+Kalau ada satu saja urutan yang masuk akal dan diterima aturan, hasilnya sesuai. Pada pesanan tadi, urutannya bisa kirim dulu baru notifikasi, atau sebaliknya. Keduanya diterima, jadi pesanan itu sesuai. Kalau tidak ada satu pun, hasilnya tidak sesuai. Kalau rekamannya tidak lengkap, PORV tidak menebak. Ia menjawab tidak dapat disimpulkan.
 
-Sisi kausal hanya diterima dari empat sumber: urutan lokal yang dijamin instrumentasi, awal *span* induk ke awal *span* anak, pengiriman ke pemrosesan pesan, dan rujukan pendahulu yang eksplisit. *Timestamp* tetap disimpan untuk pembanding, tetapi tidak pernah membentuk sisi. Peristiwa bisnis juga dicatat setelah aksinya tersimpan, bukan saat permintaan dimulai, supaya arti peristiwanya jelas.
+Dasarnya adalah teori Weil-Kennedy dan kawan-kawan. Yang saya tambahkan adalah hubungan antarlayanan dari OpenTelemetry.
 
-Kelengkapan juga tidak diasumsikan. Setiap layanan menulis catatan aksi di jalur yang terpisah dari telemetri. Kalau ada aksi yang tercatat tetapi tidak muncul di ekspor, keputusannya tidak dapat disimpulkan, bukan pelanggaran.
+*Cadangan: B4 untuk definisi formal dan batas pencarian.*
 
-*Cadangan: B5 untuk gerbang kelengkapan pada aplikasi eksternal.*
+## Slide 6: Desain eksperimen (0:45)
 
-## Slide 6: Kesesuaian eksistensial (1:05)
+Saya mengujinya di tiga tempat. Data buatan untuk menguji kebenaran, manfaat, dan waktu. Graf di sini berarti kumpulan kejadian beserta hubungannya. Aplikasi pemesanan dengan 300 eksekusi, yang enam dari sepuluh skenarionya sengaja dibuat salah. Lalu OpenTelemetry Demo, aplikasi buatan pihak lain, untuk melihat apakah PORV bisa dipasang di sana.
 
-Definisinya satu baris. Observasi kompatibel bila ada sedikitnya satu urutan topologis yang diterima model.
+Pembandingnya masing-masing menghilangkan satu hal atau memakai jam. Yang pertama membuang hubungan antarlayanan. Yang kedua hanya mencoba satu urutan. Yang ketiga percaya pada jam. Jawaban acuannya dihitung terpisah, bukan dari PORV.
 
-Pencarian menyimpan pasangan himpunan peristiwa yang sudah diproses dan keadaan DFA. Pada contoh ini, setelah pembayaran, pencarian mengambil pengiriman lalu notifikasi dan sampai di keadaan penerima. Cabang satunya tidak perlu dijelajahi.
+## Slide 7: Hasil 1 (0:50)
 
-Karena setiap pasangan dikunjungi sekali, jumlah konfigurasi dibatasi ukuran Q dikali n tambah satu pangkat w, dengan w lebar urutan parsial. Batas itu polinomial selama w tetap. Secara umum persoalan ini NP-*complete*, jadi biayanya tetap saya ukur di E3.
+Hasil pertama, PORV benar dan cepat. Pada 1.400 graf kecil, keputusannya selalu sama dengan mencoba semua urutan satu per satu. Cara coba semua itu pasti benar, tetapi hanya sanggup untuk graf kecil, jadi saya pakai sebagai kunci jawaban.
 
-Penolakan hanya diberikan setelah pencarian tuntas. Kalau pencarian terhenti oleh batas waktu atau konfigurasi, hasilnya tidak dapat disimpulkan.
+Waktunya naik ketika kejadian bertambah, dan lebih cepat lagi naiknya ketika banyak kejadian berjalan bersamaan. Pada ukuran terbesar yang diuji, 95 persen pemeriksaan selesai dalam 1,21 milidetik atau kurang. Angka ini berlaku untuk alur kerja kecil, sampai 20 kejadian. Ketika rekamannya sengaja dihilangkan, PORV tidak memutuskan, pada 30 dari 30 eksekusi.
 
-*Cadangan: B6 untuk definisi dan sketsa kompleksitas.*
+## Slide 8: Hasil 2 (0:55)
 
-## Slide 7: Rancangan evaluasi (0:55)
+Hasil kedua menunjukkan apa yang membuat PORV tepat. Batang merah adalah akibat kalau satu bagian PORV dihilangkan. Makin pendek makin baik. Di kiri, kalau hubungan antarlayanan dibuang, 118 dari 450 pelanggaran lolos, atau 26,2 persen.
 
-Ada lima eksperimen. E1 menguji kebenaran implementasi, E2 pengaruh sisi kausal dan pencarian, E3 biaya, E4 deteksi kesalahan pada aplikasi terkontrol, dan E5 integrasi dengan OpenTelemetry Demo.
+Di kanan, kalau hanya satu urutan yang dicoba, 145 dari 300 graf yang sebenarnya sesuai malah ditolak, atau 48,3 persen.
 
-Pembandingnya dipilih agar tiap faktor terpisah. *Multitrace* mencari alternatif tetapi tanpa sisi lintas layanan. Satu urutan topologis memakai sisi kausal tetapi tidak mencari alternatif. Dua pembanding lain memakai jam. Analisis prasyarat hanya memeriksa keterjangkauan.
+Namun manfaat pencarian ini bersyarat. Ia hanya muncul kalau aturannya menerima sebagian urutan saja. Kalau semua urutan boleh, mencoba satu saja sudah cukup. Jadi angka ini berlaku untuk data buatan saya, bukan untuk semua sistem.
 
-Label acuannya juga tidak berasal dari verifier. Untuk graf kecil labelnya dari enumerasi, untuk graf sintetis yang lebih besar dari program dinamis, dan untuk kesalahan aplikasi dari catatan aksi.
+*Cadangan: B1 untuk tabel lengkap dan interval kepercayaan.*
 
-Semuanya menerima masukan yang sama, dan manifest dibekukan sebelum korpus resmi dibangkitkan.
+## Slide 9: Hasil 3 (0:55)
 
-## Slide 8: Hasil E1 (0:40)
+Hasil ketiga, apa yang terjadi kalau jam bergeser. Ini 90 eksekusi yang benar. Jadi angka yang diharapkan di tabel ini adalah nol. Begitu jam digeser 100 milidetik, cara yang memakai urutan jam menolak semuanya. PORV tidak menolak satu pun, bahkan pada pergeseran lima menit. Versi jam dengan batas galat memang tidak salah, tetapi setelah jam bergeser ia tidak memutuskan apa pun.
 
-E1 membandingkan pencarian dengan enumerasi seluruh urutan topologis. Pada 1.400 graf kecil tidak ada satu pun ketidaksesuaian dan tidak ada keputusan yang ditahan. Pada 1.290 observasi aplikasi hasilnya juga sama dengan enumerasi.
+Pada OpenTelemetry Demo, 30 pesanan berhasil diperiksa. Dari 180 varian geser jam, urutan jam menolak 31 dan PORV nol. Di sini yang diuji hanya pesanan normal, jadi ini bukti integrasi, bukan bukti deteksi kesalahan.
 
-Graf terbesarnya memiliki 1.260 urutan. Berkas keputusan E1 dan E2 identik per *byte* pada dua mesin. Ini bukti bahwa implementasinya benar, belum bukti bahwa pendekatannya bermanfaat. Manfaatnya diuji di E2 dan E4.
+*Cadangan: B3 untuk semua pergeseran dan batas galat.*
 
-*Cadangan: B7 untuk manifest dan cara mengulang E1.*
+## Slide 10: Hasil 4 (0:45)
 
-## Slide 9: Hasil E2 (1:10)
+Sekarang kesalahan yang benar-benar terjadi di aplikasi. Dari 180 eksekusi yang salah, PORV menangkap 150. Tanpa hubungan antarlayanan, yang tertangkap hanya 90. Selisih 60 itu adalah pengiriman yang mendahului pembayaran dan hubungannya terekam.
 
-E2 memakai 1.200 graf sintetis. Grafik kiri menunjukkan observasi yang tidak kompatibel tetapi lolos. Tanpa sisi lintas layanan, *multitrace* meloloskan 118 dari 450, atau 26,2 persen. Selain sisi itu, semua yang lain dibuat sama, jadi selisihnya adalah kontribusi informasi kausal.
+Urutan jam menangkap semuanya. Itu wajar, karena di percobaan ini semua layanan memakai satu jam yang sama. Di slide sebelumnya kita lihat akibatnya kalau jam itu bergeser.
 
-Grafik kanan menunjukkan observasi kompatibel yang ditolak pada model campuran, yaitu model yang hanya menerima sebagian urutan. Satu urutan topologis menolak 145 dari 300, atau 48,3 persen. Graf dan modelnya sama, hanya pencariannya yang dihilangkan, jadi selisih ini adalah kontribusi pencarian. *Timestamp* langsung juga menolak hampir setengahnya, dan pembanding interval hanya memutuskan 37,7 persen masukan.
+Yang perlu dibahas adalah baris terakhir. Di situ PORV mendapat nol. Kesalahannya ada, tetapi lolos. Saya jelaskan di slide berikutnya.
 
-Manfaat ini bersyarat. Pada model yang menerima semua pertukaran, satu urutan topologis tidak pernah salah, jadi pencarian tidak memberi keuntungan. Besaran ini juga berlaku untuk generator saya, bukan untuk semua alur kerja.
+*Cadangan: B2 untuk semua skenario, semua pembanding, dan uji statistik.*
 
-*Cadangan: B1 untuk matriks lengkap dan interval kepercayaan.*
+## Slide 11: Studi kasus (0:45)
 
-## Slide 10: Hasil E3 (0:50)
+Di kasus ini, barang memang dikirim sebelum dibayar. Itu gambar di kiri. Tetapi tidak ada rekaman yang menghubungkan pengiriman dengan pembayaran. Di kanan, keduanya hanya terhubung ke pesanan. Dari rekamannya, urutan bayar lalu kirim masih mungkin, sehingga PORV menerima. Inilah alasan saya membedakan sesuai dengan benar.
 
-Biaya tumbuh terutama menurut lebar. Pada 20 peristiwa dan lebar 4, persentil ke-95 waktu intinya 1,21 milidetik. Konfigurasi terbanyak 5.692 dari batas satu juta, dan tidak ada pencarian yang terhenti.
+Ini batas dari pendekatannya, bukan kesalahan program. Kasus ini bisa ditangkap dengan jam yang andal, atau dengan aturan tambahan, yaitu pengiriman wajib dipicu pembayaran. Jadi, PORV hanya bisa menilai hubungan yang terekam.
 
-Pada lebar 1, pertumbuhannya linear karena hanya ada satu urutan. Pada lebar 4 pertumbuhannya jauh lebih cepat, sesuai batas teoretis tadi.
+*Cadangan: B2 untuk baris S7.*
 
-Ada satu temuan yang berlawanan dengan harapan. Pemeriksaan lokal per layanan tidak menghemat waktu. Pada sel terbesar mediannya 24,4 mikrodetik, sedangkan tanpa pemeriksaan lokal 9,3 mikrodetik. Manfaatnya adalah penjelasan yang menyebut layanan penyebab.
+## Slide 12: Kesimpulan (0:30)
 
-*Cadangan: B2 untuk seluruh sel n dan w.*
+Kesimpulannya, rekaman OpenTelemetry bisa disusun menjadi hubungan sebab-akibat, asalkan pengembang menambahkan pencatatannya. Ini berhasil di dua aplikasi. Kesesuaiannya bisa diperiksa dengan benar dan cepat pada ukuran yang diuji. Hubungan antarlayanan mencegah pelanggaran lolos, dan pencarian mencegah penolakan keliru pada aturan tertentu.
 
-## Slide 11: Hasil E4, pergeseran jam (1:00)
+Batasnya juga jelas: pelanggaran urutan yang hubungannya tidak terekam tetap lolos.
 
-E4 menjalankan empat layanan dalam sepuluh skenario, masing-masing 30 eksekusi baru, sehingga ada 300 eksekusi. Labelnya berasal dari catatan aksi. Tabel ini memuat 90 eksekusi benar yang buktinya lengkap, yaitu dari S1, S2, dan percobaan ulang yang berhasil.
+## Slide 13: Keterbatasan dan penelitian lanjutan (0:20)
 
-Saat jam selaras, tidak ada strategi yang memberi alarm palsu. Begitu jam digeser 100 milidetik, *timestamp* langsung menolak seluruh 90 eksekusi benar. Keputusan verifier eksistensial tidak berubah, bahkan pada pergeseran lima menit.
+Manfaat pencarian baru terbukti pada data buatan. Aplikasi pemesanan berjalan di satu mesin, dan beban pencatatan belum saya ukur. Langkah berikutnya adalah mencoba alur kerja nyata, layanan di beberapa mesin, dan pemeriksaan langsung saat aplikasi berjalan.
 
-Pembanding interval memang tidak salah, tetapi pada k sama dengan satu cakupannya turun dari 86 persen menjadi nol. Ia aman karena tidak memutuskan apa pun. Karena itu galat selalu saya laporkan bersama cakupan.
+## Slide 14: Penutup (0:05)
 
-*Cadangan: B4 untuk seluruh pergeseran dan nilai k.*
-
-## Slide 12: Hasil E4, batas S7 (1:10)
-
-Sekarang bagian yang tidak menguntungkan verifier saya. Kolom S7 bernilai nol.
-
-Pada S7, pengiriman benar-benar terjadi sebelum pembayaran berhasil, dan itu dibuktikan catatan aksi. Tetapi tidak ada sisi kausal di antara keduanya. Graf masih mengizinkan urutan pembayaran lebih dulu, sehingga verifier menerima. Ini konsekuensi definisi eksistensial, bukan kesalahan implementasi.
-
-*Timestamp* menangkap S7 karena semua layanan memakai satu jam yang andal. Analisis prasyarat juga menangkapnya karena tidak ada lintasan, tetapi melewatkan S11b. Angka 18 pada satu urutan topologis bukan kemampuan deteksi. Urutannya kebetulan ditentukan oleh identitas *span* yang acak.
-
-Jadi pada kesalahan aplikasi, verifier eksistensial unggul atas *multitrace* 60 banding 0, kalah dari *timestamp* 0 banding 30, dan imbang dengan prasyarat 30 banding 30.
-
-*Cadangan: B3 untuk seluruh skenario dan nilai p.*
-
-## Slide 13: Hasil E5 (0:55)
-
-E5 menerapkan kontrak yang sama pada aplikasi pihak lain, yaitu jalur checkout, Kafka, dan accounting di OpenTelemetry Demo 2.0.2. Ada tiga titik yang dicatat: publikasi dimulai, klien melaporkan sukses, dan accounting selesai memproses. Seluruh 30 pesanan normal terkumpul lengkap dan diterima.
-
-Pada 180 varian pergeseran jam, *timestamp* menolak 31, hampir semuanya ketika jam accounting mundur lima menit, sedangkan verifier eksistensial tidak berubah. Pada 60 varian kehilangan telemetri, semua strategi menahan keputusan.
-
-Klaim E5 hanya integrasi. Kedua urutan normal diterima model, sehingga E5 tidak menunjukkan manfaat pencarian. Kesalahan bisnis juga tidak diuji di sini.
-
-*Cadangan: B5 untuk titik pencatatan dan penutupan pengumpulan.*
-
-## Slide 14: Panduan memilih strategi (0:45)
-
-Dari hasil tersebut, tidak ada satu strategi yang selalu terbaik. Kalau jam tidak terjamin tetapi sisi kausal terekam, pakai verifier eksistensial. Kalau jam selaras dan batas galatnya diketahui, interval *timestamp* dapat menangkap S7. Kalau ada aturan bahwa A wajib menjadi pendahulu B, tambahkan analisis prasyarat.
-
-Kalau model menerima semua pertukaran, satu urutan topologis sudah cukup. Dan kalau telemetrinya tidak lengkap, keputusan sebaiknya ditahan.
-
-Harga PORV bukan waktu komputasi, melainkan instrumentasi yang harus ditulis pengembang: titik bisnis, identitas alur, rujukan pendahulu, dan rekonsiliasi kelengkapan.
-
-## Slide 15: Batas penelitian (0:30)
-
-Batas utamanya ada di tabel ini. Verifikasi masih *offline*, kontraknya diinstrumentasi manual, dan S7 tetap tidak terdeteksi. Model sintetisnya acak, layanan E4 berjalan pada satu mesin, dan E5 hanya mencakup jalur normal. Setiap batas itu mempersempit klaim yang saya buat.
-
-## Slide 16: Kesimpulan dan saran (0:40)
-
-Untuk ketiga aspek tadi: observasi OpenTelemetry dapat dibentuk menjadi graf kausal bila kontraknya terpenuhi. Kompatibilitasnya dapat diperiksa dengan benar dan murah pada profil yang diuji. Sisi kausal dan pencarian bermanfaat pada kondisi yang berbeda, dan S7 menandai batas deteksinya.
-
-Langkah berikutnya adalah model alur kerja nyata, kesalahan bisnis eksternal, jam yang benar-benar terpisah, dan pemeriksaan *streaming*. Terima kasih. Saya siap menerima pertanyaan Bapak/Ibu.
+Terima kasih. Saya siap menerima pertanyaan Bapak/Ibu.
 
 ---
 
@@ -161,11 +128,7 @@ Langkah berikutnya adalah model alur kerja nyata, kesalahan bisnis eksternal, ja
 
 | Bila ditanya tentang | Buka | Halaman PDF |
 | --- | --- | --- |
-| Matriks E2, interval kepercayaan, FPR 0,193 dan 0,483 | B1 | 17 |
-| Waktu dan konfigurasi per n dan w | B2 | 18 |
-| Keputusan per skenario, McNemar, Holm | B3 | 19 |
-| Pergeseran jam, nilai k, risiko dan cakupan | B4 | 20 |
-| Kafka, kelengkapan, arti a, c, dan p | B5 | 21 |
-| Definisi formal, NP-*complete*, bukti batas | B6 | 22 |
-| *Commit*, *seed*, *hash*, cara mengulang | B7 | 23 |
-| Referensi | B8 | 24 |
+| Matriks E2, interval kepercayaan, FPR 0,193 dan 0,483 | B1 | 15 |
+| Keputusan per skenario, McNemar, Holm | B2 | 16 |
+| Pergeseran jam, nilai k, cakupan | B3 | 17 |
+| Definisi formal, NP-*complete*, bukti batas | B4 | 18 |
